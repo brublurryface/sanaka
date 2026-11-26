@@ -54,6 +54,29 @@ describe('SanctuaryHero', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
+  it('releases the page on a download error and ignores a later load event', async () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
+    const fixture = TestBed.createComponent(SanctuaryHero);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const host: HTMLElement = fixture.nativeElement;
+    const image = host.querySelector<HTMLImageElement>('.hero-atmosphere__scene')!;
+    const decode = vi.fn();
+    image.decode = decode;
+    image.dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(host.querySelector('section')?.dataset['scene']).toBe('failed');
+    expect(TestBed.inject(PageLoadingState).current()).toBeNull();
+
+    Object.defineProperty(image, 'naturalWidth', { value: 1672 });
+    image.dispatchEvent(new Event('load'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(decode).not.toHaveBeenCalled();
+    expect(host.querySelector('section')?.dataset['scene']).toBe('failed');
+  });
+
   it.each(['success', 'error', 'leave'] as const)(
     'releases the global loading on scene %s, including a late decode',
     async (result) => {
@@ -140,7 +163,8 @@ describe('SanctuaryHero', () => {
         value: decode,
       });
 
-      // O timer RxJS usa intervalos; mantenha os frames reais para reproduzir a disputa.
+      // No JSDOM, requestAnimationFrame também usa setInterval. A mesma fila virtual
+      // controla o frame e o timer, evitando aguardar um frame que nunca avança.
       vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
       try {
         const loading = TestBed.inject(PageLoadingState);
@@ -148,12 +172,11 @@ describe('SanctuaryHero', () => {
         const fixture = TestBed.createComponent(SanctuaryHero);
         fixture.detectChanges();
         const host: HTMLElement = fixture.nativeElement;
-        await fixture.whenStable();
+        await vi.advanceTimersByTimeAsync(0);
         expect(decode).toHaveBeenCalledOnce();
 
         // A decodificação pode continuar pendente depois do primeiro frame.
-        await new Promise(requestAnimationFrame);
-        await fixture.whenStable();
+        await vi.advanceTimersByTimeAsync(16);
         fixture.detectChanges();
         expect(host.querySelector('section')?.dataset['scene']).toBe('initial');
         expect(begin).not.toHaveBeenCalled();
@@ -161,7 +184,6 @@ describe('SanctuaryHero', () => {
         if (result === 'pending') {
           await vi.advanceTimersByTimeAsync(150);
           fixture.detectChanges();
-          await fixture.whenStable();
           expect(loading.current()?.variant).toBe('nandini');
         } else if (result === 'leave') {
           fixture.destroy();
@@ -175,7 +197,7 @@ describe('SanctuaryHero', () => {
 
         finishDecode();
         await decoded.catch(() => undefined);
-        await fixture.whenStable();
+        await vi.advanceTimersByTimeAsync(0);
         fixture.detectChanges();
         expect(host.querySelector('section')?.dataset['scene']).toBe(
           result === 'error' ? 'failed' : 'ready',

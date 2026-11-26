@@ -68,7 +68,7 @@
 - Use a short, descriptive scope after the prefix; do not add tool or assistant names such as `codex/`.
 - Keep one active pull request for the same delivery. Link and close a superseded proposal only after its replacement is ready; preserve review history.
 - Read relevant files before editing them.
-- Run the local preflight defined in CONTRIBUTING.md before publishing when a compatible environment is available. API commits bypass local hooks; explicitly record checks that could not run.
+- Establish the pinned local toolchain, run npm ci and install the Git hooks before editing. Pass npm run check before publishing through Git with the hooks enabled. Keep the PR in Draft pending the required GitHub Actions check, including browser and SSR jobs. Record failures and the revision checked. Do not bypass hooks with API commits or --no-verify.
 - When formatting fails in CI, inspect the exact formatting patch before publishing another correction. Never weaken the formatting gate.
 - Keep changes strictly inside the requested scope.
 - Preserve unrelated code.

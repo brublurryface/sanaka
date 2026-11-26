@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { DOCUMENT, DestroyRef, Injectable, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter, fromEvent } from 'rxjs';
+import { filter, fromEvent, map, switchMap, tap } from 'rxjs';
 
 import { ANALYTICS_CONFIG_PATH, parseGa4MeasurementId } from '../../../shared/analytics';
 import { SANAKA_ORIGIN, SanakaSeoService } from '../navigation/sanaka-seo.service';
@@ -65,27 +65,25 @@ export class SiteAnalytics {
 
     this.http
       .get<unknown>(ANALYTICS_CONFIG_PATH, { transferCache: false })
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (config) => {
-          const id =
-            config && typeof config === 'object' && 'measurementId' in config
-              ? parseGa4MeasurementId(config.measurementId)
-              : null;
-          if (!id) return;
+      .pipe(
+        map((config) =>
+          config && typeof config === 'object' && 'measurementId' in config
+            ? parseGa4MeasurementId(config.measurementId)
+            : null,
+        ),
+        filter((id) => id !== null),
+        tap((id) => {
           this.tag = new GoogleAnalyticsTag(browser, id);
           if (this.router.lastSuccessfulNavigation()) this.updateView();
           this.enablePreferences(browser, `sanaka.analytics.v1.${id}`);
-
-          this.router.events
-            .pipe(
-              filter((event) => event instanceof NavigationEnd),
-              takeUntilDestroyed(this.destroyRef),
-            )
-            .subscribe(() => this.updateView());
-        },
+        }),
+        switchMap(() => this.router.events.pipe(filter((event) => event instanceof NavigationEnd))),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: () => this.updateView(),
         error: () => {
-          /* A failed config read leaves measurement unavailable. */
+          /* Uma falha na configuração mantém a medição indisponível. */
         },
       });
   }

@@ -26,8 +26,11 @@ versões compatíveis, revisar `package.json` e `package-lock.json` e repetir
 
 ## Proteção da main
 
-Regra proposta `Protect main`, ativa, aplicada à branch padrão, sem bypass: bloquear exclusão e force push e exigir PR, com zero aprovações externas obrigatórias para não inviabilizar o repositório individual. Não restringir atualizações genericamente nem exigir implantação.
+A regra ativa `Protect main` exige PR e o check `Validate Sanaka` com a branch
+atualizada em relação à base. Ela bloqueia exclusão e force push.
+[Regra no GitHub](https://github.com/brublurryface/sanaka/rules/26705385)
 
-A gravação dessa regra pediu confirmação de acesso por e-mail no GitHub em 04/11/2026. O formulário seguro expirou sem resultado; até a confirmação e a verificação da regra salva, não afirmar que a proteção está ativa.
-
-O check obrigatório deve ser `Validate Sanaka`. Ativá-lo após o workflow estar na main e existir uma execução verde. As PRs anteriores não contêm esse arquivo: exigir o check antes disso pode bloquear sua entrada. Após integrá-las em ordem, abrir uma PR simples de validação, conferir o job verde e adicionar o check à regra. Não substituir checks reais por status manuais.
+O workflow obrigatório chama as suítes de navegador e SSR como workflows reutilizáveis
+da mesma revisão. O job final roda mesmo se uma dependência falhar e só aprova quando
+Linux, Windows, WordPress/Óbolos, navegador e SSR têm resultado `success`.
+Navegador e SSR também podem ser executados individualmente para diagnóstico.

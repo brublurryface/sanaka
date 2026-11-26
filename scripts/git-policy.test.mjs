@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { validCommitMessage, validatePush } from './git-policy.mjs';
+import { validCommitMessage, validatePush, validateStaged } from './git-policy.mjs';
 
 test('aceita os tipos de commit do Sanaka e mensagens geradas pelo Git', () => {
   for (const message of [
@@ -20,6 +20,12 @@ test('rejeita mensagens sem tipo ou descrição', () => {
   for (const message of ['', 'update files', 'feature: change', 'test:', 'test: ']) {
     assert.equal(validCommitMessage(message), false, message);
   }
+});
+
+test('exige que o checkout validado corresponda ao conteúdo preparado', () => {
+  assert.doesNotThrow(() => validateStaged('', ''));
+  assert.throws(() => validateStaged('src/main.ts\n', ''), /mesmo conteúdo/u);
+  assert.throws(() => validateStaged('', 'src/new-component.ts\n'), /mesmo conteúdo/u);
 });
 
 test('valida apenas envios de branches e exige a revisão limpa correspondente', () => {

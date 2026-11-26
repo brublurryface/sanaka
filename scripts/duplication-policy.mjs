@@ -1,4 +1,4 @@
-// Contadores jscpd observados em b0324ac, sem alterar os filtros de detecção.
+// Contadores jscpd observados em b0324ac; estilos globais atualizados após a extração de 08b96dd.
 const appBaseline = {
   typescript: {
     lines: 9445,
@@ -14,7 +14,7 @@ const appBaseline = {
 export const duplicationPolicy = {
   app: appBaseline,
   styles: {
-    scss: { lines: 9246, duplicatedLines: 85, tokens: 52252, duplicatedTokens: 562, clones: 9 },
+    scss: { lines: 9244, duplicatedLines: 72, tokens: 52236, duplicatedTokens: 507, clones: 8 },
   },
 };
 

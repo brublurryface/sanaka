@@ -83,19 +83,26 @@ de pendências reais. Não se considera uma etapa aprovada apenas porque foi pla
 
 O protocolo local está em [CONTRIBUTING.md](../CONTRIBUTING.md). As fases do comando de
 validação são compartilhadas com o CI. A validação Linux, a validação Windows e a integração WordPress executam em paralelo.
-O check Validate Sanaka exige o sucesso das três verificações.
+O check Validate Sanaka exige o sucesso dessas três verificações, dos fluxos de navegador
+e do experimento SSR.
 
 A versão de Node vem de `.node-version` e a versão de npm vem de `package.json`.
 O job de validação usa a imagem Playwright com navegadores pré-instalados, já adotada
 pelos fluxos críticos. As versões do Playwright e da imagem devem permanecer compatíveis.
 
 Uma falha de formatação gera um patch como artefato, sem alterar o repositório remoto.
-A proteção da main deve exigir os checks de validação, navegador e SSR. A consulta
-completa às regras administrativas ficou indisponível para a integração.
+A regra ativa `Protect main` exige `Validate Sanaka`. O job agrega os resultados de
+navegador e SSR no mesmo check obrigatório.
 
 A auditoria de regras ESLint e de qualidade de templates continua pendente. O TypeScript
 estrito, os templates estritos, a análise arquitetural e a duplicação já são verificados.
 Não introduzir outra ferramenta sem identificar lacunas concretas.
+
+A revisão local de 25/11 acrescenta typecheck independente, lint tipado e de templates,
+verificações rápidas no pre-commit e `npm run check` no pre-push.
+As evidências, os custos, a investigação da Home e os impedimentos de publicação estão no
+[relatório do processo de desenvolvimento](architecture/development-process-audit-2026-11-25.md).
+A validação dos navegadores e da revisão final no GitHub permanece pendente.
 
 ## Compatibilidade e traduções
 

@@ -37,25 +37,38 @@ inclui seu teste de regressão continua sendo uma entrega `fix/`.
 Use a versão de Node registrada em `.node-version` e a versão de npm de `package.json`.
 Após `npm ci`, execute `npm run hooks:install` uma vez em cada clone local.
 
-O pre-commit verifica a formatação dos arquivos preparados, sem reescrever o índice.
-O commit-msg verifica a convenção de mensagens. O pre-push verifica a revisão que será
-enviada, exige um checkout limpo e executa `npm run check` antes do envio de branches.
+O pre-commit verifica a formatação do índice e executa `npm run check:quick`, que confere
+versões, tipos, templates Angular, lint e limites de imports. Prepare ou guarde todas as
+alterações antes dessa etapa. Como os compiladores leem o checkout, alterações parcialmente
+preparadas impedem comprovar que o resultado corresponde ao índice.
+O commit-msg verifica a convenção de mensagens. O pre-push exige checkout limpo,
+executa `npm run check` e volta a conferir a revisão e o estado antes do envio.
 
 O comando `npm run check` reutiliza as mesmas fases de formatação, análise estática,
 auditoria, testes e build executadas no CI. Para corrigir a formatação, use
 `npm exec -- prettier --write caminho/do/arquivo` e prepare novamente a alteração.
 
-Hooks locais não são executados por commits criados pela API do GitHub. Nesse caso,
-execute as verificações equivalentes antes de publicar, quando houver ambiente compatível.
-Se não houver, mantenha a PR em rascunho e declare a validação pendente. Em falhas de
-formatação, consulte o artefato `formatting-diagnostics` antes de tentar outra correção.
+Publique pelo Git com os hooks ativos, após aprovar as verificações locais, e mantenha
+a PR em Draft enquanto a validação do GitHub Actions estiver pendente ou falhar.
+Commits pela API e `--no-verify` contornam essas proteções.
+Se `npm run check` estiver bloqueado, preserve as alterações localmente e registre o impedimento.
+
+`npm run typecheck` examina os templates pelo Angular e os arquivos TypeScript de aplicação,
+servidor, testes, fixtures e experimentos, sem gerar um build. `npm run lint` verifica
+Promises, inscrições RxJS, contratos Angular e semântica de HTML, inclusive templates inline.
+A verificação de imports existente continua responsável pelos limites arquiteturais.
+
+Antes do commit, investigue, implemente e revise. Execute `npm run check` sobre o conteúdo
+preparado e investigue avisos e erros. Em um ambiente com navegadores instalados,
+`npm run preflight` também executa segurança em Chromium, E2E e hidratação SSR.
 
 ## Revisão e integração
 
 - Use o [modelo de pull request](.github/pull_request_template.md) e descreva o comportamento,
   os consumidores afetados, as responsabilidades e as evidências de validação.
-- Execute `npm ci`, `npm run check` e `npm run test:e2e:types`. Para fluxos de navegador,
-  execute `npm run test:e2e` com o build e os navegadores correspondentes à versão do lockfile.
+- Antes do merge, o check obrigatório `Validate Sanaka` precisa aprovar Linux, Windows,
+  WordPress/Óbolos, segurança em Chromium, E2E em desktop e mobile e o experimento SSR.
+  As falhas de formatação incluem o artefato `formatting-diagnostics`.
 - Investigue warnings com a mesma prioridade dos errors, mesmo sem impacto funcional.
   Não silencie avisos nem aceite defeitos de implementação porque a aplicação funciona.
 - Verifique todos os workflows no commit efetivamente revisado. Um check cancelado não é uma

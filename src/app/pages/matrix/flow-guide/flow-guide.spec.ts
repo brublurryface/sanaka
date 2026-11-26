@@ -55,7 +55,7 @@ describe('MatrixFlowGuide', () => {
 
   it('should ask the parent page to reset the experiment', () => {
     const fixture = TestBed.createComponent(MatrixFlowGuide);
-    const emitSpy = vi.spyOn(fixture.componentInstance.reset, 'emit');
+    const emitSpy = vi.spyOn(fixture.componentInstance.resetRequested, 'emit');
 
     fixture.detectChanges();
     fixture.nativeElement.querySelector('button').click();

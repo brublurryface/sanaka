@@ -48,9 +48,10 @@ export class SanctuaryHero {
       // decode() é assíncrono mesmo quando a imagem já foi decodificada.
       // Uma cena baixada tem uma janela curta para concluir essa confirmação,
       // evitando solicitar Nandinī por uma disputa com o próximo frame.
-      const loading = (cached ? timer(cachedSceneGraceMs) : animationFrames())
-        .pipe(take(1))
-        .subscribe(() => this.sceneState.set('loading'));
+      const loadingTrigger: Observable<unknown> = cached
+        ? timer(cachedSceneGraceMs)
+        : animationFrames();
+      const loading = loadingTrigger.pipe(take(1)).subscribe(() => this.sceneState.set('loading'));
 
       const settled: Observable<unknown> = cached
         ? of(null)

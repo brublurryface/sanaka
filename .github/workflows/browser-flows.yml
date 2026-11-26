@@ -1,7 +1,7 @@
 name: Browser critical flows
 
 on:
-  pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -39,11 +39,11 @@ jobs:
         run: npm run build
       - name: Exercise critical browser flows
         run: npm run test:e2e
-      - name: Keep failure diagnostics
-        if: ${{ failure() && !cancelled() }}
+      - name: Keep browser diagnostics including warnings
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: browser-failure-diagnostics
+          name: browser-diagnostics
           path: |
             playwright-report/
             test-results/
