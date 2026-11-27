@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 import { validCommitMessage, validatePush, validateStaged } from './git-policy.mjs';
+import { runNpm } from './npm-process.mjs';
 
 function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
@@ -65,10 +66,7 @@ function checkPush() {
 }
 
 function runValidation(script) {
-  const result = spawnSync('npm', ['run', script], {
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  });
+  const result = runNpm(`npm run ${script}`, { stdio: 'inherit' });
   if (result.error || result.status !== 0) {
     throw new Error('Validação local falhou. Corrija a causa antes de enviar.');
   }

@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { validCommitMessage, validatePush, validateStaged } from './git-policy.mjs';
+import { runNpm } from './npm-process.mjs';
 
 test('aceita os tipos de commit do Sanaka e mensagens geradas pelo Git', () => {
   for (const message of [
@@ -43,4 +46,36 @@ test('não impede exclusões de refs ou envio exclusivo de tags', () => {
 test('não aceita um push de várias revisões com a validação de apenas uma', () => {
   const push = 'refs/heads/a abc refs/heads/a 000\nrefs/heads/b def refs/heads/b 000\n';
   assert.throws(() => validatePush(push, 'abc', false), /checkout/u);
+});
+
+test('consulta o npm exigido sem deprecações na execução real do processo', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const source = `
+    import { runNpm } from ${JSON.stringify(new URL('./npm-process.mjs', import.meta.url).href)};
+    const result = runNpm('npm --version', { encoding: 'utf8' });
+    process.stdout.write(result.stdout);
+    process.stderr.write(result.stderr);
+    process.exitCode = result.status ?? 1;
+  `;
+  const result = spawnSync(
+    process.execPath,
+    ['--throw-deprecation', '--input-type=module', '-e', source],
+    {
+      encoding: 'utf8',
+    },
+  );
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.equal(result.stdout.trim(), manifest.packageManager.replace(/^npm@/u, ''));
+});
+
+test('rejeita comandos e argumentos fora dos três contratos npm permitidos', () => {
+  for (const command of [
+    'npm install',
+    'npm --version; echo unexpected',
+    'npm run check -- --extra',
+  ]) {
+    assert.throws(() => runNpm(command, { encoding: 'utf8' }), /não permitido/u);
+  }
 });

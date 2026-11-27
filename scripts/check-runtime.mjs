@@ -1,13 +1,11 @@
-import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+
+import { runNpm } from './npm-process.mjs';
 
 const expectedNode = readFileSync(new URL('../.node-version', import.meta.url), 'utf8').trim();
 const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const expectedNpm = manifest.packageManager.replace(/^npm@/u, '');
-const npm = spawnSync('npm', ['--version'], {
-  encoding: 'utf8',
-  shell: process.platform === 'win32',
-});
+const npm = runNpm('npm --version', { encoding: 'utf8' });
 
 if (
   process.versions.node !== expectedNode ||
