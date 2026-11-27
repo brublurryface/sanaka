@@ -62,6 +62,14 @@
 - A failing test does not automatically mean production code is wrong.
 - Before changing production behavior to satisfy a test, determine what the intended product behavior actually is.
 
+## Collaboration and continuity
+
+- The author owns creative, editorial, visual and product decisions. The developer owns implementation, routine technical decisions, investigation, reuse, validation and delivery tracking within the authorized scope. Ask for missing decisions or access only when they actually prevent progress.
+- At the start of each session, read [the continuity record](../docs/development-continuity.md), inspect the working tree and confirm the active PR and its revision. Recover context from the repository before asking the author to reconstruct a previous conversation.
+- Update that record after meaningful milestones and when preparing a handoff. Keep the active delivery, approved decisions, local and remote revisions, validation evidence, blockers and next action current. Reference existing rules and reports rather than copying them into a second policy or growing transcript.
+- Distinguish local work, code published on a branch, CI approval, merge and production deployment. A local commit or a successful build does not establish the later states. Reconcile stale records with current evidence and the author's latest instructions.
+- Finish or explicitly hand off the active delivery before opening another workstream. Record unrelated findings in the existing issue or backlog, with evidence and a completion criterion.
+
 ## Workflow
 
 - Keep branch names in English, following the purpose prefixes and contribution policy in [CONTRIBUTING.md](../CONTRIBUTING.md).
