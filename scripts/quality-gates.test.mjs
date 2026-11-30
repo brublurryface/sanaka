@@ -8,7 +8,13 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const eslint = new ESLint();
+const eslint = new ESLint({
+  // As amostras em memória substituem o texto do arquivo entre chamadas.
+  // O programa estático inferido no CI lê o arquivo original do disco.
+  overrideConfig: {
+    languageOptions: { parserOptions: { disallowAutomaticSingleRunInference: true } },
+  },
+});
 
 test('o compilador Angular rejeita uma propriedade inexistente no template', () => {
   const root = new URL('../', import.meta.url);

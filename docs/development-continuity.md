@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência: 27/11/2026, horário de São Paulo.
+Última conferência: 30/11/2026, horário de São Paulo.
 
 Este é o ponto de retomada entre sessões. Atualize o estado da entrega sem acumular
 transcrições de chats. Confirme as revisões e os resultados atuais antes de trabalhar:
@@ -23,29 +23,32 @@ Estabilizar a [PR #125](https://github.com/brublurryface/sanaka/pull/125), na br
 inclui a correção de tipagem da Home, a confiabilidade dos testes e das fixtures,
 as proteções de desenvolvimento e a revisão do comportamento de loading da Nandinī.
 
-| Local da evidência      | Estado na última conferência                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| GitHub                  | PR aberta em Draft, apontando para `e07120733831f153e80117915fb7d357611d12e7`.                                              |
-| Implementação preparada | Commit local `f229349b32d8d0d9591a3fb0822dd2593f384033`, criado pelo Git com hooks ativos.                                  |
-| Cópia da autora         | O terminal enviado em 27/11 confirma a importação de `f229349` por fast-forward e a instalação de 530 pacotes com `npm ci`. |
-| Ambiente da autora      | Node `24.15.0`, npm `11.12.1`. O novo instalador dos hooks recusou a versão de Node, pois `.node-version` exige `24.22.1`.  |
-| Extensão desta sessão   | Correção de `DEP0190` em `45174af`, seguida deste registro de continuidade. Ambos ainda dependem de publicação pelo Git.    |
-| Produção                | Nenhum merge ou deploy desta entrega foi confirmado.                                                                        |
+| Local da evidência   | Estado na última conferência                                                                                                                       |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Publicação examinada | PR em Draft, com `4f23a113a890074d399d2ef41d9c7ecee381173a` publicado em 30/11, antes da correção das fixtures.                                    |
+| Windows da autora    | Node `24.22.1`, npm `11.12.1`, hook de pre-push aprovado com 889 testes Angular, 368 de servidor e build. O aviso `DEP0190` não se repetiu no log. |
+| GitHub Actions       | `Validate Sanaka` reprovado em `4f23a11`; SSR e Óbolos aprovados.                                                                                  |
+| Produção             | Nenhum merge ou deploy desta entrega foi confirmado.                                                                                               |
 
-O pacote `sanaka-pr125-f229349.bundle` contém a implementação de `f229349`, com
-pré-requisito `e071207`. Sua importação já foi concluída pela autora. Ele não inclui
-a extensão documental nem a correção de Windows preparadas depois desse commit.
+A instalação pelo NVM resolveu a mistura de arquivos de Node e npm na pasta
+da versão anterior. A transferência manual por bundle foi uma exceção e foi encerrada.
+O envio das próximas correções cabe ao ambiente de desenvolvimento.
+O estado da publicação e dos checks deve ser confirmado na PR, usando seu SHA
+atual. As evidências abaixo identificam as revisões a que pertencem.
 
 ## Decisões aprovadas que afetam a retomada
 
 - A autora conduz a criação e revisa o resultado. O desenvolvimento mantém o contexto,
   investiga os impedimentos e assume as decisões técnicas rotineiras.
-- O fluxo revisto exige `npm run check` local antes do envio, com hooks ativos.
+- O fluxo revisto exige `npm run check` local antes do envio.
   Navegador e SSR também são obrigatórios para integrar, por meio do agregador
-  `Validate Sanaka`. O protocolo completo está em CONTRIBUTING.md; a revisão foi
-  aprovada pela autora após o bloqueio de execução local dos navegadores.
-- Não voltar a usar commits pela API ou `--no-verify` para publicar código sem as
-  validações exigidas. A PR permanece em Draft enquanto houver falhas ou pendências.
+  `Validate Sanaka`. O protocolo completo está em CONTRIBUTING.md.
+- A publicação usa o conector GitHub autenticado ou o Git com hooks. O conteúdo
+  enviado deve corresponder à árvore validada localmente. A PR permanece em Draft
+  enquanto houver falhas ou pendências.
+- Os procedimentos técnicos foram propostos pelo desenvolvimento e são revisáveis.
+  A autora definiu a excelência como objetivo e, em 30/11, pediu a revisão das
+  rotinas que estavam impedindo a entrega.
 - Preservar integralmente Nandinī, Saṃvit e os demais assets aprovados. A janela de
   150 ms para imagem já baixada permanece uma hipótese dependente da regressão real
   em navegador; os testes unitários não comprovam essa condição do Chromium mobile.
@@ -66,36 +69,40 @@ A extensão de continuidade e execução npm também passou `npm run check` em
 27/11/2026, no mesmo conjunto de versões e com as mesmas contagens e cobertura
 de aplicação e servidor. Os oito testes da política de Git incluem a consulta
 real do npm com deprecações convertidas em erro e a rejeição de comandos extras.
-Esse resultado foi obtido em Linux; a execução Windows continua pendente.
+Esse resultado foi obtido em Linux. Em 30/11, o log da autora confirmou também
+a aprovação do pre-push em Windows para `4f23a11`.
 
-Os três workflows remotos consultados continuam com falha no antigo `e071207`:
-[Validate Sanaka](https://github.com/brublurryface/sanaka/actions/runs/45696822287),
-[Browser critical flows](https://github.com/brublurryface/sanaka/actions/runs/45696822294)
-e [Article SSR experiment](https://github.com/brublurryface/sanaka/actions/runs/45696822275).
-A nova implementação ainda não possui resultados remotos.
+O [workflow de `4f23a11`](https://github.com/brublurryface/sanaka/actions/runs/46456240869)
+aprovou SSR, incluindo hidratação, e Óbolos. O navegador aprovou 173 de 175 cenários,
+incluindo Nandinī nos três perfis configurados. Os dois casos reprovados registraram
+CSP em Chromium no teste de Analytics ao voltar de um artigo indisponível para a
+biblioteca. A comparação visual manual continua pendente.
 
-O ambiente que preparou a correção não conseguiu executar os navegadores exigidos.
-Continuam pendentes a regressão da Home no navegador, as verificações de fontes e
-CSP, a comparação visual desktop/mobile e a hidratação SSR. Não registrar esses
-itens como aprovados ou como zero falhas observadas.
+O cenário de Analytics combinava um ID simulado com a CSP do servidor de prévia, que
+desabilita Analytics. Foi preparado um servidor local com ID sintético que fornece
+configuração e CSP coerentes. O script externo continua simulado e as asserções de
+CSP continuam ativas.
+
+Em Linux e Windows, o lint do código passou e três testes das regras falharam.
+`CI=true` reproduziu a inferência do programa estático do TypeScript, que leu do
+disco os arquivos usados como referência para amostras em memória. A instância
+do ESLint usada pelas amostras foi configurada para processá-las em memória.
+Os seis testes de qualidade passaram localmente com `CI=true`. Os relatórios de
+cobertura remotos não existiam porque esses jobs pararam antes de executar a cobertura.
+
+A correção local `78e788c` passou pelo pre-push completo com `CI=true`, em um
+destino Git isolado. A autenticação do terminal parou por bloqueio da política
+de rede durante a troca do token. O conector GitHub autenticado passa a ser o
+meio de publicação desta entrega, com conferência da árvore e do SHA anterior da branch.
 
 ## Impedimentos e próxima ação
 
-1. Atualizar o Node da autora para `24.22.1`, conservando npm `11.12.1`, e reinstalar
-   as dependências e os hooks conforme CONTRIBUTING.md. A importação de `f229349`
-   já deu certo e não precisa ser repetida.
-2. Publicar a revisão final pelo Git com hooks. A sessão de desenvolvimento não
-   dispõe de autenticação do Git no terminal; o acesso do conector ao GitHub é
-   separado. Não solicitar senhas ou tokens no chat.
-3. Acompanhar os workflows no SHA efetivamente publicado. Investigar cada falha e
+1. Publicar a correção das fixtures e do protocolo pelo conector GitHub, após validar
+   o conteúdo final e conferir a igualdade das árvores local e remota.
+2. Acompanhar os workflows no SHA efetivamente publicado. Investigar cada falha e
    warning antes de outra publicação, sem utilizar o CI como tentativa de compilação.
-4. Conferir as evidências de navegador e SSR e manter a PR em Draft até a validação
+3. Conferir as evidências de navegador e SSR e manter a PR em Draft até a validação
    obrigatória concluir. A autora revisa e realiza o merge.
-
-O aviso `DEP0190` do terminal foi reproduzido: os scripts passavam argumentos
-separados junto de `shell: true`. A correção posterior a `f229349` centraliza a
-execução dos comandos npm permitidos, preservando a chamada necessária no Windows.
-Registrar a revisão validada e o resultado Windows antes de encerrar essa pendência.
 
 ## Como deixar a próxima retomada pronta
 

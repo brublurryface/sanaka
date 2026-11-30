@@ -1,5 +1,6 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 
+import { analyticsFixtureId as fixtureId, analyticsFixtureOrigin } from './fixtures/analytics';
 import { article } from './fixtures/wordpress';
 import { expectReady, fullPageLoading } from './support/assertions';
 import { expectSabalaReady } from './support/sabala-renderer';
@@ -8,23 +9,21 @@ import { expect, test } from './support/site';
 test.use({ storageState: { cookies: [], origins: [] } });
 
 const publicOrigin = 'https://sanaka.com.br';
-const fixtureId = 'G-TEST000001';
 const storageKey = `sanaka.analytics.v1.${fixtureId}`;
 const cookieQuote =
   'Lembre-se que você aceitou todos os cookies antes de aceitar um corpo físico, hein?';
 
-async function isolatedAnalytics(page: Page, request: APIRequestContext, baseURL: string) {
+async function isolatedAnalytics(page: Page, request: APIRequestContext) {
   let tagLoads = 0;
-  const fixtureOrigin = new URL(baseURL).origin;
-  expect(new URL(fixtureOrigin).hostname).toBe('127.0.0.1');
+  expect(new URL(analyticsFixtureOrigin).hostname).toBe('127.0.0.1');
   // The public origin exists only in this browser fixture. Every response is local or simulated.
   await page.route(`${publicOrigin}/**`, async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === '/api/security/csp-reports') return route.fulfill({ status: 204 });
     expect(route.request().method()).toBe('GET');
-    if (url.pathname === '/api/analytics/config')
-      return route.fulfill({ json: { measurementId: fixtureId } });
-    const local = await request.get(fixtureOrigin + url.pathname + url.search, { maxRedirects: 0 });
+    const local = await request.get(analyticsFixtureOrigin + url.pathname + url.search, {
+      maxRedirects: 0,
+    });
     await route.fulfill({ response: local });
   });
   await page.route('https://www.googletagmanager.com/**', async (route) => {
@@ -167,10 +166,9 @@ test('keeps the local cookie banner in view while scrolling and remembers the ch
 test('measures published pages once after consent, filters URL data, and honors withdrawal', async ({
   page,
   request,
-  baseURL,
   site,
 }) => {
-  const tagLoads = await isolatedAnalytics(page, request, baseURL!);
+  const tagLoads = await isolatedAnalytics(page, request);
   await page.goto(`${publicOrigin}/posts/${article.slug}?email=synthetic@example.test#editorial`, {
     referer: 'https://origem.example/private?token=synthetic',
   });
@@ -251,8 +249,8 @@ test('measures published pages once after consent, filters URL data, and honors 
   expect(tagLoads()).toBe(1);
 });
 
-test('leaves collection off after an initial refusal', async ({ page, request, baseURL }) => {
-  const tagLoads = await isolatedAnalytics(page, request, baseURL!);
+test('leaves collection off after an initial refusal', async ({ page, request }) => {
+  const tagLoads = await isolatedAnalytics(page, request);
   await page.goto(`${publicOrigin}/`);
   await page.getByRole('button', { name: 'Recusar análise' }).click();
   await page.reload();
@@ -268,9 +266,8 @@ test('leaves the tag unloaded on an unavailable article, even with saved consent
   page,
   site,
   request,
-  baseURL,
 }) => {
-  const tagLoads = await isolatedAnalytics(page, request, baseURL!);
+  const tagLoads = await isolatedAnalytics(page, request);
   await page.addInitScript(
     ({ origin, key }) => {
       if (location.origin === origin) localStorage.setItem(key, 'granted');
@@ -288,5 +285,6 @@ test('leaves the tag unloaded on an unavailable article, even with saved consent
   await page.getByRole('link', { name: 'Voltar à biblioteca' }).click();
   await expectReady(page);
   await expect.poll(async () => (await pageViews(page)).length).toBe(1);
+  await expect.poll(tagLoads).toBe(1);
   expect(JSON.stringify(await commands(page))).not.toMatch(/publicacao-indisponivel|synthetic/);
 });

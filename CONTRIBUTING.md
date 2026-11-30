@@ -32,7 +32,7 @@ identificadores em inglês. Exemplo: `test(coverage): reject a coverage regressi
 Separe mudanças com responsabilidades independentes. Uma correção de funcionalidade que
 inclui seu teste de regressão continua sendo uma entrega `fix/`.
 
-## Validação antes do push
+## Validação e publicação
 
 Use a versão de Node registrada em `.node-version` e a versão de npm de `package.json`.
 Após `npm ci`, execute `npm run hooks:install` uma vez em cada clone local.
@@ -48,10 +48,22 @@ O comando `npm run check` reutiliza as mesmas fases de formatação, análise es
 auditoria, testes e build executadas no CI. Para corrigir a formatação, use
 `npm exec -- prettier --write caminho/do/arquivo` e prepare novamente a alteração.
 
-Publique pelo Git com os hooks ativos, após aprovar as verificações locais, e mantenha
-a PR em Draft enquanto a validação do GitHub Actions estiver pendente ou falhar.
-Commits pela API e `--no-verify` contornam essas proteções.
-Se `npm run check` estiver bloqueado, preserve as alterações localmente e registre o impedimento.
+A publicação pode usar o conector GitHub autenticado ou o Git com os hooks ativos.
+Execute `npm run check` sobre o conteúdo final antes de publicar e mantenha a PR em
+Draft enquanto a validação obrigatória do GitHub Actions estiver pendente ou falhar.
+
+Na publicação pelo conector, envie os arquivos do commit local validado e compare o
+SHA da árvore Git criada no GitHub com o da árvore validada. Atualize a branch
+conferindo seu SHA anterior, com avanço normal. Registre o commit local validado,
+a árvore e o commit publicado na PR. O GitHub pode gerar outro SHA de commit por
+causa dos metadados, por isso a correspondência dos arquivos é conferida pela árvore.
+Consulte os workflows no SHA efetivamente publicado.
+
+O desenvolvimento assume a preparação, a validação, a publicação e a investigação
+dos impedimentos técnicos. Procedimentos propostos pelo desenvolvimento devem ser
+revistos quando dificultarem a entrega. Uma limitação do terminal deve ser avaliada
+junto dos conectores disponíveis para executar a ação já autorizada.
+Se `npm run check` estiver bloqueado, preserve as alterações e registre a causa.
 
 `npm run typecheck` examina os templates pelo Angular e os arquivos TypeScript de aplicação,
 servidor, testes, fixtures e experimentos, sem gerar um build. `npm run lint` verifica

@@ -1,6 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
 
+import { analyticsFixtureId, analyticsFixtureOrigin } from './e2e/fixtures/analytics';
+
 const baseURL = 'http://127.0.0.1:4300';
+
+function localServer(origin: string, analytics: boolean) {
+  return {
+    command: 'node dist/sanaka/server/server.mjs',
+    url: `${origin}/api/health`,
+    reuseExistingServer: false,
+    timeout: 30_000,
+    env: {
+      PORT: new URL(origin).port,
+      NG_ALLOWED_HOSTS: '127.0.0.1,localhost',
+      TRUST_PROXY_HOPS: '0',
+      SITE_NOINDEX: String(!analytics),
+      SANAKA_GA4_MEASUREMENT_ID: analytics ? analyticsFixtureId : '',
+    },
+  };
+}
 
 export default defineConfig({
   testDir: './e2e',
@@ -46,16 +64,6 @@ export default defineConfig({
       use: { ...devices['iPhone 13'] },
     },
   ],
-  webServer: {
-    command: 'node dist/sanaka/server/server.mjs',
-    url: `${baseURL}/api/health`,
-    reuseExistingServer: false,
-    timeout: 30_000,
-    env: {
-      PORT: '4300',
-      NG_ALLOWED_HOSTS: '127.0.0.1,localhost',
-      TRUST_PROXY_HOPS: '0',
-      SITE_NOINDEX: 'true',
-    },
-  },
+  // Cada cenário recebe a configuração e a CSP do mesmo processo.
+  webServer: [localServer(baseURL, false), localServer(analyticsFixtureOrigin, true)],
 });

@@ -65,6 +65,7 @@
 ## Collaboration and continuity
 
 - The author owns creative, editorial, visual and product decisions. The developer owns implementation, routine technical decisions, investigation, reuse, validation and delivery tracking within the authorized scope. Ask for missing decisions or access only when they actually prevent progress.
+- Development procedures are technical decisions that must support the author's goals. Correct an obstructive developer-introduced requirement at its source while preserving quality checks and the authorized scope. Attribute proposals and decisions accurately.
 - At the start of each session, read [the continuity record](../docs/development-continuity.md), inspect the working tree and confirm the active PR and its revision. Recover context from the repository before asking the author to reconstruct a previous conversation.
 - Update that record after meaningful milestones and when preparing a handoff. Keep the active delivery, approved decisions, local and remote revisions, validation evidence, blockers and next action current. Reference existing rules and reports rather than copying them into a second policy or growing transcript.
 - Distinguish local work, code published on a branch, CI approval, merge and production deployment. A local commit or a successful build does not establish the later states. Reconcile stale records with current evidence and the author's latest instructions.
@@ -76,7 +77,7 @@
 - Use a short, descriptive scope after the prefix; do not add tool or assistant names such as `codex/`.
 - Keep one active pull request for the same delivery. Link and close a superseded proposal only after its replacement is ready; preserve review history.
 - Read relevant files before editing them.
-- Establish the pinned local toolchain, run npm ci and install the Git hooks before editing. Pass npm run check before publishing through Git with the hooks enabled. Keep the PR in Draft pending the required GitHub Actions check, including browser and SSR jobs. Record failures and the revision checked. Do not bypass hooks with API commits or --no-verify.
+- Establish the pinned local toolchain, run npm ci and install the Git hooks before editing. Pass npm run check against the final local content before publishing. Use the authenticated GitHub connector or Git with hooks enabled. For connector publication, send files from the validated local commit, compare the returned Git tree SHA with the validated tree, and update the branch using its expected head without force. Record the local and published revisions and check CI on the published SHA. Keep the PR in Draft pending the required GitHub Actions check, including browser and SSR jobs. Preserve the validation gates, including when the publication method changes.
 - When formatting fails in CI, inspect the exact formatting patch before publishing another correction. Never weaken the formatting gate.
 - Keep changes strictly inside the requested scope.
 - Preserve unrelated code.
