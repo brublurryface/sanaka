@@ -195,14 +195,15 @@ as variáveis de ambiente e a conferência anterior à troca do domínio estão 
 
 ### Orientação e continuidade
 
-| Documento                                                                         | Onde se localizar                                                      |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [AGENTS.md](./AGENTS.md)                                                          | Orientações de desenvolvimento, arquitetura, reutilização e publicação |
-| [Continuidade](./docs/development-continuity.md)                                  | Entrega ativa, revisões, evidências e próxima ação entre sessões       |
-| [Revisão arquitetural](./docs/architecture/sanaka-architecture-review-2026-11.md) | Escopo da auditoria do Sanaka inteiro e critérios de conclusão         |
-| [Limites de arquitetura](./docs/architecture-boundaries.md)                       | Propriedade do estado e dependências permitidas                        |
-| [Qualidade dos testes](./docs/testing-quality.md)                                 | Cobertura, suítes, evidências e limitações                             |
-| [Óbolos de Sanaka](./wordpress/README.md)                                         | Plugin, painel, recibos e integração WordPress                         |
+| Documento                                                                                                | Onde se localizar                                                                 |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [AGENTS.md](./AGENTS.md)                                                                                 | Orientações de desenvolvimento, arquitetura, reutilização e publicação            |
+| [Continuidade](./docs/development-continuity.md)                                                         | Entrega ativa, revisões, evidências e próxima ação entre sessões                  |
+| [Revisão arquitetural](./docs/architecture/sanaka-architecture-review-2026-11.md)                        | Escopo da auditoria do Sanaka inteiro e critérios de conclusão                    |
+| [Limites de arquitetura](./docs/architecture-boundaries.md)                                              | Propriedade do estado e dependências permitidas                                   |
+| [Qualidade dos testes](./docs/testing-quality.md)                                                        | Cobertura, suítes, evidências e limitações                                        |
+| [Diagnóstico e plano de ação](./docs/architecture/development-process-audit-2026-11-25.md#plano-de-acao) | Requisitos de excelência, evidências, cobertura do AGENTS.md e próximas correções |
+| [Óbolos de Sanaka](./wordpress/README.md)                                                                | Plugin, painel, recibos e integração WordPress                                    |
 
 Configuração das integrações: [contato](./docs/contact-form-deployment.md),
 [Newsletter](./docs/newsletter-brevo.md) e [Google Analytics](./docs/google-analytics.md).
@@ -395,14 +396,15 @@ environment variables, and the checks required before switching the public domai
 
 ### Guidance and continuity
 
-| Document                                                                         | What to find                                                          |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [AGENTS.md](./AGENTS.md)                                                         | Development, architecture, reuse, and publication guidance            |
-| [Continuity](./docs/development-continuity.md)                                   | Active delivery, revisions, evidence, and next action across sessions |
-| [Architecture review](./docs/architecture/sanaka-architecture-review-2026-11.md) | Application-wide audit scope and completion criteria                  |
-| [Architecture boundaries](./docs/architecture-boundaries.md)                     | State ownership and permitted dependencies                            |
-| [Test quality](./docs/testing-quality.md)                                        | Coverage, suites, evidence, and limitations                           |
-| [Óbolos de Sanaka](./wordpress/README.md)                                        | WordPress plugin, panel, receipts, and integration                    |
+| Document                                                                                                | What to find                                                            |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [AGENTS.md](./AGENTS.md)                                                                                | Development, architecture, reuse, and publication guidance              |
+| [Continuity](./docs/development-continuity.md)                                                          | Active delivery, revisions, evidence, and next action across sessions   |
+| [Architecture review](./docs/architecture/sanaka-architecture-review-2026-11.md)                        | Application-wide audit scope and completion criteria                    |
+| [Architecture boundaries](./docs/architecture-boundaries.md)                                            | State ownership and permitted dependencies                              |
+| [Test quality](./docs/testing-quality.md)                                                               | Coverage, suites, evidence, and limitations                             |
+| [Assessment and action plan](./docs/architecture/development-process-audit-2026-11-25.md#plano-de-acao) | Excellence criteria, evidence, AGENTS.md coverage, and next corrections |
+| [Óbolos de Sanaka](./wordpress/README.md)                                                               | WordPress plugin, panel, receipts, and integration                      |
 
 Integration configuration: [contact](./docs/contact-form-deployment.md),
 [Newsletter](./docs/newsletter-brevo.md), and [Google Analytics](./docs/google-analytics.md).

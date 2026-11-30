@@ -1,132 +1,76 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência: 30/11/2026, horário de São Paulo.
+Última conferência técnica: 30/11/2026, horário de São Paulo.
 
-Este é o ponto de retomada entre sessões. Atualize o estado da entrega sem acumular
-transcrições de chats. Confirme as revisões e os resultados atuais antes de trabalhar:
-este registro descreve a última conferência, não consulta o GitHub automaticamente.
+Este arquivo é o ponto de retomada, com revisões e limites explícitos. A PR e seus
+checks são a fonte do estado atual de publicação e revisão. As revisões abaixo
+identificam a evidência examinada; não são uma previsão do SHA do commit que
+publicará esta documentação. Confira a PR antes de retomar.
 
-## Onde estão os acordos
+## Orientação, estado e evidência
 
-- [AGENTS.md](../AGENTS.md): documento único de orientação para colaboração,
-  arquitetura, reutilização, comentários, ambiente, validação e publicação.
-- [Estratégia de testes](testing-quality.md): contratos, evidências e limites das suítes.
-- [Revisão arquitetural](architecture/sanaka-architecture-review-2026-11.md): escopo
-  amplo da issue #113. A auditoria continua acompanhada ali, sem reiniciar a cada chat.
+- [AGENTS.md](../AGENTS.md): orientação vigente de colaboração e desenvolvimento.
+- [Diagnóstico e plano de ação](architecture/development-process-audit-2026-11-25.md#plano-de-acao):
+  causas D01–D09, requisitos R01–R25 e ações A00–A12.
+- [Revisão arquitetural](architecture/sanaka-architecture-review-2026-11.md):
+  inventário histórico, consumidores e escopo amplo da issue #113.
+- [Qualidade dos testes](testing-quality.md): contratos e limites das suítes.
 
 ## Entrega ativa
 
-Estabilizar a [PR #125](https://github.com/brublurryface/sanaka/pull/125), na branch
-`refactor/style-reusability`, preservando as artes e animações aprovadas. A entrega
-inclui a correção de tipagem da Home, a confiabilidade dos testes e das fixtures,
-as proteções de desenvolvimento e a revisão do comportamento de loading da Nandinī.
+[PR #125](https://github.com/brublurryface/sanaka/pull/125), branch
+refactor/style-reusability. A correção de código e a consolidação inicial da
+documentação foram publicadas. A autora solicitou agora aprofundar o diagnóstico,
+explicitar a régua de avaliação com agentes e registrar o plano nesta mesma PR.
 
-| Local da evidência   | Estado na última conferência                                                                                                                          |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publicação examinada | PR em Draft, com `97c98e87100c3a811b51e00426a956295c4a6883` publicado em 30/11, incluindo a correção das fixtures.                                    |
-| Windows da autora    | Node `24.22.1`, npm `11.12.1`, hook de pre-push aprovado com 889 testes Angular, 368 de servidor e build. O aviso `DEP0190` não se repetiu no log.    |
-| GitHub Actions       | `Validate Sanaka` aprovado em `97c98e8`: Linux, Windows, WordPress/Óbolos, navegador e SSR com resultado `success`.                                   |
-| Revisão documental   | Consolidação das orientações em AGENTS.md e atualização bilíngue do README. Consultar a revisão mais recente da PR para os checks desta documentação. |
-| Produção             | Nenhum merge ou deploy desta entrega foi confirmado.                                                                                                  |
+Esta extensão corresponde a A00. Modifica documentação e o template de PR.
+As ações A01–A12 têm destinos e aceites no plano; suas correções de produto e
+verificações operacionais não foram executadas como parte desta revisão documental.
 
-A instalação pelo NVM resolveu a mistura de arquivos de Node e npm na pasta
-da versão anterior. A transferência manual por bundle foi uma exceção e foi encerrada.
-O envio das próximas correções cabe ao ambiente de desenvolvimento.
-O estado da publicação e dos checks deve ser confirmado na PR, usando seu SHA
-atual. As evidências abaixo identificam as revisões a que pertencem.
+| Evidência                                     | Revisão examinada e alcance                                                                                                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Código e documentação anteriores a este plano | 3d00958d85129468cdd6dd5108bf00ea0a9443d1, publicado em 30/11.                                                                                                                                     |
+| Validação remota dessa base                   | [Validate Sanaka](https://github.com/brublurryface/sanaka/actions/runs/46490324987): Linux, Windows, WordPress/Óbolos, navegador e SSR aprovados.                                                 |
+| Contagens dessa execução                      | 889 testes Angular, 368 de servidor, 16 de segurança em Chromium, 175 cenários de navegador e dez verificações de hidratação SSR.                                                                 |
+| Conteúdo local antes desta extensão           | f66a23e0473f2b6b3fc175fe8c1c5ae8f42c4dcb e publicação 3d00958 têm a mesma árvore 29b49710e9cc69940d5de38da653fa16c2068e86.                                                                        |
+| Publicação desta extensão documental          | Consultar na descrição da PR o commit local, a árvore correspondente, o commit publicado e o resultado dos checks desse SHA. O resultado da base acima não aprova automaticamente a nova revisão. |
+| Estado da PR                                  | Foi recolocada em Draft para esta ampliação. O estado corrente, após as validações e o acompanhamento, deve ser consultado na PR.                                                                 |
+| Produção                                      | Nenhum merge ou deploy da #125 foi realizado pelo desenvolvimento. Não houve nova inspeção de produção nesta avaliação.                                                                           |
 
-## Orientações para a retomada
+## Causas já corrigidas e limites atuais
 
-- A autora conduz a criação e revisa o resultado. O desenvolvimento mantém o contexto,
-  investiga os impedimentos e assume as decisões técnicas rotineiras.
-- As verificações locais são proporcionais à alteração, conforme AGENTS.md.
-  Código passa por `npm run check`. Documentação recebe conferência de formatação,
-  links, comandos e configuração. Navegador e SSR são obrigatórios para integrar,
-  por meio do agregador `Validate Sanaka`.
-- A publicação segue AGENTS.md, com correspondência entre a árvore validada e a
-  publicada. A PR permanece em Draft enquanto houver falhas ou validações obrigatórias pendentes.
-- Os procedimentos técnicos foram propostos pelo desenvolvimento e são revisáveis.
-  A autora definiu a excelência como objetivo e, em 30/11, pediu a revisão das
-  rotinas que estavam impedindo a entrega.
-- As instruções foram consolidadas no AGENTS.md, com referência no README.
-  O registro de continuidade guarda o estado da entrega, e os relatórios guardam evidências.
-- Preservar integralmente Nandinī, Saṃvit e os demais assets aprovados. A janela de
-  150 ms para imagem já baixada permanece uma hipótese dependente da regressão real
-  em navegador; os testes unitários não comprovam essa condição do Chromium mobile.
-- Merge, deploy e exclusão de branches dependem de autorização da autora.
+A correção de tipagem da Home, o controle dos timers nos testes, a configuração
+das amostras de ESLint com CI=true e a coerência entre Analytics e CSP foram
+validados na base acima. As fixtures de fontes agora usam bytes, MIME, hashes e
+licenças próprios. A janela existente de 150 ms para a imagem já baixada passou
+nos cenários de navegador; isso não certifica todos os dispositivos e condições.
 
-## Evidências conhecidas e seus limites
+O ambiente local executou a validação completa de código com Node 24.22.1 e npm
+11.12.1. O navegador local ficou impedido por HTTP 403 no download e por ausência
+de executável funcional. As evidências de navegador e hidratação acima são do CI.
+A comparação visual manual do conjunto da PR permanece identificada como pendente.
 
-O [relatório de processo](architecture/development-process-audit-2026-11-25.md)
-registra a investigação inicial, as causas e as métricas. Suas seções históricas
-sobre preflight e proteção de branches antecedem o fluxo revisto acima.
+A publicação pelo conector autenticado já foi comprovada com igualdade da árvore
+local e remota e conferência do SHA anterior da branch. O problema de autenticação
+do terminal não exige retomar a transferência por bundles. As versões vigentes e
+os procedimentos aplicáveis continuam definidos em AGENTS.md.
 
-Na implementação `f229349`, `npm run check` passou com Node `24.22.1` e npm
-`11.12.1`: 889 testes Angular, 368 de servidor, análise estática, cobertura,
-duplicação e build de produção. O commit e o pre-push foram exercitados com hooks.
-Esses resultados locais não são resultados de GitHub Actions.
+## Próxima ação delimitada
 
-A extensão de continuidade e execução npm também passou `npm run check` em
-27/11/2026, no mesmo conjunto de versões e com as mesmas contagens e cobertura
-de aplicação e servidor. Os oito testes da política de Git incluem a consulta
-real do npm com deprecações convertidas em erro e a rejeição de comandos extras.
-Esse resultado foi obtido em Linux. Em 30/11, o log da autora confirmou também
-a aprovação do pre-push em Windows para `4f23a11`.
+1. Conferir na PR a publicação e os checks da extensão A00. Investigar qualquer
+   falha nova antes de considerar esta ampliação pronta para revisão.
+2. Após a revisão desta entrega, usar a #126 como próxima correção de experiência
+   e como caso do ensaio de retomada A01. A #127 detalha a conferência de foco.
+3. Retomar as demais ações pelo plano da #113, conforme risco e dependências.
+   Não reabrir toda a auditoria nem declarar as ações futuras implementadas.
 
-O [workflow de `4f23a11`](https://github.com/brublurryface/sanaka/actions/runs/46456240869)
-aprovou SSR, incluindo hidratação, e Óbolos. O navegador aprovou 173 de 175 cenários,
-incluindo Nandinī nos três perfis configurados. Os dois casos reprovados registraram
-CSP em Chromium no teste de Analytics ao voltar de um artigo indisponível para a
-biblioteca. A comparação visual manual continua pendente.
+A #128 está ligada à correção das fontes incluída na #125; consultar o estado
+real da issue e do merge antes de encerrá-la. A #113 continua com escopo mais amplo
+que esta PR. As normas permanecem no AGENTS.md; este registro não cria outra política.
 
-O cenário de Analytics combinava um ID simulado com a CSP do servidor de prévia, que
-desabilita Analytics. Foi preparado um servidor local com ID sintético que fornece
-configuração e CSP coerentes. O script externo continua simulado e as asserções de
-CSP continuam ativas.
+## Lacunas que não podem virar aprovações presumidas
 
-Em Linux e Windows, o lint do código passou e três testes das regras falharam.
-`CI=true` reproduziu a inferência do programa estático do TypeScript, que leu do
-disco os arquivos usados como referência para amostras em memória. A instância
-do ESLint usada pelas amostras foi configurada para processá-las em memória.
-Os seis testes de qualidade passaram localmente com `CI=true`. Os relatórios de
-cobertura remotos não existiam porque esses jobs pararam antes de executar a cobertura.
-
-A correção local `78e788c` passou pelo pre-push completo com `CI=true`, em um
-destino Git isolado. A autenticação do terminal parou por bloqueio da política
-de rede durante a troca do token. O conector GitHub autenticado passa a ser o
-meio de publicação desta entrega, com conferência da árvore e do SHA anterior da branch.
-
-Em 30/11, o conteúdo local `cda43e8d9ae7aa20f3c52d391f709fbd97750969` foi
-publicado como `97c98e87100c3a811b51e00426a956295c4a6883`. As duas revisões
-possuem a árvore `93c42e78bc77ae160aeb7b8b18f225ac4d1d8787`. O comando
-`CI=true npm run check` passou localmente. O
-[workflow da publicação](https://github.com/brublurryface/sanaka/actions/runs/46486777529)
-aprovou 889 testes Angular, 368 de servidor, 16 de segurança em Chromium,
-175 cenários de navegador e dez verificações de hidratação SSR, além da integração WordPress.
-Linux e Windows conservaram os mesmos contadores de cobertura. A regra ativa
-`Protect main` foi consultada e exige o check agregador com a base atualizada.
-
-Os navegadores continuam indisponíveis neste ambiente local: a instalação recebeu
-HTTP 403 e o Chromium do sistema não tem executável funcional. A aprovação acima
-foi obtida no GitHub Actions, sem alegar execução local dessas suítes. A revisão
-visual manual em dispositivo físico continua pendente de avaliação da autora.
-
-## Próxima ação
-
-1. Conferir na PR a revisão mais recente da consolidação documental e seus checks.
-   As evidências de `97c98e8` acima correspondem à última execução aqui registrada.
-2. Investigar qualquer falha ou warning novo na revisão final. Manter a PR em Draft
-   enquanto houver validação obrigatória pendente. A autora revisa e realiza o merge.
-3. Após a estabilização desta entrega, retomar o escopo restante da issue #113 pela
-   revisão arquitetural existente, sem reiniciar a auditoria ou atribuir uma nota sem evidência.
-
-## Como deixar a próxima retomada pronta
-
-Ao concluir um marco ou encerrar uma sessão, revise neste arquivo: entrega ativa,
-branch e revisões, decisões novas, validações e seu ambiente, impedimento concreto
-e próxima ação. Registre explicitamente se algo ainda estiver apenas local.
-Mantenha os resultados detalhados na PR e nos relatórios já existentes.
-
-As issues #126 (progresso de leitura), #127 (contraste) e #128 (fontes da fixture)
-têm destinos próprios. A parte de #128 que afeta esta PR participa da estabilização;
-os demais achados não autorizam abrir frentes paralelas durante esta entrega.
+Não foram realizados nesta avaliação ensaio de outra sessão, revisão independente,
+uso de leitor de tela, conferência em iPhone físico, restauração de backup ou nova
+janela de logs de produção. Cada execução futura registra revisão, ambiente,
+resultado e limites na ação correspondente, mantendo este resumo curto e atual.

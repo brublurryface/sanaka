@@ -147,6 +147,9 @@ O gate automatizado dos três formatos complementa as verificações de tipos, i
 
 O [AGENTS.md](../../AGENTS.md) da raiz reúne as orientações vigentes de desenvolvimento.
 Este relatório preserva as evidências e o escopo da revisão arquitetural.
+O [diagnóstico e plano de ação de 30/11](development-process-audit-2026-11-25.md#plano-de-acao)
+atualiza os achados, confere a cobertura do AGENTS.md e define os requisitos para
+avaliar o uso do Sanaka como referência de desenvolvimento com agentes.
 
 ## Avaliação do Sanaka inteiro
 

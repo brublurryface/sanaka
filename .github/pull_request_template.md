@@ -1,6 +1,7 @@
 ## Comportamento e consumidores
 
 Descreva o problema, o comportamento resultante e os consumidores afetados.
+Indique o critério de aceite observável e os riscos relevantes da mudança.
 
 ## Reutilização e responsabilidades
 
@@ -12,3 +13,8 @@ Descreva o problema, o comportamento resultante e os consumidores afetados.
 ## Validação
 
 Informe os comandos e resultados no commit revisado. Para mudanças de interface, identifique as apresentações, os estados, os contratos de acessibilidade e os navegadores conferidos. Registre as verificações pendentes e o motivo.
+
+Explique como a regressão caracteriza a falha relatada e quais contratos as fixtures
+representam. Diferencie autorrevisão de revisão independente, warnings esperados de
+regressões e falta de evidência de ausência de falhas. Pendências fora do escopo devem
+ter destino e critério de conclusão na issue ou no plano existente.
