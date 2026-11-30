@@ -46,17 +46,18 @@ Essa separação permite evoluir a interface sem perder o histórico já publica
 
 - página inicial responsiva com identidade visual própria;
 - interface disponível em português e inglês;
-- arquivo de publicações consumido pela WordPress REST API;
-- busca com espera de 300 ms entre a digitação e a requisição;
-- leitura contínua com carregamento incremental;
-- leitura paginada com URLs navegáveis;
-- capas, categorias, títulos, resumos e datas vindos do WordPress;
-- estados visuais de carregamento, erro, nova tentativa e ausência de resultados;
-- carregamento tardio das rotas de publicações e de Saṃvit;
-- Matrix Online com demonstrações visuais e interativas de conceitos do Angular;
+- publicações da WordPress REST API, com busca de 300 ms de debounce, filtros e paginação no CMS;
+- leitura contínua, leitura paginada e artigos individuais com conteúdo sanitizado;
+- Sobre com fragmentos em quebra-cabeça e Sanaka-loka com livros do acervo;
+- loadings por contexto, estados de erro, nova tentativa e ausência de resultados;
+- carregamento tardio das páginas, exceto a Home;
+- Matrix Online com comunicação entre componentes, REST, Óbolos, entregas, jogo e padaria;
 - portal REST interativo com busca de imagens do universo no acervo da NASA;
 - renderização híbrida, combinando prerenderização e execução no navegador;
-- testes unitários com Vitest.
+- contato por SMTP, Newsletter com confirmação por e-mail via Brevo e Analytics condicionado ao aceite;
+- Óbolos com recibos idempotentes e painel administrativo no WordPress;
+- tipos e templates estritos, lint, limites de imports, cobertura e controle de duplicação;
+- testes unitários, de navegador em desktop e mobile e de integração WordPress no CI.
 
 ### Como uma publicação atravessa o sistema
 
@@ -93,7 +94,9 @@ O WordPress administra posts, categorias e mídias, mas não controla a interfac
 
 #### Entre servidor e navegador — renderização híbrida
 
-As páginas estáveis podem ser prerenderizadas durante o build. O arquivo de publicações, que depende de dados externos e interações como busca e paginação, é renderizado no navegador. A estratégia pode ser revista quando uma camada de backend própria for introduzida.
+O build padrão prerenderiza dez rotas: Home, contato, Saṃvit, catálogo Matrix e seus seis laboratórios. Publicações, artigos, Sobre e Sanaka-loka carregam seu conteúdo no navegador. O servidor também trata redirecionamentos legados e páginas desconhecidas.
+
+O SSR editorial de artigos tem uma configuração experimental separada, com testes de HTML, hidratação e capacidade. Ele não está ativado no build padrão. O Express já atende contato, Newsletter, configuração de Analytics, relatórios CSP e health check; o conteúdo editorial continua vindo diretamente do WordPress.
 
 #### A mesma casa, duas línguas — internacionalização
 
@@ -107,55 +110,102 @@ Os textos da interface usam Transloco e podem ser alternados entre português e 
 | `/posts`             | Arquivo em leitura contínua                            |
 | `/posts/paged`       | Primeira página do modo paginado                       |
 | `/posts/paged/:page` | Página específica do arquivo                           |
+| `/posts/:slug`       | Leitura de uma publicação                              |
+| `/sobre`             | Apresentação e fragmentos em quebra-cabeça             |
+| `/sanaka-loka`       | Biblioteca de livros                                   |
+| `/contato`           | Formulário de contato                                  |
 | `/matrix`            | Catálogo dos experimentos interativos da Matrix Online |
 | `/matrix/components` | Experimento de comunicação entre componentes Angular   |
 | `/matrix/rest-api`   | Experimento visual do ciclo de uma requisição REST     |
-| `/samvit`            | Espaço reservado para a evolução de Saṃvit             |
+| `/matrix/obolos`     | Laboratório de ofertas                                 |
+| `/matrix/entregas`   | Laboratório de entregas                                |
+| `/matrix/jogo`       | Laboratório de jogo                                    |
+| `/matrix/padaria`    | Laboratório de padaria                                 |
+| `/samvit`            | Encontro com presenças e mensagens de Saṃvit           |
+
+As rotas antigas `/maya` e `/sanakaverse` redirecionam para `/samvit` e `/sanaka-loka`.
 
 ### Ferramentas do santuário
 
-| Tecnologia         | Uso no projeto                                                      |
-| ------------------ | ------------------------------------------------------------------- |
-| Angular 22         | Componentes, rotas, injeção de dependências, Signals e renderização |
-| TypeScript 6       | Tipagem e implementação da aplicação                                |
-| RxJS 7             | Fluxos assíncronos e requisições reativas                           |
-| Transloco          | Internacionalização da interface                                    |
-| WordPress REST API | Fonte do conteúdo editorial                                         |
-| NASA Images API    | Fonte de dados e imagens do universo para o experimento REST        |
-| Angular SSR        | Renderização no servidor e prerenderização                          |
-| Vitest             | Testes unitários                                                    |
-| SCSS               | Estilos, responsividade e identidade visual                         |
+As versões abaixo correspondem ao ambiente fixado e ao lockfile desta revisão.
+Os intervalos de dependências ficam em `package.json`; `npm ci` instala as versões de `package-lock.json`.
+
+| Tecnologia             | Versão  | Uso no projeto                                    |
+| ---------------------- | ------- | ------------------------------------------------- |
+| Node.js                | 24.22.1 | Ambiente local e CI, definido em `.node-version`  |
+| npm                    | 11.12.1 | Gerenciador definido em `packageManager`          |
+| Angular core           | 22.2.4  | Componentes, rotas, injeção e Signals             |
+| Angular CLI / SSR      | 22.2.6  | Build, renderização no servidor e prerenderização |
+| Angular Material / CDK | 22.2.6  | Componentes e recursos de interface               |
+| TypeScript             | 6.0.3   | Tipagem da aplicação e do servidor                |
+| RxJS                   | 7.8.2   | Fluxos assíncronos e requisições                  |
+| Transloco              | 8.4.0   | Internacionalização da interface                  |
+| Express                | 5.3.0   | Servidor HTTP e APIs próprias                     |
+| Vitest                 | 4.1.12  | Testes de aplicação e servidor                    |
+| Playwright             | 1.65.1  | Testes de navegador                               |
+| ESLint                 | 10.15.0 | Análise estática de TypeScript e templates        |
+| Prettier               | 3.9.10  | Formatação                                        |
+| Sass                   | 1.104.1 | Compilação de SCSS                                |
+
+O conteúdo editorial usa a WordPress REST API. O laboratório REST consulta a NASA Images API.
 
 ### Abrindo o santuário localmente
 
 #### Pré-requisitos
 
-- Node.js compatível com Angular 22;
-- npm 11 ou versão compatível.
+Use Node.js **24.22.1** e npm **11.12.1**. A verificação de ambiente confere
+`.node-version` e `package.json`. O procedimento completo está no
+[guia de desenvolvimento do Sanaka](./AGENTS.md).
 
 #### Instalação e desenvolvimento
 
 ```bash
 git clone https://github.com/brublurryface/sanaka.git
 cd sanaka
-npm install
+npm ci
+npm run hooks:install
 npm start
 ```
 
 A aplicação ficará disponível em `http://localhost:4200/`.
+As integrações de conteúdo e NASA dependem de acesso às respectivas APIs. Contato
+e Newsletter precisam de configuração própria no servidor; consulte os guias abaixo.
 
 #### Testes e build
 
-```bash
-npx ng test --watch=false
-npm run build
-```
+| Comando               | Verificação                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| `npm run check:quick` | Ambiente, tipos, templates, lint, imports e fontes didáticas sincronizadas           |
+| `npm run check`       | Formatação, análise estática, dependências, testes com cobertura, duplicação e build |
+| `npm run test:e2e`    | Fluxos de navegador sobre o build de produção                                        |
+| `npm run preflight`   | `check`, segurança em Chromium, fluxos de navegador e experimento de hidratação SSR  |
+
+Para as suítes de navegador, instale Chromium e WebKit com `npm exec -- playwright install chromium webkit`
+e as dependências de sistema exigidas pelo Playwright. `test:e2e` requer antes `npm run build`;
+o preflight já inclui esse build. Os testes usam serviços e dados isolados.
+
+O check obrigatório `Validate Sanaka` agrega Linux, Windows, WordPress/Óbolos,
+navegador e SSR. Resultados e limitações ficam associados à revisão testada.
 
 Os artefatos de produção são gerados em `dist/sanaka/`.
 
 Para executar esses artefatos com Node, use `npm run serve:ssr:sanaka`. O preparo do Render,
 as variáveis de ambiente e a conferência anterior à troca do domínio estão no
 [guia de implantação](./docs/render-deployment.md).
+
+### Orientação e continuidade
+
+| Documento                                                                         | Onde se localizar                                                      |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [AGENTS.md](./AGENTS.md)                                                          | Orientações de desenvolvimento, arquitetura, reutilização e publicação |
+| [Continuidade](./docs/development-continuity.md)                                  | Entrega ativa, revisões, evidências e próxima ação entre sessões       |
+| [Revisão arquitetural](./docs/architecture/sanaka-architecture-review-2026-11.md) | Escopo da auditoria do Sanaka inteiro e critérios de conclusão         |
+| [Limites de arquitetura](./docs/architecture-boundaries.md)                       | Propriedade do estado e dependências permitidas                        |
+| [Qualidade dos testes](./docs/testing-quality.md)                                 | Cobertura, suítes, evidências e limitações                             |
+| [Óbolos de Sanaka](./wordpress/README.md)                                         | Plugin, painel, recibos e integração WordPress                         |
+
+Configuração das integrações: [contato](./docs/contact-form-deployment.md),
+[Newsletter](./docs/newsletter-brevo.md) e [Google Analytics](./docs/google-analytics.md).
 
 ### Mapa do acervo
 
@@ -167,12 +217,10 @@ O repositório inclui uma auditoria reproduzível do conteúdo público do WordP
 
 ### O que ainda está germinando
 
-- definir a taxonomia que distribuirá conteúdos entre diferentes experiências editoriais;
-- criar a experiência editorial de leitura de cada publicação;
-- avaliar uma camada de backend entre o Angular e o WordPress;
+- concluir as verificações de arquitetura, responsabilidades, reutilização e acessibilidade registradas na auditoria;
+- avaliar a ativação do SSR editorial a partir das evidências de capacidade e operação;
 - desenvolver Saṃvit como companheira com estado, memória e permissões controladas;
-- ampliar a **Matrix Online** com experimentos sobre Signals, Observables, ciclo de vida e lazy loading;
-- investigar separadamente personagens, sliders e mídias legadas do antigo site.
+- ampliar a **Matrix Online** conforme os próximos estudos.
 
 ---
 
@@ -198,17 +246,18 @@ This separation makes it possible to evolve the interface without losing the pub
 
 - responsive home page with its own visual identity;
 - user interface available in Portuguese and English;
-- publication archive powered by the WordPress REST API;
-- search with a 300 ms debounce between typing and requesting data;
-- continuous reading with incremental loading;
-- paginated reading with navigable URLs;
-- covers, categories, titles, excerpts, and dates supplied by WordPress;
-- loading, error, retry, and empty states;
-- lazy-loaded publication and Saṃvit routes;
-- Matrix Online with visual and interactive Angular concept demonstrations;
+- WordPress REST API publications with a 300 ms search debounce, filters, and CMS pagination;
+- continuous reading, paginated reading, and individual articles with sanitized content;
+- About with puzzle fragments and Sanaka-loka with books from the archive;
+- context-specific loading artwork, error, retry, and empty states;
+- lazy-loaded pages except for Home;
+- Matrix Online with component communication, REST, Óbolos, delivery, game, and bakery labs;
 - interactive REST portal powered by images of the universe from NASA's collection;
 - hybrid rendering combining prerendering and client-side execution;
-- unit tests with Vitest.
+- SMTP contact, email-confirmed Newsletter through Brevo, and consent-based Analytics;
+- Óbolos with idempotent receipts and a WordPress administration panel;
+- strict types and templates, lint, import boundaries, coverage, and duplication checks;
+- unit, desktop and mobile browser, and WordPress integration tests in CI.
 
 ### How a publication crosses the system
 
@@ -245,7 +294,9 @@ WordPress manages posts, categories, and media without controlling the project's
 
 #### Between server and browser — hybrid rendering
 
-Stable pages can be prerendered during the build. The publication archive, which depends on external data and interactions such as search and pagination, currently runs in the browser. This strategy may be revisited when a dedicated backend layer is introduced.
+The default build prerenders ten routes: Home, contact, Saṃvit, the Matrix catalog, and its six labs. Publications, individual articles, About, and Sanaka-loka load their content in the browser. The server also handles legacy redirects and unknown pages.
+
+Editorial article SSR has a separate experimental configuration with HTML, hydration, and capacity tests. It is not enabled in the default build. Express already serves contact, Newsletter, Analytics configuration, CSP reports, and health checks; editorial content continues to come directly from WordPress.
 
 #### One home, two interface languages — internationalization
 
@@ -259,55 +310,103 @@ Interface text is managed with Transloco and can be switched between Portuguese 
 | `/posts`             | Archive in continuous reading mode                 |
 | `/posts/paged`       | First page in paginated mode                       |
 | `/posts/paged/:page` | Specific archive page                              |
+| `/posts/:slug`       | Individual publication                             |
+| `/sobre`             | About and puzzle fragments                         |
+| `/sanaka-loka`       | Book library                                       |
+| `/contato`           | Contact form                                       |
 | `/matrix`            | Catalog of Matrix Online interactive experiments   |
 | `/matrix/components` | Angular component communication experiment         |
 | `/matrix/rest-api`   | Visual experiment showing a REST request lifecycle |
-| `/samvit`            | Space reserved for Saṃvit's evolution              |
+| `/matrix/obolos`     | Offering lab                                       |
+| `/matrix/entregas`   | Delivery lab                                       |
+| `/matrix/jogo`       | Game lab                                           |
+| `/matrix/padaria`    | Bakery lab                                         |
+| `/samvit`            | Encounters with Saṃvit's presences and messages    |
+
+The former `/maya` and `/sanakaverse` routes redirect to `/samvit` and `/sanaka-loka`.
 
 ### Tools behind the sanctuary
 
-| Technology         | Role in the project                                               |
-| ------------------ | ----------------------------------------------------------------- |
-| Angular 22         | Components, routing, dependency injection, Signals, and rendering |
-| TypeScript 6       | Application implementation and type safety                        |
-| RxJS 7             | Asynchronous flows and reactive requests                          |
-| Transloco          | Interface internationalization                                    |
-| WordPress REST API | Editorial content source                                          |
-| NASA Images API    | Universe image and metadata source for the REST experiment        |
-| Angular SSR        | Server-side rendering and prerendering                            |
-| Vitest             | Unit testing                                                      |
-| SCSS               | Styling, responsiveness, and visual identity                      |
+Versions below reflect the pinned environment and lockfile of this revision.
+Dependency ranges live in `package.json`; `npm ci` installs the versions in `package-lock.json`.
+
+| Technology             | Version | Role in the project                              |
+| ---------------------- | ------- | ------------------------------------------------ |
+| Node.js                | 24.22.1 | Local and CI runtime, defined in `.node-version` |
+| npm                    | 11.12.1 | Package manager defined in `packageManager`      |
+| Angular core           | 22.2.4  | Components, routing, injection, and Signals      |
+| Angular CLI / SSR      | 22.2.6  | Builds, server rendering, and prerendering       |
+| Angular Material / CDK | 22.2.6  | Interface components and utilities               |
+| TypeScript             | 6.0.3   | Application and server types                     |
+| RxJS                   | 7.8.2   | Asynchronous flows and requests                  |
+| Transloco              | 8.4.0   | Interface internationalization                   |
+| Express                | 5.3.0   | HTTP server and application APIs                 |
+| Vitest                 | 4.1.12  | Application and server tests                     |
+| Playwright             | 1.65.1  | Browser tests                                    |
+| ESLint                 | 10.15.0 | TypeScript and template static analysis          |
+| Prettier               | 3.9.10  | Formatting                                       |
+| Sass                   | 1.104.1 | SCSS compilation                                 |
+
+Editorial content uses the WordPress REST API. The REST lab queries the NASA Images API.
 
 ### Opening the sanctuary locally
 
 #### Requirements
 
-- a Node.js version compatible with Angular 22;
-- npm 11 or a compatible version.
+Use Node.js **24.22.1** and npm **11.12.1**. The runtime check reads
+`.node-version` and `package.json`. The complete procedure is documented in the
+[Sanaka development guide](./AGENTS.md).
 
 #### Installation and development
 
 ```bash
 git clone https://github.com/brublurryface/sanaka.git
 cd sanaka
-npm install
+npm ci
+npm run hooks:install
 npm start
 ```
 
 The application will be available at `http://localhost:4200/`.
+Content and NASA integrations require access to their respective APIs. Contact
+and Newsletter require server configuration; see the integration guides below.
 
 #### Tests and production build
 
-```bash
-npx ng test --watch=false
-npm run build
-```
+| Command               | Verification                                                                      |
+| --------------------- | --------------------------------------------------------------------------------- |
+| `npm run check:quick` | Runtime, types, templates, lint, imports, and synchronized study sources          |
+| `npm run check`       | Formatting, static analysis, dependencies, coverage tests, duplication, and build |
+| `npm run test:e2e`    | Browser flows against the production build                                        |
+| `npm run preflight`   | `check`, Chromium security, browser flows, and the SSR hydration experiment       |
+
+For browser suites, install Chromium and WebKit with `npm exec -- playwright install chromium webkit`
+and the system dependencies required by Playwright. Run `npm run build` before `test:e2e`;
+preflight already includes this build. Tests use isolated services and data.
+
+The required `Validate Sanaka` check aggregates Linux, Windows, WordPress/Óbolos,
+browser, and SSR. Results and limitations are associated with the tested revision.
 
 Production artifacts are generated in `dist/sanaka/`.
 
 Run these artifacts with Node using `npm run serve:ssr:sanaka`. See the
 [Render deployment guide (Portuguese)](./docs/render-deployment.md) for configuration,
 environment variables, and the checks required before switching the public domain.
+
+### Guidance and continuity
+
+| Document                                                                         | What to find                                                          |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [AGENTS.md](./AGENTS.md)                                                         | Development, architecture, reuse, and publication guidance            |
+| [Continuity](./docs/development-continuity.md)                                   | Active delivery, revisions, evidence, and next action across sessions |
+| [Architecture review](./docs/architecture/sanaka-architecture-review-2026-11.md) | Application-wide audit scope and completion criteria                  |
+| [Architecture boundaries](./docs/architecture-boundaries.md)                     | State ownership and permitted dependencies                            |
+| [Test quality](./docs/testing-quality.md)                                        | Coverage, suites, evidence, and limitations                           |
+| [Óbolos de Sanaka](./wordpress/README.md)                                        | WordPress plugin, panel, receipts, and integration                    |
+
+Integration configuration: [contact](./docs/contact-form-deployment.md),
+[Newsletter](./docs/newsletter-brevo.md), and [Google Analytics](./docs/google-analytics.md).
+Technical guides are written in Portuguese, except where indicated by their content.
 
 ### Archive map
 
@@ -319,12 +418,10 @@ The repository includes a reproducible audit of the public WordPress content. It
 
 ### What is still taking shape
 
-- define the taxonomy used to distribute content across different editorial experiences;
-- build the editorial reading experience for individual publications;
-- evaluate a backend layer between Angular and WordPress;
+- complete the architecture, responsibility, reuse, and accessibility checks recorded in the audit;
+- assess editorial SSR activation using capacity and operational evidence;
 - develop Saṃvit as a companion with state, memory, and controlled permissions;
-- expand **Matrix Online** with experiments about Signals, Observables, lifecycle, and lazy loading;
-- investigate legacy characters, sliders, and media separately.
+- expand **Matrix Online** through future studies.
 
 ---
 

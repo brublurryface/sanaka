@@ -8,10 +8,8 @@ este registro descreve a última conferência, não consulta o GitHub automatica
 
 ## Onde estão os acordos
 
-- [AGENTS.md](../AGENTS.md): entrada para quem desenvolve no repositório.
-- [Instruções do projeto](../.github/copilot-instructions.md): colaboração, arquitetura,
-  reutilização, responsabilidades, comentários e limites de atuação.
-- [CONTRIBUTING.md](../CONTRIBUTING.md): versões, hooks, validação e publicação.
+- [AGENTS.md](../AGENTS.md): documento único de orientação para colaboração,
+  arquitetura, reutilização, comentários, ambiente, validação e publicação.
 - [Estratégia de testes](testing-quality.md): contratos, evidências e limites das suítes.
 - [Revisão arquitetural](architecture/sanaka-architecture-review-2026-11.md): escopo
   amplo da issue #113. A auditoria continua acompanhada ali, sem reiniciar a cada chat.
@@ -23,12 +21,13 @@ Estabilizar a [PR #125](https://github.com/brublurryface/sanaka/pull/125), na br
 inclui a correção de tipagem da Home, a confiabilidade dos testes e das fixtures,
 as proteções de desenvolvimento e a revisão do comportamento de loading da Nandinī.
 
-| Local da evidência   | Estado na última conferência                                                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publicação examinada | PR em Draft, com `4f23a113a890074d399d2ef41d9c7ecee381173a` publicado em 30/11, antes da correção das fixtures.                                    |
-| Windows da autora    | Node `24.22.1`, npm `11.12.1`, hook de pre-push aprovado com 889 testes Angular, 368 de servidor e build. O aviso `DEP0190` não se repetiu no log. |
-| GitHub Actions       | `Validate Sanaka` reprovado em `4f23a11`; SSR e Óbolos aprovados.                                                                                  |
-| Produção             | Nenhum merge ou deploy desta entrega foi confirmado.                                                                                               |
+| Local da evidência   | Estado na última conferência                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Publicação examinada | PR em Draft, com `97c98e87100c3a811b51e00426a956295c4a6883` publicado em 30/11, incluindo a correção das fixtures.                                    |
+| Windows da autora    | Node `24.22.1`, npm `11.12.1`, hook de pre-push aprovado com 889 testes Angular, 368 de servidor e build. O aviso `DEP0190` não se repetiu no log.    |
+| GitHub Actions       | `Validate Sanaka` aprovado em `97c98e8`: Linux, Windows, WordPress/Óbolos, navegador e SSR com resultado `success`.                                   |
+| Revisão documental   | Consolidação das orientações em AGENTS.md e atualização bilíngue do README. Consultar a revisão mais recente da PR para os checks desta documentação. |
+| Produção             | Nenhum merge ou deploy desta entrega foi confirmado.                                                                                                  |
 
 A instalação pelo NVM resolveu a mistura de arquivos de Node e npm na pasta
 da versão anterior. A transferência manual por bundle foi uma exceção e foi encerrada.
@@ -36,19 +35,21 @@ O envio das próximas correções cabe ao ambiente de desenvolvimento.
 O estado da publicação e dos checks deve ser confirmado na PR, usando seu SHA
 atual. As evidências abaixo identificam as revisões a que pertencem.
 
-## Decisões aprovadas que afetam a retomada
+## Orientações para a retomada
 
 - A autora conduz a criação e revisa o resultado. O desenvolvimento mantém o contexto,
   investiga os impedimentos e assume as decisões técnicas rotineiras.
-- O fluxo revisto exige `npm run check` local antes do envio.
-  Navegador e SSR também são obrigatórios para integrar, por meio do agregador
-  `Validate Sanaka`. O protocolo completo está em CONTRIBUTING.md.
-- A publicação usa o conector GitHub autenticado ou o Git com hooks. O conteúdo
-  enviado deve corresponder à árvore validada localmente. A PR permanece em Draft
-  enquanto houver falhas ou pendências.
+- As verificações locais são proporcionais à alteração, conforme AGENTS.md.
+  Código passa por `npm run check`. Documentação recebe conferência de formatação,
+  links, comandos e configuração. Navegador e SSR são obrigatórios para integrar,
+  por meio do agregador `Validate Sanaka`.
+- A publicação segue AGENTS.md, com correspondência entre a árvore validada e a
+  publicada. A PR permanece em Draft enquanto houver falhas ou validações obrigatórias pendentes.
 - Os procedimentos técnicos foram propostos pelo desenvolvimento e são revisáveis.
   A autora definiu a excelência como objetivo e, em 30/11, pediu a revisão das
   rotinas que estavam impedindo a entrega.
+- As instruções foram consolidadas no AGENTS.md, com referência no README.
+  O registro de continuidade guarda o estado da entrega, e os relatórios guardam evidências.
 - Preservar integralmente Nandinī, Saṃvit e os demais assets aprovados. A janela de
   150 ms para imagem já baixada permanece uma hipótese dependente da regressão real
   em navegador; os testes unitários não comprovam essa condição do Chromium mobile.
@@ -95,14 +96,29 @@ destino Git isolado. A autenticação do terminal parou por bloqueio da polític
 de rede durante a troca do token. O conector GitHub autenticado passa a ser o
 meio de publicação desta entrega, com conferência da árvore e do SHA anterior da branch.
 
-## Impedimentos e próxima ação
+Em 30/11, o conteúdo local `cda43e8d9ae7aa20f3c52d391f709fbd97750969` foi
+publicado como `97c98e87100c3a811b51e00426a956295c4a6883`. As duas revisões
+possuem a árvore `93c42e78bc77ae160aeb7b8b18f225ac4d1d8787`. O comando
+`CI=true npm run check` passou localmente. O
+[workflow da publicação](https://github.com/brublurryface/sanaka/actions/runs/46486777529)
+aprovou 889 testes Angular, 368 de servidor, 16 de segurança em Chromium,
+175 cenários de navegador e dez verificações de hidratação SSR, além da integração WordPress.
+Linux e Windows conservaram os mesmos contadores de cobertura. A regra ativa
+`Protect main` foi consultada e exige o check agregador com a base atualizada.
 
-1. Publicar a correção das fixtures e do protocolo pelo conector GitHub, após validar
-   o conteúdo final e conferir a igualdade das árvores local e remota.
-2. Acompanhar os workflows no SHA efetivamente publicado. Investigar cada falha e
-   warning antes de outra publicação, sem utilizar o CI como tentativa de compilação.
-3. Conferir as evidências de navegador e SSR e manter a PR em Draft até a validação
-   obrigatória concluir. A autora revisa e realiza o merge.
+Os navegadores continuam indisponíveis neste ambiente local: a instalação recebeu
+HTTP 403 e o Chromium do sistema não tem executável funcional. A aprovação acima
+foi obtida no GitHub Actions, sem alegar execução local dessas suítes. A revisão
+visual manual em dispositivo físico continua pendente de avaliação da autora.
+
+## Próxima ação
+
+1. Conferir na PR a revisão mais recente da consolidação documental e seus checks.
+   As evidências de `97c98e8` acima correspondem à última execução aqui registrada.
+2. Investigar qualquer falha ou warning novo na revisão final. Manter a PR em Draft
+   enquanto houver validação obrigatória pendente. A autora revisa e realiza o merge.
+3. Após a estabilização desta entrega, retomar o escopo restante da issue #113 pela
+   revisão arquitetural existente, sem reiniciar a auditoria ou atribuir uma nota sem evidência.
 
 ## Como deixar a próxima retomada pronta
 

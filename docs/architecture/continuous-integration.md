@@ -1,10 +1,10 @@
 # Validação de pull requests
 
-O workflow `Validate Sanaka` executa em toda PR, inclusive entre branches da pilha, e por acionamento manual. Usa Node 24.22.1, npm 11.12.1 (a versão declarada em `package.json`), instalação pelo lockfile, cache do npm e `npm run check`. As ações são fixadas pelos SHAs dos tags oficiais consultados em 04/11/2026.
+O workflow `Validate Sanaka` executa em toda PR e por acionamento manual. Usa o Node definido em `.node-version` e o npm de `packageManager` em `package.json`, com instalação pelo lockfile e cache do npm. O job Linux executa as fases de `npm run check` separadamente para localizar falhas. As ações são fixadas por SHA.
 
 O job tem permissão de leitura do repositório, não preserva credenciais no checkout e não recebe segredos de SMTP, Brevo, WordPress ou Render. Não há etapa de implantação. Execuções anteriores da mesma PR são canceladas quando surge um commit novo.
 
-`npm run check` verifica, em sequência, as dependências, os exemplos didáticos sincronizados com o código, formatação, testes do servidor, cobertura da aplicação, duplicação e build de produção. A formatação de `docs/render-deployment.md`, já divergente na base, foi normalizada para permitir o comando agregado.
+`npm run check` executa formatação, análise estática, auditoria de dependências, testes de aplicação e servidor com cobertura, duplicação e build de produção. A análise estática inclui versões, tipos e templates, lint, fronteiras de imports, exemplos didáticos sincronizados e testes das próprias proteções. O [guia de desenvolvimento](../../AGENTS.md) distingue as verificações aplicáveis a código, fluxos de interface e documentação.
 
 ## Auditoria de dependências
 

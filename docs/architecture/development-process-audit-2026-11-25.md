@@ -2,12 +2,13 @@
 
 Data da revisão em 25/11/2026, horário de São Paulo.
 
-Em revisão posterior, a autora aprovou exigir `npm run check` no pre-push e
-concentrar as verificações obrigatórias de navegador e SSR no `Validate Sanaka`,
-que já protege a `main`. As seções abaixo registram as condições da auditoria inicial.
-[Protocolo de contribuição](../../CONTRIBUTING.md)
+Este relatório preserva as condições e os resultados da auditoria iniciada em 25/11.
+As rotinas técnicas propostas pelo desenvolvimento foram revistas em 30/11, incluindo
+a publicação pelo conector autenticado. As orientações vigentes estão no
+[guia de desenvolvimento](../../AGENTS.md), e o estado da entrega está no
+[registro de continuidade](../development-continuity.md).
 
-## Estado da entrega
+## Estado durante a investigação inicial de 25/11
 
 **Correções locais em revisão. Publicação bloqueada por validações obrigatórias de navegador.**
 O trabalho está no checkout `sanaka-process-audit`, na branch `refactor/style-reusability`.
@@ -22,7 +23,7 @@ Esses impedimentos deixam segurança em navegador, E2E, comparação visual e hi
 
 ## Preparação e rastreabilidade
 
-Foram lidos AGENTS.md, as instruções centralizadas, CONTRIBUTING.md, a estratégia de testes,
+Foram lidos os documentos de orientação vigentes naquela revisão, a estratégia de testes,
 os limites arquiteturais, a auditoria de arquitetura, a auditoria de estilos e a documentação CSP.
 A branch foi buscada do GitHub e um worktree separado foi criado a partir do SHA da PR.
 
