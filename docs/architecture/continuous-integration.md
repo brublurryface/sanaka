@@ -1,10 +1,10 @@
 # Validação de pull requests
 
-O workflow `Validate Sanaka` executa em toda PR, inclusive entre branches da pilha, e por acionamento manual. Usa Node 24.22.1, npm 11.12.1 (a versão declarada em `package.json`), instalação pelo lockfile, cache do npm e `npm run check`. As ações são fixadas pelos SHAs dos tags oficiais consultados em 04/11/2026.
+O workflow `Validate Sanaka` executa em toda PR e por acionamento manual. Usa o Node definido em `.node-version` e o npm de `packageManager` em `package.json`, com instalação pelo lockfile e cache do npm. O job Linux executa as fases de `npm run check` separadamente para localizar falhas. As ações são fixadas por SHA.
 
 O job tem permissão de leitura do repositório, não preserva credenciais no checkout e não recebe segredos de SMTP, Brevo, WordPress ou Render. Não há etapa de implantação. Execuções anteriores da mesma PR são canceladas quando surge um commit novo.
 
-`npm run check` verifica, em sequência, as dependências, os exemplos didáticos sincronizados com o código, formatação, testes do servidor, cobertura da aplicação, duplicação e build de produção. A formatação de `docs/render-deployment.md`, já divergente na base, foi normalizada para permitir o comando agregado.
+`npm run check` executa formatação, análise estática, auditoria de dependências, testes de aplicação e servidor com cobertura, duplicação e build de produção. A análise estática inclui versões, tipos e templates, lint, fronteiras de imports, exemplos didáticos sincronizados e testes das próprias proteções. O [guia de desenvolvimento](../../AGENTS.md) distingue as verificações aplicáveis a código, fluxos de interface e documentação.
 
 ## Auditoria de dependências
 
@@ -26,8 +26,11 @@ versões compatíveis, revisar `package.json` e `package-lock.json` e repetir
 
 ## Proteção da main
 
-Regra proposta `Protect main`, ativa, aplicada à branch padrão, sem bypass: bloquear exclusão e force push e exigir PR, com zero aprovações externas obrigatórias para não inviabilizar o repositório individual. Não restringir atualizações genericamente nem exigir implantação.
+A regra ativa `Protect main` exige PR e o check `Validate Sanaka` com a branch
+atualizada em relação à base. Ela bloqueia exclusão e force push.
+[Regra no GitHub](https://github.com/brublurryface/sanaka/rules/26705385)
 
-A gravação dessa regra pediu confirmação de acesso por e-mail no GitHub em 04/11/2026. O formulário seguro expirou sem resultado; até a confirmação e a verificação da regra salva, não afirmar que a proteção está ativa.
-
-O check obrigatório deve ser `Validate Sanaka`. Ativá-lo após o workflow estar na main e existir uma execução verde. As PRs anteriores não contêm esse arquivo: exigir o check antes disso pode bloquear sua entrada. Após integrá-las em ordem, abrir uma PR simples de validação, conferir o job verde e adicionar o check à regra. Não substituir checks reais por status manuais.
+O workflow obrigatório chama as suítes de navegador e SSR como workflows reutilizáveis
+da mesma revisão. O job final roda mesmo se uma dependência falhar e só aprova quando
+Linux, Windows, WordPress/Óbolos, navegador e SSR têm resultado `success`.
+Navegador e SSR também podem ser executados individualmente para diagnóstico.

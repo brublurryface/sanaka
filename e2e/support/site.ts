@@ -1,4 +1,8 @@
 import { test as base, expect, type BrowserContext, type Route } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+import fontFixtures from '../../testing/font-fixtures.json';
 
 import { article, books, categories, cycles } from '../fixtures/wordpress';
 
@@ -95,7 +99,7 @@ class Site {
     this.responses.set(kind, queue);
   }
 
-  async install(context: BrowserContext, baseURL: string): Promise<void> {
+  async install(context: BrowserContext, baseURL: string, fontDirectory: string): Promise<void> {
     const origin = new URL(baseURL).origin;
     await context.route('**/*', async (route) => {
       const request = route.request();
@@ -115,11 +119,19 @@ class Site {
         await route.abort('blockedbyclient');
         return;
       }
-      if (
-        url.origin === 'https://fonts.googleapis.com' ||
-        url.origin === 'https://fonts.gstatic.com'
-      ) {
+      if (url.origin === 'https://fonts.googleapis.com') {
         await route.fulfill({ status: 200, contentType: 'text/css', body: '' });
+        return;
+      }
+      if (url.origin === 'https://fonts.gstatic.com') {
+        const font = fontFixtures.find((fixture) => fixture.url === url.href);
+        if (!font) {
+          this.unexpectedRequests.push(`Fonte sem fixture: ${url.href}`);
+          await route.abort('blockedbyclient');
+          return;
+        }
+        const body = await readFile(resolve(fontDirectory, font.file));
+        await route.fulfill({ status: 200, contentType: 'font/woff2', body });
         return;
       }
       if (url.origin === origin && !url.pathname.startsWith('/api/')) {
@@ -192,6 +204,7 @@ declare global {
       exposedShell: string[];
       scrollPositions: number[];
       navigationEvents: { type: string; y: number; navigationId?: number }[];
+      cspViolations: { directive: string; disposition: string; source: string }[];
     };
   }
 }
@@ -202,17 +215,36 @@ export const test = base.extend<{ site: Site }>({
       const site = new Site();
       const errors: string[] = [];
       const consoleMessages: string[] = [];
+      const fontWarnings: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
-      page.on('console', (message) => consoleMessages.push(`${message.type()}: ${message.text()}`));
-      await site.install(context, baseURL!);
+      page.on('console', (message) => {
+        const text = `${message.type()}: ${message.text()}`;
+        consoleMessages.push(text);
+        if (
+          /Failed to decode downloaded font|OTS parsing error|downloadable font:.*(?:failed|rejected)/iu.test(
+            text,
+          )
+        ) {
+          fontWarnings.push(text);
+        }
+      });
+      await site.install(context, baseURL!, resolve(testInfo.config.rootDir, '../testing/fonts'));
       await context.addInitScript(() => {
         const probe = {
           loadingFrames: 0,
           exposedShell: [] as string[],
           scrollPositions: [] as number[],
           navigationEvents: [] as { type: string; y: number; navigationId?: number }[],
+          cspViolations: [] as { directive: string; disposition: string; source: string }[],
         };
         window.sanakaBrowserProbe = probe;
+        document.addEventListener('securitypolicyviolation', (event) => {
+          probe.cspViolations.push({
+            directive: event.effectiveDirective,
+            disposition: event.disposition,
+            source: event.blockedURI,
+          });
+        });
         const inspect = () => {
           const app = document.querySelector('app-root');
           if (app?.querySelector(':scope > app-loading-indicator')) {
@@ -254,9 +286,23 @@ export const test = base.extend<{ site: Site }>({
           'All external services must be mocked; writes are forbidden.',
         ).toEqual([]);
         expect(errors, 'The production application must not throw browser exceptions.').toEqual([]);
+        expect(fontWarnings, 'Fontes de teste precisam ser válidas, com MIME binário.').toEqual([]);
+        const violations = await page.evaluate(
+          () => window.sanakaBrowserProbe?.cspViolations ?? [],
+        );
+        const unexpected = violations.filter(
+          (violation) =>
+            violation.disposition !== 'report' ||
+            violation.source !== 'inline' ||
+            !['script-src-elem', 'script-src-attr'].includes(violation.directive),
+        );
+        expect(
+          unexpected,
+          'Investigue violações CSP fora dos handlers inline já inventariados.',
+        ).toEqual([]);
       } finally {
         site.releasePending();
-        if (testInfo.status !== testInfo.expectedStatus) {
+        if (consoleMessages.length || testInfo.status !== testInfo.expectedStatus) {
           await testInfo.attach('browser-console', {
             body: consoleMessages.join('\n'),
             contentType: 'text/plain',

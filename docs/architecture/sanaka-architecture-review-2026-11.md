@@ -145,7 +145,11 @@ O roteiro de revisão e o template de PR exigem caminhos examinados, fonte dos e
 
 O gate automatizado dos três formatos complementa as verificações de tipos, imports, contratos das stores, testes, cobertura e build. Reutilização semântica, coesão e adequação dos comentários continuam exigindo leitura do código.
 
-O `AGENTS.md` da raiz aponta para essas instruções, mantendo uma única fonte para as regras usadas pelos assistentes do repositório.
+O [AGENTS.md](../../AGENTS.md) da raiz reúne as orientações vigentes de desenvolvimento.
+Este relatório preserva as evidências e o escopo da revisão arquitetural.
+O [diagnóstico e plano de ação de 30/11](development-process-audit-2026-11-25.md#plano-de-acao)
+atualiza os achados, confere a cobertura do AGENTS.md e define os requisitos para
+avaliar o uso do Sanaka como referência de desenvolvimento com agentes.
 
 ## Avaliação do Sanaka inteiro
 

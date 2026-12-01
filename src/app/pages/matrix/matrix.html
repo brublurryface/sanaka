@@ -50,7 +50,7 @@
       <p>{{ 'matrix.exhibit.intro' | transloco }}</p>
     </header>
 
-    <app-matrix-flow-guide [currentStep]="currentStep()" (reset)="resetExperiment()" />
+    <app-matrix-flow-guide [currentStep]="currentStep()" (resetRequested)="resetExperiment()" />
 
     <div class="concept-strip" aria-label="Angular concepts">
       <code>Component</code>

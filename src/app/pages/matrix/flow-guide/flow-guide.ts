@@ -9,5 +9,5 @@ import { TranslocoPipe } from '@jsverse/transloco';
 })
 export class MatrixFlowGuide {
   @Input({ required: true }) currentStep = 1;
-  @Output() readonly reset = new EventEmitter<void>();
+  @Output() readonly resetRequested = new EventEmitter<void>();
 }

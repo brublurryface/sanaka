@@ -7,6 +7,15 @@ export function validCommitMessage(message) {
   return commitType.test(title) || /^(?:Merge |Revert "|fixup! |squash! |amend! )\S/u.test(title);
 }
 
+/** O compilador lê o checkout; ele precisa representar exatamente o índice a ser commitado. */
+export function validateStaged(unstaged, untracked) {
+  if (unstaged.trim() || untracked.trim()) {
+    throw new Error(
+      'Prepare ou guarde as alterações restantes antes do commit. A validação deve ler o mesmo conteúdo que será commitado.',
+    );
+  }
+}
+
 /** O hook não pode validar outra revisão usando o checkout atual. */
 export function validatePush(input, head, dirty) {
   const branches = input

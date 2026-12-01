@@ -1,7 +1,8 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-import { validCommitMessage, validatePush } from './git-policy.mjs';
+import { validCommitMessage, validatePush, validateStaged } from './git-policy.mjs';
+import { runNpm } from './npm-process.mjs';
 
 function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
@@ -20,6 +21,7 @@ function install() {
 }
 
 async function checkStaged() {
+  validateStaged(git('diff', '--name-only'), git('ls-files', '--others', '--exclude-standard'));
   const prettier = await import('prettier');
   const paths = git('diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z')
     .split('\0')
@@ -43,6 +45,8 @@ async function checkStaged() {
       `Formatação incorreta no índice:\n${failures.join('\n')}\nFormate e adicione novamente.`,
     );
   }
+  runValidation('check:quick');
+  validateStaged(git('diff', '--name-only'), git('ls-files', '--others', '--exclude-standard'));
 }
 
 function checkMessage() {
@@ -57,10 +61,12 @@ function checkPush() {
   const dirty = Boolean(git('status', '--porcelain'));
   if (!validatePush(input, head, dirty)) return;
 
-  const result = spawnSync('npm', ['run', 'check'], {
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  });
+  runValidation('check');
+  validatePush(input, git('rev-parse', 'HEAD').trim(), Boolean(git('status', '--porcelain')));
+}
+
+function runValidation(script) {
+  const result = runNpm(`npm run ${script}`, { stdio: 'inherit' });
   if (result.error || result.status !== 0) {
     throw new Error('Validação local falhou. Corrija a causa antes de enviar.');
   }

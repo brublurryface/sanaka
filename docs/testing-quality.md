@@ -81,21 +81,30 @@ de pendências reais. Não se considera uma etapa aprovada apenas porque foi pla
 
 ## Prevenção de falhas de entrega
 
-O protocolo local está em [CONTRIBUTING.md](../CONTRIBUTING.md). As fases do comando de
+O protocolo está em [AGENTS.md](../AGENTS.md). As fases do comando de
 validação são compartilhadas com o CI. A validação Linux, a validação Windows e a integração WordPress executam em paralelo.
-O check Validate Sanaka exige o sucesso das três verificações.
+O check Validate Sanaka exige o sucesso dessas três verificações, dos fluxos de navegador
+e do experimento SSR.
 
 A versão de Node vem de `.node-version` e a versão de npm vem de `package.json`.
 O job de validação usa a imagem Playwright com navegadores pré-instalados, já adotada
 pelos fluxos críticos. As versões do Playwright e da imagem devem permanecer compatíveis.
 
 Uma falha de formatação gera um patch como artefato, sem alterar o repositório remoto.
-A proteção da main deve exigir os checks de validação, navegador e SSR. A consulta
-completa às regras administrativas ficou indisponível para a integração.
+A regra ativa `Protect main` exige `Validate Sanaka`. O job agrega os resultados de
+navegador e SSR no mesmo check obrigatório.
 
-A auditoria de regras ESLint e de qualidade de templates continua pendente. O TypeScript
-estrito, os templates estritos, a análise arquitetural e a duplicação já são verificados.
-Não introduzir outra ferramenta sem identificar lacunas concretas.
+O lint tipado e de templates recebe amostras de regressão que exercitam Promises,
+inscrições RxJS, encerramento e semântica de HTML. TypeScript e templates estritos,
+limites de imports e duplicação participam das verificações do projeto.
+Ampliações das ferramentas devem responder a lacunas concretas.
+
+A revisão local de 25/11 acrescenta typecheck independente, lint tipado e de templates,
+verificações rápidas no pre-commit e `npm run check` no pre-push.
+As evidências históricas, os custos e a investigação da Home estão no
+[relatório do processo de desenvolvimento](architecture/development-process-audit-2026-11-25.md).
+O resultado vigente dos navegadores e da revisão publicada deve ser conferido
+no SHA atual da PR.
 
 ## Compatibilidade e traduções
 
@@ -124,9 +133,9 @@ Evidência: [Validate Sanaka](https://github.com/brublurryface/sanaka/actions/ru
   permanece indeterminada. Não foi alterada a concorrência nem adicionada retentativa.
   Em nova ocorrência, registrar as versões de Node e npm, o comando, o log integral e o
   resultado da repetição de `npm run test:server`, antes de alterar a configuração.
-- A proteção administrativa da main ainda precisa de confirmação por uma pessoa com
-  acesso às regras do repositório. O check agregador permanece obrigatório no fluxo
-  proposto, sem alegar que a regra administrativa já foi configurada.
+- A regra administrativa `Protect main` foi conferida em 30/11/2026 e está ativa:
+  exige PR, base atualizada e `Validate Sanaka`, além de bloquear exclusão e force push.
+  [Regra consultada](https://github.com/brublurryface/sanaka/rules/26705385).
 
 ## Limitações conhecidas da linha de base
 
