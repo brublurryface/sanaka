@@ -42,15 +42,20 @@ async function expectVisibleFocus(control: Locator): Promise<void> {
         );
         const headerBottom =
           document.querySelector('.app-header')?.getBoundingClientRect().bottom ?? 0;
-        return (
-          top - outset >= headerBottom &&
-          bottom + outset <= window.innerHeight &&
-          left - outset >= 0 &&
-          right + outset <= document.documentElement.clientWidth
-        );
+        return {
+          aboveHeader: top - outset < headerBottom,
+          belowViewport: bottom + outset > window.innerHeight,
+          beyondLeftEdge: left - outset < 0,
+          beyondRightEdge: right + outset > document.documentElement.clientWidth,
+        };
       }),
     )
-    .toBe(true);
+    .toEqual({
+      aboveHeader: false,
+      belowViewport: false,
+      beyondLeftEdge: false,
+      beyondRightEdge: false,
+    });
 }
 
 test('skips the empty clear control and returns focus to the search after clearing', async ({
@@ -80,6 +85,7 @@ test('skips the empty clear control and returns focus to the search after cleari
 });
 
 test('distinguishes keyboard focus from selection and skips disabled pagination', async ({
+  isMobile,
   page,
   site,
 }) => {
@@ -95,14 +101,32 @@ test('distinguishes keyboard focus from selection and skips disabled pagination'
   await expect(paged).toHaveAttribute('aria-pressed', 'true');
   await expect(paged).toHaveCSS('outline-style', 'none');
   await page.getByLabel('Categoria', { exact: true }).focus();
-  for (const control of [subcategory, remove, clearFilters, continuous, paged]) {
+  for (const control of [subcategory, remove]) {
+    await page.keyboard.press('Tab');
+    await expectVisibleFocus(control);
+  }
+  // Reproduz o botão inteiramente na janela com o contorno externo ainda cortado.
+  await clearFilters.evaluate((element) => {
+    window.scrollBy({
+      top: Math.ceil(element.getBoundingClientRect().bottom - window.innerHeight),
+      behavior: 'instant',
+    });
+  });
+  for (const control of [clearFilters, continuous, paged]) {
     await page.keyboard.press('Tab');
     await expectVisibleFocus(control);
   }
   await page.keyboard.press('Shift+Tab');
   await expectVisibleFocus(continuous);
   await expect(paged).toHaveAttribute('aria-pressed', 'true');
-  await paged.hover();
+  if (!isMobile) {
+    const pointer = await paged.evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    });
+    await page.mouse.move(pointer.x, pointer.y);
+    await expect.poll(() => paged.evaluate((element) => element.matches(':hover'))).toBe(true);
+  }
   await expect(paged).toHaveCSS('outline-style', 'none');
   await expectVisibleFocus(continuous);
 

@@ -547,8 +547,14 @@
 }
 
 .posts-filters__field select:focus-visible,
-.posts-filters button:focus-visible {
+.posts-filters__chip:focus-visible,
+.posts-filters__feedback button:focus-visible {
   @include focus.ring(2px, 3px);
+}
+
+.posts-filters__clear:focus-visible {
+  // A rolagem de Tab pode parar com a caixa do botão no limite da janela.
+  @include focus.ring(2px, -2px);
 }
 
 /* -----------------------

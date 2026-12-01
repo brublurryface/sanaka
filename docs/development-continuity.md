@@ -33,6 +33,9 @@ sólido identifica o foco da busca, da visualização, da paginação e da
 retentativa. O botão de limpar fica fora da sequência de Tab enquanto a busca
 está vazia com `visibility: hidden`, seguindo o estado do próprio campo.
 Quando recebe foco, mantém o contorno interno e chega à opacidade completa.
+Na primeira revisão publicada, o CI mostrou que o contorno externo de
+Limpar filtros podia ultrapassar a borda inferior da janela a 320 px.
+Esse botão usa o mesmo contorno dentro de sua caixa.
 
 ## Evidências e retomada
 
@@ -46,6 +49,8 @@ A verificação geométrica considera a janela e o cabeçalho fixo.
 Os oito cenários reprovaram a base em Chromium desktop e mobile. A correção
 passou nesses cenários e em WebKit com perfil móvel, incluindo a paginação a
 320 px CSS, largura equivalente a 1280 px com zoom de 400%.
+O caso da borda inferior passou a alinhar o botão Limpar filtros ao limite
+da janela antes do Tab. Ele reproduziu o corte na primeira revisão publicada.
 Na amostragem das capturas desktop, o menor contraste do contorno frente aos
 pixels adjacentes foi de 1,27:1 na busca, 2,91:1 no botão de limpar e 1,39:1
 na visualização selecionada e na retentativa. Os quatro passaram para
