@@ -64,6 +64,7 @@ export default defineConfig({
         '**/puzzle-mask.spec.ts',
         '**/home-loading.spec.ts',
         '**/reading-progress.spec.ts',
+        '**/posts-keyboard-focus.spec.ts',
       ],
       use: { ...devices['iPhone 13'] },
     },
