@@ -17,7 +17,7 @@
     }
     @case ('success') {
       @if (post(); as currentPost) {
-        <figure class="post-detail__art">
+        <figure class="post-detail__art" #readingCover>
           <img
             [src]="currentPost.coverImageUrl"
             [alt]="currentPost.coverImageAlt ?? ''"
@@ -29,6 +29,7 @@
           class="post-detail__threshold"
           [appReadingProgress]="currentPost.slug"
           [readingElement]="readingContent"
+          [readingCover]="readingCover"
           #reading="readingProgress"
         >
           <a class="post-detail__back" routerLink="/posts">

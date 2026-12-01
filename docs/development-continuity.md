@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 30/11/2026, horário de São Paulo.
+Última conferência técnica: 01/12/2026, horário de São Paulo.
 
 Este arquivo identifica a entrega e as evidências locais anteriores à publicação.
 A descrição da PR registra os commits local e publicado, a árvore correspondente
@@ -19,36 +19,41 @@ não aprova automaticamente uma nova revisão.
 
 ## Entrega ativa
 
-[Issue #126](https://github.com/brublurryface/sanaka/issues/126), branch
+[Issue #126](https://github.com/brublurryface/sanaka/issues/126) e
+[PR #129](https://github.com/brublurryface/sanaka/pull/129), branch
 fix/126-reading-progress. Corrige a disponibilidade e a geometria do progresso de
 leitura em Posts, correspondente à ação A02. A #127 continua sendo a próxima
 conferência de foco; as demais ações permanecem no plano da #113.
 
 A versão de partida deixava o indicador sair do viewport. O teste de navegador
 que exigia sua visibilidade falhou nessa versão pelo motivo esperado. Também
-foram confirmadas lacunas na medição inicial, nas mudanças de geometria e na
-conclusão de um artigo curto com coordenadas fracionárias no mobile.
+foram confirmadas lacunas na medição inicial e nas mudanças de geometria. Na
+revisão da primeira versão em localhost, a autora identificou 0% durante a
+rolagem e um fundo opaco sobre a capa. O cálculo só avançava depois que o início
+do texto passava sob os controles e podia saltar de 0% a 100% em um artigo curto.
 
 A correção mantém uma diretiva ReadingProgress e um signal para barra, número e
-aria-valuenow. Mede apenas o corpo editorial pela área disponível abaixo dos
-controles. A mesma estrutura usa CSS sticky e o token existente do cabeçalho em
-desktop e mobile. ResizeObserver acompanha conteúdo e controles; o efeito Angular
-encerra a observação e os eventos de host são liberados na destruição.
-Não foram alterados assets, animações, dependências ou políticas de segurança.
+aria-valuenow. O avanço começa quando o corpo editorial entra na tela e chega a
+100% quando o fim do texto fica visível. Desktop e mobile compartilham os controles
+sticky abaixo do cabeçalho. O fundo é transparente sobre a capa e ganha contraste
+depois dela. ResizeObserver acompanha conteúdo, capa e controles; Angular libera
+a observação e os eventos na destruição.
 
 ## Evidências e limites de validação
 
 O checkout foi preparado com Node 24.22.1, npm 11.12.1, npm ci e hooks instalados.
-O npm run check passou: formatação, tipos e templates, lint, arquitetura, políticas,
-auditoria, cobertura, duplicação e build de produção. Foram 899 testes Angular e
-368 de servidor, sem diminuir os limites vigentes. A quantidade de duplicações
-permanece em 189 linhas/1.509 tokens na aplicação e 72 linhas/507 tokens nos estilos.
+O aviso [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+passou a bloquear o audit. O lockfile atualiza somente cross-spawn, dependência de
+desenvolvimento transitiva do ESLint, de 7.0.6 para 7.1.2.
 
 A regressão antiga que conferia apenas 50% no DOM foi substituída pela suíte
 [reading-progress.spec.ts](../e2e/reading-progress.spec.ts), que verifica indicador
 visível, início/meio/fim, corpo curto, imagem tardia, resize e retorno pela navegação
-real do navegador. As fixtures usam o contrato WordPress existente e fontes
-binárias válidas; as integrações externas permanecem isoladas.
+real do navegador. Os testes acrescentados nesta revisão reprovam a faixa opaca
+e o 0% quando um artigo curto já está parcialmente visível. A reprodução em
+ng serve usou o HTML publicado de Nada mal, Com Fé ou sem Fé? e Verdes, com
+respostas WordPress isoladas e capa local. Os três avançaram até 100% no Chromium
+desktop e mobile. As fixtures automatizadas preservam contratos e fontes válidas.
 
 O Chromium 159.0.8154.6 do Playwright bloqueado no download padrão foi obtido pela
 origem oficial do Google e executou os testes locais. WebKit 27.2 foi baixado pela

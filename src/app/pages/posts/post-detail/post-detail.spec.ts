@@ -226,9 +226,9 @@ describe('PostDetailPage', () => {
 
   function scrollArticleTo(view: HTMLElement, percent: number): void {
     const article = view.querySelector<HTMLElement>('.post-reader__content')!;
-    const height = window.innerHeight + 1000;
+    const height = 1000;
     vi.spyOn(article, 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(0, -percent * 10, 400, height),
+      new DOMRect(0, window.innerHeight - percent * 10, 400, height),
     );
     window.dispatchEvent(new Event('scroll'));
     fixture.detectChanges();

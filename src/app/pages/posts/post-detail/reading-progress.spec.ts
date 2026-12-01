@@ -7,10 +7,12 @@ import { ReadingProgress } from './reading-progress';
 @Component({
   imports: [ReadingProgress],
   template: `
+    <figure #cover></figure>
     <div
       class="controls"
       [appReadingProgress]="slug()"
       [readingElement]="body"
+      [readingCover]="cover"
       #reading="readingProgress"
     >
       <span role="progressbar" [attr.aria-valuenow]="reading.percent()"></span>
@@ -43,6 +45,7 @@ describe('ReadingProgress', () => {
   let fixture: ComponentFixture<ReadingHost> | undefined;
   let contentBounds: DOMRect;
   let controlsBounds: DOMRect;
+  let coverBounds: DOMRect;
   let originalViewportHeight: number;
 
   beforeEach(() => {
@@ -51,11 +54,14 @@ describe('ReadingProgress', () => {
     Object.defineProperty(window, 'innerHeight', { configurable: true, value: 900 });
     contentBounds = new DOMRect(0, 1200, 600, 1600);
     controlsBounds = new DOMRect(0, 64, 600, 36);
+    coverBounds = new DOMRect(0, 0, 600, 150);
     vi.stubGlobal('ResizeObserver', ResizeProbe);
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: HTMLElement,
     ) {
-      return this.tagName === 'ARTICLE' ? contentBounds : controlsBounds;
+      if (this.tagName === 'ARTICLE') return contentBounds;
+      if (this.tagName === 'FIGURE') return coverBounds;
+      return controlsBounds;
     });
   });
 
@@ -83,16 +89,17 @@ describe('ReadingProgress', () => {
   }
 
   it('measures a restored reading position after rendering without waiting for another scroll', async () => {
-    contentBounds = new DOMRect(0, -300, 600, 1600);
+    contentBounds = new DOMRect(0, 100, 600, 1600);
     expect(percentage(await render())).toBe(50);
   });
 
-  it('uses the editorial body and the visible area below the controls, clamping both ends', async () => {
+  it('advances as the editorial body enters the viewport, clamping both ends', async () => {
     const view = await render();
     for (const [top, expected] of [
       [1200, 0],
-      [100, 0],
-      [-300, 50],
+      [500, 25],
+      [100, 50],
+      [-699, 99],
       [-700, 100],
       [-1200, 100],
     ]) {
@@ -104,9 +111,13 @@ describe('ReadingProgress', () => {
     }
   });
 
-  it('completes a short article when its end is visible and does not complete one below the viewport', async () => {
-    contentBounds = new DOMRect(0, 100, 600, 200);
+  it('shows an intermediate percentage for a short article before its end is visible', async () => {
+    contentBounds = new DOMRect(0, 800, 600, 200);
     const view = await render();
+    expect(percentage(view)).toBe(50);
+    contentBounds = new DOMRect(0, 700, 600, 200);
+    window.dispatchEvent(new Event('scroll'));
+    fixture?.detectChanges();
     expect(percentage(view)).toBe(100);
     contentBounds = new DOMRect(0, 1000, 600, 200);
     window.dispatchEvent(new Event('scroll'));
@@ -126,40 +137,43 @@ describe('ReadingProgress', () => {
     contentBounds = new DOMRect(0, 701, 600, 200);
     window.dispatchEvent(new Event('scroll'));
     fixture?.detectChanges();
-    expect(percentage(view)).toBe(0);
+    expect(percentage(view)).toBe(99);
   });
 
-  it('recalculates after content or control dimensions change without a scroll', async () => {
-    contentBounds = new DOMRect(0, -300, 600, 1600);
+  it('recalculates after content or cover dimensions change without a scroll', async () => {
+    contentBounds = new DOMRect(0, 100, 600, 1600);
     const view = await render();
     expect(percentage(view)).toBe(50);
     expect(observers).toHaveLength(1);
     expect(observers[0].observe).toHaveBeenCalledWith(view.querySelector('article'));
+    expect(observers[0].observe).toHaveBeenCalledWith(view.querySelector('figure'));
     expect(observers[0].observe).toHaveBeenCalledWith(view.querySelector('.controls'));
-    contentBounds = new DOMRect(0, -300, 600, 2400);
+    contentBounds = new DOMRect(0, 100, 600, 2400);
     observers[0].notify();
     fixture?.detectChanges();
-    expect(percentage(view)).toBe(25);
-    controlsBounds = new DOMRect(0, 88, 600, 100);
+    expect(percentage(view)).toBe(33);
+    expect(view.querySelector('.post-detail__threshold--past-cover')).toBeNull();
+    coverBounds = new DOMRect(0, 0, 600, 60);
     observers[0].notify();
     fixture?.detectChanges();
-    expect(percentage(view)).toBe(29);
+    expect(view.querySelector('.post-detail__threshold--past-cover')).not.toBeNull();
+    expect(percentage(view)).toBe(33);
   });
 
   it('measures viewport resizing and remains usable without ResizeObserver', async () => {
     vi.stubGlobal('ResizeObserver', undefined);
-    contentBounds = new DOMRect(0, -300, 600, 1600);
+    contentBounds = new DOMRect(0, 100, 600, 1600);
     const view = await render();
     expect(percentage(view)).toBe(50);
     Object.defineProperty(window, 'innerHeight', { configurable: true, value: 700 });
     window.dispatchEvent(new Event('resize'));
     fixture?.detectChanges();
-    expect(percentage(view)).toBe(40);
+    expect(percentage(view)).toBe(37);
   });
 
   it('resets the percentage when the next article starts below the viewport in the same view', async () => {
     const view = await render();
-    contentBounds = new DOMRect(0, -300, 600, 1600);
+    contentBounds = new DOMRect(0, 100, 600, 1600);
     window.dispatchEvent(new Event('scroll'));
     fixture?.detectChanges();
     expect(percentage(view)).toBe(50);
@@ -172,7 +186,7 @@ describe('ReadingProgress', () => {
 
   it('remeasures a new article at a restored position even when the target element is reused', async () => {
     const view = await render();
-    contentBounds = new DOMRect(0, -300, 600, 2400);
+    contentBounds = new DOMRect(0, 300, 600, 2400);
     fixture?.componentInstance.slug.set('outro-artigo');
     fixture?.detectChanges();
     await fixture?.whenStable();

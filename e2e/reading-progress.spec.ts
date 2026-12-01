@@ -42,6 +42,8 @@ test('keeps reading progress visible below the header from the middle to the end
   await openArticle(page, site, longContent);
   const progress = page.getByRole('progressbar');
   await expect(progress).toHaveAttribute('aria-valuenow', '0');
+  const controls = page.locator('.post-detail__threshold');
+  await expect(controls).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   const paragraphs = page.locator('.post-reader__content p');
   await paragraphs
     .nth(30)
@@ -49,6 +51,7 @@ test('keeps reading progress visible below the header from the middle to the end
   await expect.poll(() => percentage(page)).toBeGreaterThan(0);
   expect(await percentage(page)).toBeLessThan(100);
   await expectReadableControls(page);
+  await expect(controls).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
   await paragraphs
     .last()
@@ -58,16 +61,28 @@ test('keeps reading progress visible below the header from the middle to the end
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(progress).toHaveAttribute('aria-valuenow', '0');
+  await expect(controls).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
-test('finishes a short editorial body without including the taxonomy or page footer', async ({
+test('advances as a short WordPress article enters the viewport and completes at its end', async ({
   page,
   site,
 }) => {
-  await openArticle(page, site, article.content.rendered);
-  await page
-    .locator('.post-reader__content')
-    .evaluate((element) => element.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  const content =
+    '<p class="wp-block-paragraph">O texto começa com <strong>uma pergunta</strong>.<br />' +
+    'A leitura continua em outra linha.<br />Cada linha precisa aparecer durante a rolagem.</p>';
+  await openArticle(page, site, content);
+  const body = page.locator('.post-reader__content');
+  await body.evaluate((element) => {
+    element.scrollIntoView({ block: 'end', behavior: 'instant' });
+    const height = element.getBoundingClientRect().height;
+    window.scrollBy({ top: -height / 2, behavior: 'instant' });
+  });
+  await expect(body).toBeInViewport({ ratio: 0.3 });
+  await expect.poll(() => percentage(page)).toBeGreaterThan(0);
+  expect(await percentage(page)).toBeLessThan(100);
+  await expectReadableControls(page);
+  await body.evaluate((element) => element.scrollIntoView({ block: 'end', behavior: 'instant' }));
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
   await expectReadableControls(page);
   await expect(page.locator('app-root > footer')).not.toBeInViewport();
