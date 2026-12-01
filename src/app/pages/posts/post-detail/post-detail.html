@@ -17,7 +17,7 @@
     }
     @case ('success') {
       @if (post(); as currentPost) {
-        <figure class="post-detail__art">
+        <figure class="post-detail__art" #readingCover>
           <img
             [src]="currentPost.coverImageUrl"
             [alt]="currentPost.coverImageAlt ?? ''"
@@ -28,7 +28,8 @@
         <div
           class="post-detail__threshold"
           [appReadingProgress]="currentPost.slug"
-          [readingElement]="reader"
+          [readingElement]="readingContent"
+          [readingCover]="readingCover"
           #reading="readingProgress"
         >
           <a class="post-detail__back" routerLink="/posts">
@@ -50,7 +51,7 @@
           <span class="post-detail__progress-value">{{ reading.percent() }}%</span>
         </div>
 
-        <section id="post-reading-nave" class="post-reader" aria-labelledby="post-title" #reader>
+        <section id="post-reading-nave" class="post-reader" aria-labelledby="post-title">
           <article class="post-reader__article">
             <header class="post-reader__header">
               @if (currentPost.categories.length > 0) {
@@ -100,6 +101,7 @@
               class="post-reader__content"
               [attr.lang]="contentLanguage"
               [innerHTML]="currentPost.contentHtml"
+              #readingContent
             ></div>
           </article>
 

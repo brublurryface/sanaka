@@ -60,7 +60,11 @@ export default defineConfig({
     },
     {
       name: 'mobile-webkit',
-      testMatch: ['**/puzzle-mask.spec.ts', '**/home-loading.spec.ts'],
+      testMatch: [
+        '**/puzzle-mask.spec.ts',
+        '**/home-loading.spec.ts',
+        '**/reading-progress.spec.ts',
+      ],
       use: { ...devices['iPhone 13'] },
     },
   ],

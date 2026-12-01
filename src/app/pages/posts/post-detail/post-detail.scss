@@ -101,7 +101,8 @@
 }
 
 .post-detail__threshold {
-  position: relative;
+  position: sticky;
+  top: var(--sanaka-header-height);
   z-index: 2;
 
   display: grid;
@@ -113,6 +114,10 @@
   padding-bottom: 1.15rem;
 
   border-bottom: 1px solid rgba(237, 201, 120, 0.28);
+}
+
+.post-detail__threshold--past-cover {
+  background: var(--sanaka-bg);
 }
 
 .post-detail__back {

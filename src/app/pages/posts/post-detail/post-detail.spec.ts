@@ -225,12 +225,11 @@ describe('PostDetailPage', () => {
   });
 
   function scrollArticleTo(view: HTMLElement, percent: number): void {
-    const article = view.querySelector<HTMLElement>('#post-reading-nave')!;
-    const height = window.innerHeight + 1000;
+    const article = view.querySelector<HTMLElement>('.post-reader__content')!;
+    const height = 1000;
     vi.spyOn(article, 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(0, -percent * 10, 400, height),
+      new DOMRect(0, window.innerHeight - percent * 10, 400, height),
     );
-    Object.defineProperty(article, 'scrollHeight', { configurable: true, value: height });
     window.dispatchEvent(new Event('scroll'));
     fixture.detectChanges();
   }
@@ -259,6 +258,10 @@ describe('PostDetailPage', () => {
     scrollArticleTo(view, 55);
     const bar = view.querySelector('[role="progressbar"]')!;
     expect(bar.getAttribute('aria-valuenow')).toBe('55');
+    // O novo artigo não herda a geometria simulada da leitura anterior.
+    vi.mocked(
+      view.querySelector<HTMLElement>('.post-reader__content')!.getBoundingClientRect,
+    ).mockRestore();
     slugs.next(convertToParamMap({ slug: 'origem' }));
     fixture.detectChanges();
     expect(view.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('0');

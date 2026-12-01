@@ -1,76 +1,82 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 30/11/2026, horário de São Paulo.
+Última conferência técnica: 01/12/2026, horário de São Paulo.
 
-Este arquivo é o ponto de retomada, com revisões e limites explícitos. A PR e seus
-checks são a fonte do estado atual de publicação e revisão. As revisões abaixo
-identificam a evidência examinada; não são uma previsão do SHA do commit que
-publicará esta documentação. Confira a PR antes de retomar.
+Este arquivo identifica a entrega e as evidências locais anteriores à publicação.
+A descrição da PR registra os commits local e publicado, a árvore correspondente
+e o workflow do SHA enviado. Confira a PR antes de retomar; um checkpoint anterior
+não aprova automaticamente uma nova revisão.
 
-## Orientação, estado e evidência
+## Orientação e estado
 
-- [AGENTS.md](../AGENTS.md): orientação vigente de colaboração e desenvolvimento.
-- [Diagnóstico e plano de ação](architecture/development-process-audit-2026-11-25.md#plano-de-acao):
+- [AGENTS.md](../AGENTS.md): orientações vigentes de colaboração e desenvolvimento.
+- [Diagnóstico e plano](architecture/development-process-audit-2026-11-25.md#plano-de-acao):
   causas D01–D09, requisitos R01–R25 e ações A00–A12.
-- [Revisão arquitetural](architecture/sanaka-architecture-review-2026-11.md):
-  inventário histórico, consumidores e escopo amplo da issue #113.
 - [Qualidade dos testes](testing-quality.md): contratos e limites das suítes.
+- A [PR #125](https://github.com/brublurryface/sanaka/pull/125) foi integrada em
+  main, conferida em cade74eaf5da21440910e8a713fca6b787f7c345. A autora informou
+  que realizou o deploy. Não houve nova inspeção de produção nesta entrega.
 
 ## Entrega ativa
 
-[PR #125](https://github.com/brublurryface/sanaka/pull/125), branch
-refactor/style-reusability. A correção de código e a consolidação inicial da
-documentação foram publicadas. A autora solicitou agora aprofundar o diagnóstico,
-explicitar a régua de avaliação com agentes e registrar o plano nesta mesma PR.
+[Issue #126](https://github.com/brublurryface/sanaka/issues/126) e
+[PR #129](https://github.com/brublurryface/sanaka/pull/129), branch
+fix/126-reading-progress. Corrige a disponibilidade e a geometria do progresso de
+leitura em Posts, correspondente à ação A02. A #127 continua sendo a próxima
+conferência de foco; as demais ações permanecem no plano da #113.
 
-Esta extensão corresponde a A00. Modifica documentação e o template de PR.
-As ações A01–A12 têm destinos e aceites no plano; suas correções de produto e
-verificações operacionais não foram executadas como parte desta revisão documental.
+A versão de partida deixava o indicador sair do viewport. O teste de navegador
+que exigia sua visibilidade falhou nessa versão pelo motivo esperado. Também
+foram confirmadas lacunas na medição inicial e nas mudanças de geometria. Na
+revisão da primeira versão em localhost, a autora identificou 0% durante a
+rolagem e um fundo opaco sobre a capa. O cálculo só avançava depois que o início
+do texto passava sob os controles e podia saltar de 0% a 100% em um artigo curto.
 
-| Evidência                                     | Revisão examinada e alcance                                                                                                                                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Código e documentação anteriores a este plano | 3d00958d85129468cdd6dd5108bf00ea0a9443d1, publicado em 30/11.                                                                                                                                     |
-| Validação remota dessa base                   | [Validate Sanaka](https://github.com/brublurryface/sanaka/actions/runs/46490324987): Linux, Windows, WordPress/Óbolos, navegador e SSR aprovados.                                                 |
-| Contagens dessa execução                      | 889 testes Angular, 368 de servidor, 16 de segurança em Chromium, 175 cenários de navegador e dez verificações de hidratação SSR.                                                                 |
-| Conteúdo local antes desta extensão           | f66a23e0473f2b6b3fc175fe8c1c5ae8f42c4dcb e publicação 3d00958 têm a mesma árvore 29b49710e9cc69940d5de38da653fa16c2068e86.                                                                        |
-| Publicação desta extensão documental          | Consultar na descrição da PR o commit local, a árvore correspondente, o commit publicado e o resultado dos checks desse SHA. O resultado da base acima não aprova automaticamente a nova revisão. |
-| Estado da PR                                  | Foi recolocada em Draft para esta ampliação. O estado corrente, após as validações e o acompanhamento, deve ser consultado na PR.                                                                 |
-| Produção                                      | Nenhum merge ou deploy da #125 foi realizado pelo desenvolvimento. Não houve nova inspeção de produção nesta avaliação.                                                                           |
+A correção mantém uma diretiva ReadingProgress e um signal para barra, número e
+aria-valuenow. O avanço começa quando o corpo editorial entra na tela e chega a
+100% quando o fim do texto fica visível. Desktop e mobile compartilham os controles
+sticky abaixo do cabeçalho. O fundo é transparente sobre a capa e ganha contraste
+depois dela. ResizeObserver acompanha conteúdo, capa e controles; Angular libera
+a observação e os eventos na destruição.
 
-## Causas já corrigidas e limites atuais
+## Evidências e limites de validação
 
-A correção de tipagem da Home, o controle dos timers nos testes, a configuração
-das amostras de ESLint com CI=true e a coerência entre Analytics e CSP foram
-validados na base acima. As fixtures de fontes agora usam bytes, MIME, hashes e
-licenças próprios. A janela existente de 150 ms para a imagem já baixada passou
-nos cenários de navegador; isso não certifica todos os dispositivos e condições.
+O checkout foi preparado com Node 24.22.1, npm 11.12.1, npm ci e hooks instalados.
+O aviso [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+passou a bloquear o audit. O lockfile atualiza somente cross-spawn, dependência de
+desenvolvimento transitiva do ESLint, de 7.0.6 para 7.1.2.
 
-O ambiente local executou a validação completa de código com Node 24.22.1 e npm
-11.12.1. O navegador local ficou impedido por HTTP 403 no download e por ausência
-de executável funcional. As evidências de navegador e hidratação acima são do CI.
-A comparação visual manual do conjunto da PR permanece identificada como pendente.
+A regressão antiga que conferia apenas 50% no DOM foi substituída pela suíte
+[reading-progress.spec.ts](../e2e/reading-progress.spec.ts), que verifica indicador
+visível, início/meio/fim, corpo curto, imagem tardia, resize e retorno pela navegação
+real do navegador. Os testes acrescentados nesta revisão reprovam a faixa opaca
+e o 0% quando um artigo curto já está parcialmente visível. A reprodução em
+ng serve usou o HTML publicado de Nada mal, Com Fé ou sem Fé? e Verdes, com
+respostas WordPress isoladas e capa local. Os três avançaram até 100% no Chromium
+desktop e mobile. As fixtures automatizadas preservam contratos e fontes válidas.
 
-A publicação pelo conector autenticado já foi comprovada com igualdade da árvore
-local e remota e conferência do SHA anterior da branch. O problema de autenticação
-do terminal não exige retomar a transferência por bundles. As versões vigentes e
-os procedimentos aplicáveis continuam definidos em AGENTS.md.
+O Chromium 159.0.8154.6 do Playwright bloqueado no download padrão foi obtido pela
+origem oficial do Google e executou os testes locais. WebKit 27.2 foi baixado pela
+origem alternativa oficial da Microsoft, mas faltam bibliotecas do sistema e o
+ambiente não permite instalá-las. WebKit permanece como validação obrigatória no
+CI; não remover o projeto nem enfraquecer seus checks.
 
-## Próxima ação delimitada
+As observações CSP conhecidas são handlers inline em report-only. A fixture reprova
+violações novas ou bloqueantes e erros de fontes; a política publicada foi preservada.
+Consultar a descrição da PR para os resultados finais de navegador, segurança,
+hidratação SSR e CI, vinculados à árvore efetivamente publicada.
 
-1. Conferir na PR a publicação e os checks da extensão A00. Investigar qualquer
-   falha nova antes de considerar esta ampliação pronta para revisão.
-2. Após a revisão desta entrega, usar a #126 como próxima correção de experiência
-   e como caso do ensaio de retomada A01. A #127 detalha a conferência de foco.
-3. Retomar as demais ações pelo plano da #113, conforme risco e dependências.
-   Não reabrir toda a auditoria nem declarar as ações futuras implementadas.
+## Retomada e revisão
 
-A #128 está ligada à correção das fontes incluída na #125; consultar o estado
-real da issue e do merge antes de encerrá-la. A #113 continua com escopo mais amplo
-que esta PR. As normas permanecem no AGENTS.md; este registro não cria outra política.
+O contexto e os consumidores foram recuperados no repositório e a correção foi
+isolada em worktree própria, sem bundles ou comandos operacionais delegados à autora.
+Esta execução é desenvolvimento com autorrevisão; não equivale a uma revisão
+independente nem comprova, sozinha, todo o ensaio A01.
 
-## Lacunas que não podem virar aprovações presumidas
+Antes de integrar, conferir todos os checks no SHA atual e a revisão visual da
+autora em artigo curto e longo, desktop e celular. Após aprovação, merge e deploy
+continuam dependendo da autora. O desenvolvimento não realizou essas ações.
 
-Não foram realizados nesta avaliação ensaio de outra sessão, revisão independente,
-uso de leitor de tela, conferência em iPhone físico, restauração de backup ou nova
-janela de logs de produção. Cada execução futura registra revisão, ambiente,
-resultado e limites na ação correspondente, mantendo este resumo curto e atual.
+A #113 mantém os demais requisitos de excelência. Não foram executados nesta
+entrega leitor de tela, iPhone físico, restauração de backup ou nova janela de logs.
+A retomada deve continuar pela entrega delimitada, sem reabrir toda a auditoria.

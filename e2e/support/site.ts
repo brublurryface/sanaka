@@ -44,7 +44,7 @@ function collection(records: readonly unknown[], total = records.length): Reply 
 }
 
 /** Controls responses, not application state. Every context gets its own queues and cache. */
-class Site {
+export class Site {
   readonly unexpectedRequests: string[] = [];
   private readonly counts = new Map<RequestKind, number>();
   private readonly responses = new Map<RequestKind, QueuedReply[]>();
