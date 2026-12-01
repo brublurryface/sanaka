@@ -35,7 +35,9 @@ está vazia com `visibility: hidden`, seguindo o estado do próprio campo.
 Quando recebe foco, mantém o contorno interno e chega à opacidade completa.
 Na primeira revisão publicada, o CI mostrou que o contorno externo de
 Limpar filtros podia ultrapassar a borda inferior da janela a 320 px.
-Esse botão usa o mesmo contorno dentro de sua caixa.
+A execução completa em WebKit encontrou o mesmo recorte ao retirar um filtro.
+No layout estreito, o contorno dos controles fica dentro da caixa, pois a
+rolagem de foco do navegador considera o limite do próprio controle.
 
 ## Evidências e retomada
 
@@ -49,13 +51,13 @@ A verificação geométrica considera a janela e o cabeçalho fixo.
 Os oito cenários reprovaram a base em Chromium desktop e mobile. A correção
 passou nesses cenários e em WebKit com perfil móvel, incluindo a paginação a
 320 px CSS, largura equivalente a 1280 px com zoom de 400%.
-O caso da borda inferior passou a alinhar o botão Limpar filtros ao limite
-da janela antes do Tab. Ele reproduziu o corte na primeira revisão publicada.
-Na amostragem das capturas desktop, o menor contraste do contorno frente aos
+Os casos da borda inferior alinham os botões de limpar e retirar filtros ao
+limite da janela antes do Tab. As capturas e os traces identificaram a falha
+nas duas revisões intermediárias.
+Na amostragem das capturas desktop da primeira correção, o menor contraste do contorno frente aos
 pixels adjacentes foi de 1,27:1 na busca, 2,91:1 no botão de limpar e 1,39:1
 na visualização selecionada e na retentativa. Os quatro passaram para
-11,72:1, 11,02:1, 11,92:1 e 11,92:1, respectivamente, com os mesmos valores
-na amostragem da correção em Chromium mobile.
+11,72:1, 11,02:1, 11,92:1 e 11,92:1, respectivamente.
 A inspeção com leitor de tela e em dispositivo físico integra a avaliação A03.
 
 A retomada recuperou a ordem das entregas, a decisão visual e o critério de

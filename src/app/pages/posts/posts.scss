@@ -7,6 +7,7 @@
 
 .posts-page {
   --posts-content-width: var(--sanaka-page-shell-width);
+  --posts-focus-offset: 2px;
 
   min-height: 100vh;
 
@@ -542,19 +543,10 @@
 .posts-search__input:focus-visible,
 .posts-view__option:focus-visible,
 .posts-pagination button:focus-visible,
-.posts-feedback button:focus-visible {
-  @include focus.ring(2px, 2px);
-}
-
+.posts-feedback button:focus-visible,
 .posts-filters__field select:focus-visible,
-.posts-filters__chip:focus-visible,
-.posts-filters__feedback button:focus-visible {
-  @include focus.ring(2px, 3px);
-}
-
-.posts-filters__clear:focus-visible {
-  // A rolagem de Tab pode parar com a caixa do botão no limite da janela.
-  @include focus.ring(2px, -2px);
+.posts-filters button:focus-visible {
+  @include focus.ring(2px, var(--posts-focus-offset));
 }
 
 /* -----------------------
@@ -562,6 +554,11 @@
 ------------------------ */
 
 @media (max-width: 700px) {
+  .posts-page {
+    // O navegador pode rolar pelo tamanho da caixa, sem incluir o contorno externo.
+    --posts-focus-offset: -4px;
+  }
+
   .posts-filters__controls {
     grid-template-columns: 1fr;
   }

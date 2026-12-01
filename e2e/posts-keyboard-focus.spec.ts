@@ -36,17 +36,14 @@ async function expectVisibleFocus(control: Locator): Promise<void> {
       control.evaluate((element) => {
         const { top, bottom, left, right } = element.getBoundingClientRect();
         const style = getComputedStyle(element);
-        const outset = Math.max(
-          0,
-          parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth),
-        );
+        const outlineEdge = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
         const headerBottom =
           document.querySelector('.app-header')?.getBoundingClientRect().bottom ?? 0;
         return {
-          aboveHeader: top - outset < headerBottom,
-          belowViewport: bottom + outset > window.innerHeight,
-          beyondLeftEdge: left - outset < 0,
-          beyondRightEdge: right + outset > document.documentElement.clientWidth,
+          aboveHeader: top - outlineEdge < headerBottom,
+          belowViewport: bottom + outlineEdge > window.innerHeight,
+          beyondLeftEdge: left - outlineEdge < 0,
+          beyondRightEdge: right + outlineEdge > document.documentElement.clientWidth,
         };
       }),
     )
@@ -101,18 +98,20 @@ test('distinguishes keyboard focus from selection and skips disabled pagination'
   await expect(paged).toHaveAttribute('aria-pressed', 'true');
   await expect(paged).toHaveCSS('outline-style', 'none');
   await page.getByLabel('Categoria', { exact: true }).focus();
-  for (const control of [subcategory, remove]) {
+  await page.keyboard.press('Tab');
+  await expectVisibleFocus(subcategory);
+  for (const control of [remove, clearFilters]) {
+    // O Tab recebe uma caixa que já está visível no limite inferior da janela.
+    await control.evaluate((element) => {
+      window.scrollBy({
+        top: Math.ceil(element.getBoundingClientRect().bottom - window.innerHeight),
+        behavior: 'instant',
+      });
+    });
     await page.keyboard.press('Tab');
     await expectVisibleFocus(control);
   }
-  // Reproduz o botão inteiramente na janela com o contorno externo ainda cortado.
-  await clearFilters.evaluate((element) => {
-    window.scrollBy({
-      top: Math.ceil(element.getBoundingClientRect().bottom - window.innerHeight),
-      behavior: 'instant',
-    });
-  });
-  for (const control of [clearFilters, continuous, paged]) {
+  for (const control of [continuous, paged]) {
     await page.keyboard.press('Tab');
     await expectVisibleFocus(control);
   }
