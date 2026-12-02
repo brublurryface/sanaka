@@ -362,3 +362,55 @@ input[type='search']::-webkit-search-cancel-button {
     scroll-behavior: auto;
   }
 }
+
+// O painel é renderizado pelo CDK fora do componente de Posts.
+.posts-filters__select {
+  @include mat.select-overrides(
+    (
+      enabled-trigger-text-color: var(--sanaka-ivory),
+      disabled-trigger-text-color: var(--sanaka-ivory-muted),
+      enabled-arrow-color: var(--sanaka-gold-soft),
+      disabled-arrow-color: var(--sanaka-ivory-muted),
+      trigger-text-font: var(--sanaka-font-body),
+      trigger-text-size: 0.9rem,
+    )
+  );
+
+  .mat-mdc-select-trigger {
+    box-sizing: border-box;
+    min-height: 2.9rem;
+    padding-inline: 0.75rem;
+  }
+}
+
+div.mat-mdc-select-panel.posts-filter-panel {
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--sanaka-bg),
+    )
+  );
+  @include mat.option-overrides(
+    (
+      label-text-color: var(--sanaka-ivory),
+      label-text-font: var(--sanaka-font-body),
+      label-text-size: 0.9rem,
+      selected-state-label-text-color: var(--sanaka-gold-soft),
+      selected-state-layer-color: var(--sanaka-surface-soft),
+      focus-state-layer-color: var(--sanaka-gold-soft),
+      hover-state-layer-color: var(--sanaka-surface-soft),
+    )
+  );
+
+  padding: 0;
+  border: 1px solid var(--sanaka-gold-soft);
+  border-radius: 0;
+
+  .mat-mdc-option.mat-mdc-option-active {
+    @include mat.option-overrides(
+      (
+        label-text-color: var(--sanaka-bg),
+        selected-state-label-text-color: var(--sanaka-bg),
+      )
+    );
+  }
+}

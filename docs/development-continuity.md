@@ -60,6 +60,19 @@ na visualização selecionada e na retentativa. Os quatro passaram para
 11,72:1, 11,02:1, 11,92:1 e 11,92:1, respectivamente.
 A inspeção com leitor de tela e em dispositivo físico integra a avaliação A03.
 
+Na revisão visual no Windows, a autora mostrou o menu nativo azul e recuado
+dos filtros e a moldura dupla da busca. Categoria e Subcategoria usam agora
+o MatSelect, com as opções do formulário atual e o painel alinhado ao
+campo. Os estilos do painel se limitam à classe de Posts no overlay do CDK.
+Busca e seletores desenham o foco de 2 px sobre a borda, em vez de abrir
+um espaço entre as duas linhas.
+
+A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
+e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST
+já usam contorno sobre a borda. Os selects dos estudos Jogo e Padaria
+também usam o menu nativo. O teste da revisão em Posts mede a largura e a
+posição do painel e exerce seleção, habilitação da subcategoria e Escape.
+
 A retomada recuperou a ordem das entregas, a decisão visual e o critério de
 aceite nas issues e no repositório. A implementação e suas verificações foram
 feitas pela mesma sessão e registradas como autorrevisão. O ensaio independente

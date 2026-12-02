@@ -458,7 +458,7 @@
 .posts-filters__field {
   min-width: 0;
 
-  label {
+  .posts-filters__label {
     display: block;
     margin-bottom: 0.65rem;
 
@@ -468,26 +468,23 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+}
 
-  select {
-    width: 100%;
-    min-height: 2.9rem;
-    padding: 0.75rem;
+.posts-filters__select {
+  box-sizing: border-box;
+  width: 100%;
 
-    border: 1px solid rgba(237, 201, 120, 0.28);
-    border-radius: 0;
-    background: rgba(22, 27, 34, 0.92);
+  @include focus.ring(1px, -1px, rgba(237, 201, 120, 0.28));
 
-    color: var(--sanaka-ivory);
-    color-scheme: dark;
-    font: inherit;
-    font-size: 0.9rem;
-    text-overflow: ellipsis;
-  }
+  background: rgba(22, 27, 34, 0.92);
 
-  select:disabled {
-    opacity: 0.55;
-  }
+  color: var(--sanaka-ivory);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.posts-filters__select[aria-disabled='true'] {
+  opacity: 0.55;
 }
 
 .posts-filters__active {
@@ -541,10 +538,14 @@
 }
 
 .posts-search__input:focus-visible,
+.posts-filters__select:focus-visible,
+.posts-filters__select[aria-expanded='true'] {
+  @include focus.ring(2px, -2px);
+}
+
 .posts-view__option:focus-visible,
 .posts-pagination button:focus-visible,
 .posts-feedback button:focus-visible,
-.posts-filters__field select:focus-visible,
 .posts-filters button:focus-visible {
   @include focus.ring(2px, var(--posts-focus-offset));
 }

@@ -70,6 +70,7 @@ test('skips the empty clear control and returns focus to the search after cleari
   await expect(clear).toHaveCount(0);
   await page.keyboard.press('Shift+Tab');
   await expectVisibleFocus(search);
+  await expect(search).toHaveCSS('outline-offset', '-2px');
   await page.keyboard.type('leitura');
   await page.keyboard.press('Tab');
   await expectVisibleFocus(clear);
@@ -79,6 +80,46 @@ test('skips the empty clear control and returns focus to the search after cleari
   await expectVisibleFocus(search);
   await page.keyboard.press('Tab');
   await expect(category).toBeFocused();
+});
+
+test('opens a dark category panel aligned to the control and selects by keyboard', async ({
+  page,
+}) => {
+  await page.goto('/posts');
+  await expectReady(page);
+  const category = page.getByRole('combobox', { name: 'Categoria', exact: true });
+  const subcategory = page.getByRole('combobox', { name: 'Subcategoria', exact: true });
+  await expect(subcategory).toBeDisabled();
+  await category.press('Enter');
+
+  const panel = page.getByRole('listbox');
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveCSS('background-color', 'rgb(13, 17, 23)');
+  await expect(panel).toHaveCSS('border-top-color', 'rgb(237, 201, 120)');
+  await expect
+    .poll(async () => {
+      const field = await category.boundingBox();
+      const list = await panel.boundingBox();
+      return field && list
+        ? Math.max(Math.abs(field.x - list.x), Math.abs(field.width - list.width))
+        : Infinity;
+    })
+    .toBeLessThan(1);
+
+  const studies = panel.getByRole('option', { name: 'Estudos' });
+  await page.keyboard.press('End');
+  await expect(studies).toHaveCSS('background-color', 'rgb(237, 201, 120)');
+  await expect(studies).toHaveCSS('color', 'rgb(13, 17, 23)');
+  await page.keyboard.press('Enter');
+  await expect(panel).toBeHidden();
+  await expect(category).toBeFocused();
+  await expect(category).toHaveText('Estudos');
+  await expect(subcategory).toBeEnabled();
+  await subcategory.press('Enter');
+  await expect(panel.getByRole('option', { name: 'Reflexões' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(subcategory).toBeFocused();
 });
 
 test('distinguishes keyboard focus from selection and skips disabled pagination', async ({
