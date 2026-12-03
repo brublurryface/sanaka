@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 01/12/2026, horário de São Paulo.
+Última conferência técnica: 03/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -66,6 +66,9 @@ o MatSelect, com as opções do formulário atual e o painel alinhado ao
 campo. Os estilos do painel se limitam à classe de Posts no overlay do CDK.
 Busca e seletores desenham o foco de 2 px sobre a borda, em vez de abrir
 um espaço entre as duas linhas.
+O painel aberto usa o mesmo traço de 2 px nas bordas externas. No encontro
+entre campo e painel, o traço do campo é a única linha, inclusive quando
+o CDK posiciona o painel acima.
 
 A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
 e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST

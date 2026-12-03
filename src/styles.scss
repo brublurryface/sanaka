@@ -402,7 +402,9 @@ div.mat-mdc-select-panel.posts-filter-panel {
   );
 
   padding: 0;
-  border: 1px solid var(--sanaka-gold-soft);
+  border: 2px solid var(--sanaka-gold-soft);
+  // No encontro com o campo, o contorno do próprio campo forma a divisão.
+  border-block-start-width: 0;
   border-radius: 0;
 
   .mat-mdc-option.mat-mdc-option-active {
@@ -413,4 +415,10 @@ div.mat-mdc-select-panel.posts-filter-panel {
       )
     );
   }
+}
+
+.mat-mdc-select-panel-above div.mat-mdc-select-panel.posts-filter-panel {
+  border-block-start-width: 2px;
+  border-block-end-width: 0;
+  border-radius: 0;
 }

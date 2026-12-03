@@ -90,12 +90,20 @@ test('opens a dark category panel aligned to the control and selects by keyboard
   const category = page.getByRole('combobox', { name: 'Categoria', exact: true });
   const subcategory = page.getByRole('combobox', { name: 'Subcategoria', exact: true });
   await expect(subcategory).toBeDisabled();
+  await category.evaluate((field) =>
+    field.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
   await category.press('Enter');
 
   const panel = page.getByRole('listbox');
   await expect(panel).toBeVisible();
   await expect(panel).toHaveCSS('background-color', 'rgb(13, 17, 23)');
-  await expect(panel).toHaveCSS('border-top-color', 'rgb(237, 201, 120)');
+  await expect(category).toHaveCSS('outline-width', '2px');
+  await expect(panel).toHaveCSS('border-left-color', 'rgb(237, 201, 120)');
+  await expect(panel).toHaveCSS('border-left-width', '2px');
+  await expect(panel).toHaveCSS('border-right-width', '2px');
+  await expect(panel).toHaveCSS('border-bottom-width', '2px');
+  await expect(panel).toHaveCSS('border-top-width', '0px');
   await expect
     .poll(async () => {
       const field = await category.boundingBox();
@@ -120,6 +128,19 @@ test('opens a dark category panel aligned to the control and selects by keyboard
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(subcategory).toBeFocused();
+
+  await category.evaluate((field) => {
+    window.scrollBy({
+      top: field.getBoundingClientRect().bottom - window.innerHeight + 16,
+      behavior: 'instant',
+    });
+  });
+  await category.press('Enter');
+  await expect(panel).toHaveCSS('border-top-width', '2px');
+  await expect(panel).toHaveCSS('border-bottom-width', '0px');
+  await expect(panel).toHaveCSS('border-top-left-radius', '0px');
+  await page.keyboard.press('Escape');
+  await expect(category).toBeFocused();
 });
 
 test('distinguishes keyboard focus from selection and skips disabled pagination', async ({
@@ -160,12 +181,14 @@ test('distinguishes keyboard focus from selection and skips disabled pagination'
   await expectVisibleFocus(continuous);
   await expect(paged).toHaveAttribute('aria-pressed', 'true');
   if (!isMobile) {
-    const pointer = await paged.evaluate((element) => {
-      const { x, y, width, height } = element.getBoundingClientRect();
-      return { x: x + width / 2, y: y + height / 2 };
-    });
-    await page.mouse.move(pointer.x, pointer.y);
-    await expect.poll(() => paged.evaluate((element) => element.matches(':hover'))).toBe(true);
+    await expect
+      .poll(async () => {
+        const box = await paged.boundingBox();
+        if (!box) return false;
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        return paged.evaluate((element) => element.matches(':hover'));
+      })
+      .toBe(true);
   }
   await expect(paged).toHaveCSS('outline-style', 'none');
   await expectVisibleFocus(continuous);
