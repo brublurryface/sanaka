@@ -1,5 +1,6 @@
 @use '../../../styles/focus-indicator' as focus;
 @use '../../../styles/editorial-typography' as typography;
+@use 'posts-filter-tokens' as filter-tokens;
 
 :host {
   display: block;
@@ -7,6 +8,7 @@
 
 .posts-page {
   --posts-content-width: var(--sanaka-page-shell-width);
+  --posts-focus-offset: 2px;
 
   min-height: 100vh;
 
@@ -190,18 +192,16 @@
 }
 
 .posts-search__input:placeholder-shown + .posts-search__clear {
-  pointer-events: none;
-
-  opacity: 0;
+  visibility: hidden;
 }
 
-.posts-search__clear:hover {
+.posts-search__clear:hover,
+.posts-search__clear:focus-visible {
   opacity: 1;
 }
 
 .posts-search__clear:focus-visible {
-  outline: 2px solid rgba(237, 201, 120, 0.5);
-  outline-offset: -0.45rem;
+  @include focus.ring(2px, -0.45rem);
 }
 
 .posts-search__input:hover {
@@ -212,9 +212,6 @@
   border-color: rgba(237, 201, 120, 0.62);
 
   background: rgba(29, 36, 48, 0.96);
-
-  outline: 2px solid rgba(237, 201, 120, 0.12);
-  outline-offset: 2px;
 
   box-shadow: 0 0 1.2rem rgba(237, 201, 120, 0.04);
 }
@@ -291,10 +288,7 @@
 .posts-view__option:focus-visible,
 .posts-pagination button:focus-visible {
   position: relative;
-  z-index: 1;
-
-  outline: 2px solid rgba(237, 201, 120, 0.16);
-  outline-offset: 2px;
+  z-index: 2;
 }
 
 /* -----------------------
@@ -351,12 +345,6 @@
 .posts-pagination__error button:hover,
 .posts-pagination__error button:focus-visible {
   border-color: var(--sanaka-gold-soft);
-}
-
-.posts-feedback button:focus-visible,
-.posts-pagination__error button:focus-visible {
-  outline: 2px solid rgba(237, 201, 120, 0.16);
-  outline-offset: 2px;
 }
 
 /* -----------------------
@@ -471,7 +459,7 @@
 .posts-filters__field {
   min-width: 0;
 
-  label {
+  .posts-filters__label {
     display: block;
     margin-bottom: 0.65rem;
 
@@ -481,26 +469,23 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+}
 
-  select {
-    width: 100%;
-    min-height: 2.9rem;
-    padding: 0.75rem;
+.posts-filters__select {
+  box-sizing: border-box;
+  width: 100%;
 
-    border: 1px solid rgba(237, 201, 120, 0.28);
-    border-radius: 0;
-    background: rgba(22, 27, 34, 0.92);
+  @include focus.ring(1px, -1px, rgba(237, 201, 120, 0.28));
 
-    color: var(--sanaka-ivory);
-    color-scheme: dark;
-    font: inherit;
-    font-size: 0.9rem;
-    text-overflow: ellipsis;
-  }
+  background: rgba(22, 27, 34, 0.92);
 
-  select:disabled {
-    opacity: 0.55;
-  }
+  color: var(--sanaka-ivory);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.posts-filters__select[aria-disabled='true'] {
+  opacity: 0.55;
 }
 
 .posts-filters__active {
@@ -543,11 +528,6 @@
   cursor: pointer;
 }
 
-.posts-filters__field select:focus-visible,
-.posts-filters button:focus-visible {
-  @include focus.ring(2px, 3px);
-}
-
 .posts-filters__feedback {
   margin: 0.8rem 0 0;
   color: var(--sanaka-ivory-muted);
@@ -558,11 +538,32 @@
   }
 }
 
+.posts-search__input:focus-visible {
+  @include focus.field-ring;
+}
+
+.posts-filters__select:focus-visible,
+.posts-filters__select[aria-expanded='true'] {
+  @include focus.field-ring(filter-tokens.$outline-width);
+}
+
+.posts-view__option:focus-visible,
+.posts-pagination button:focus-visible,
+.posts-feedback button:focus-visible,
+.posts-filters button:focus-visible {
+  @include focus.ring(2px, var(--posts-focus-offset));
+}
+
 /* -----------------------
    MÓVEL
 ------------------------ */
 
 @media (max-width: 700px) {
+  .posts-page {
+    // O navegador pode rolar pelo tamanho da caixa, sem incluir o contorno externo.
+    --posts-focus-offset: -4px;
+  }
+
   .posts-filters__controls {
     grid-template-columns: 1fr;
   }

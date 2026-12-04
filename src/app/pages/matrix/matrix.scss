@@ -178,7 +178,7 @@ input:focus-visible {
   position: relative;
   z-index: 1;
 
-  @include focus.ring(2px, 1px);
+  @include focus.field-ring;
 }
 
 .message-control button {

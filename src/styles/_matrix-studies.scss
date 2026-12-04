@@ -142,11 +142,15 @@
   }
   a:focus-visible,
   button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
+  input[type='checkbox']:focus-visible,
   summary:focus-visible,
   [tabindex='0']:focus-visible {
     @include focus.ring(2px, 4px);
+  }
+
+  input:not([type='checkbox']):focus-visible,
+  select:focus-visible {
+    @include focus.field-ring;
   }
 
   .study-field {

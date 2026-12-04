@@ -146,7 +146,7 @@
 .portal-controls input:focus-visible {
   position: relative;
   z-index: 1;
-  @include focus.ring(2px, -2px);
+  @include focus.field-ring;
 }
 
 .portal-controls__submit {
