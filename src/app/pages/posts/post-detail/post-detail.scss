@@ -1,3 +1,4 @@
+@use '../../../../styles/editorial-layout' as layout;
 @use '../../../../styles/editorial-typography' as typography;
 
 :host {
@@ -273,12 +274,9 @@
 }
 
 .post-reader__title-rule img {
+  @include layout.editorial-symbol;
+
   grid-column: 2;
-
-  width: 2.4rem;
-  height: 2.9rem;
-
-  filter: drop-shadow(0 0 0.65rem rgba(224, 106, 45, 0.75));
 }
 
 .post-reader__content {

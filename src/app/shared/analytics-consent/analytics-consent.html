@@ -4,11 +4,12 @@
     type="button"
     class="analytics-preferences-trigger"
     [hidden]="analytics.preference() === null"
+    [attr.aria-label]="'analytics.preferences' | transloco"
     aria-controls="analytics-banner"
     [attr.aria-expanded]="reviewing()"
     (click)="togglePreferences(trigger, title)"
   >
-    {{ 'analytics.preferences' | transloco }}
+    <img src="/images/cookie.svg" alt="" />
   </button>
 
   <section

@@ -143,8 +143,17 @@ test('keeps the local cookie banner in view while scrolling and remembers the ch
   await page.reload();
   await expectReady(page);
   await expect(preferences).toBeVisible();
+  await expect(preferences).toHaveText('');
+  const cookie = preferences.locator('img');
+  await expect(cookie).toHaveAttribute('src', '/images/cookie.svg');
+  await expect
+    .poll(() => cookie.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  const target = (await preferences.boundingBox())!;
+  expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
   await expect(banner).toBeHidden();
-  await preferences.click();
+  await preferences.focus();
+  await preferences.press('Enter');
   await expect(quote).toBeFocused();
   await expect(accept).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
