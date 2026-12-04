@@ -99,6 +99,10 @@ describe('ObolosLab actions', () => {
     expect(lab.history.state().activeIndex).toBe(1);
     expect(lab.history.current().parameters['identifier']).toBe('mors');
 
+    const lookupCount = lab.history.length();
+    lab.lookup();
+    expect(lab.history.length()).toBe(lookupCount);
+
     lab.selectIndex(Number.NaN);
     expect(lab.history.current().explanationKey).toBe('matrix.studies.obolos.events.emptyIndex');
     expect(lab.history.state().activeIndex).toBeNull();

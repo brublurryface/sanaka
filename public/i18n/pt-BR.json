@@ -694,7 +694,7 @@
         "noneFound": "Nenhum até esta passagem",
         "seen": "Nomes já vistos",
         "help": {
-          "lookup": "A consulta mostra a moeda dessa posição. Um número fora da caixa não encontra nenhuma moeda.",
+          "lookup": "O resultado acompanha o índice. Use o botão para ir até ele. Um número fora da caixa não encontra nenhuma moeda.",
           "add": "Coloca o nome digitado depois da última moeda. Um nome repetido também pode entrar.",
           "remove": "Retira a moeda do número escolhido. As seguintes passam a ocupar as posições anteriores.",
           "search": "A busca confere se cada nome já apareceu. A moeda em exame fica destacada; avance para acompanhar a próxima.",

@@ -59,7 +59,7 @@
           <button
             type="button"
             class="study-button"
-            (click)="lookup()"
+            (click)="lookup(); stepViewer.focusResult()"
             aria-describedby="obolo-lookup-help"
           >
             {{ 'matrix.studies.obolos.lookup' | transloco }}
@@ -162,6 +162,7 @@
         </p>
       }
       <app-study-step-viewer
+        #stepViewer
         [history]="history"
         [source]="stepSource()"
         [playback]="lessonIndex() === 2"

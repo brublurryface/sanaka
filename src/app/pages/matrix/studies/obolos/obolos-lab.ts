@@ -113,13 +113,23 @@ export class ObolosLab {
     const index = this.requestedIndex();
     const identifier = this.requestedItem();
     const explanation = Number.isNaN(index) ? 'emptyIndex' : identifier ? 'lookup' : 'missing';
+    const explanationKey = `matrix.studies.obolos.events.${explanation}`;
+    const parameters = { index: String(index), identifier: identifier ?? 'undefined' };
+    const current = this.history.current();
+    if (
+      current.explanationKey === explanationKey &&
+      current.parameters['index'] === parameters.index &&
+      current.parameters['identifier'] === parameters.identifier
+    ) {
+      return;
+    }
     this.history.record({
       state: {
         ...inventoryState(this.items()),
         activeIndex: identifier ? index : null,
       },
-      explanationKey: `matrix.studies.obolos.events.${explanation}`,
-      parameters: { index: String(index), identifier: identifier ?? 'undefined' },
+      explanationKey,
+      parameters,
     });
   }
 

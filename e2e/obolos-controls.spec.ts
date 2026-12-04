@@ -1,6 +1,36 @@
 import { expectReady } from './support/assertions';
 import { expect, test } from './support/site';
 
+test('reveals and focuses the lookup result even when the index was already consulted', async ({
+  page,
+}) => {
+  await page.goto('/matrix/obolos');
+  await expectReady(page);
+  const consult = page.getByRole('button', { name: 'Consultar posição', exact: true });
+  const index = page.getByRole('spinbutton', { name: /Posição que você quer consultar/ });
+  const result = page.locator('.study-step-viewer').getByRole('status');
+  await consult.evaluate((button) => {
+    window.scrollBy({
+      top: button.getBoundingClientRect().bottom - window.innerHeight + 12,
+      behavior: 'instant',
+    });
+  });
+  await expect(consult).toBeInViewport({ ratio: 1 });
+  await expect(result).not.toBeInViewport();
+  await consult.focus();
+  await consult.press('Enter');
+  await expect(result).toBeFocused();
+  await expect(result).toBeInViewport({ ratio: 1 });
+  await expect(result).toContainText('Na posição 0 está samvit.');
+
+  await index.fill('1');
+  await expect(index).toBeFocused();
+  await expect(result).toContainText('Na posição 1 está mors.');
+  await consult.click();
+  await expect(result).toBeFocused();
+  await expect(result).toBeInViewport({ ratio: 1 });
+});
+
 test('keeps every inventory tile stable when the pointer moves and the inspected index changes', async ({
   page,
   isMobile,

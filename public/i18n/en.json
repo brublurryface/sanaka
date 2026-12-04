@@ -694,7 +694,7 @@
         "noneFound": "None up to this transition",
         "seen": "Names already seen",
         "help": {
-          "lookup": "The lookup shows the coin at that position. A number outside the box finds no coin.",
+          "lookup": "The result updates with the index. Use the button to jump to it. A number outside the box finds no coin.",
           "add": "Places the entered name after the last coin. Repeated names are allowed.",
           "remove": "Removes the coin at the selected number. Later coins move to the previous positions.",
           "search": "The search checks whether each name has appeared already. The coin being examined is highlighted; advance to follow the next one.",

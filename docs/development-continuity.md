@@ -116,3 +116,8 @@ Na etapa de consulta, mudar
 o índice por clique, digitação ou setas atualiza o destaque e o resultado
 na mesma ação. Na organização da caixa, o índice destaca a posição para a
 próxima ação. O destaque dos algoritmos continua acompanhando as passagens.
+
+O botão Consultar posição leva a página e o foco até “O que aconteceu?”,
+inclusive quando o índice já está atualizado. Repetir a mesma consulta
+mantém uma única entrada no histórico. A digitação e as setas atualizam o
+resultado enquanto o foco permanece no campo.

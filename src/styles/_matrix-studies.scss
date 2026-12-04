@@ -315,6 +315,9 @@
   .study-feedback {
     margin-block: 0.75rem 1.25rem;
   }
+  .study-feedback:focus {
+    @include focus.ring(2px, 2px);
+  }
   .study-technical,
   .study-options,
   .study-reference {
