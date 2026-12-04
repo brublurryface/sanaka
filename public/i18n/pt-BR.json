@@ -599,6 +599,7 @@
           "initial": "A caixa está pronta. Escolha uma ação desta etapa para observar o que acontece.",
           "lookup": "Na posição {{ index }} está {{ identifier }}. O número identifica o lugar da moeda na lista.",
           "missing": "A posição {{ index }} não existe nesta caixa. Nenhuma moeda foi encontrada.",
+          "emptyIndex": "Digite um índice para consultar uma posição.",
           "visit": "A posição {{ index }} guarda {{ identifier }}. Ela está destacada na caixa.",
           "nestedStart": "A comparação está pronta: vamos examinar uma dupla de cada vez.",
           "equal": "As posições {{ left }} e {{ right }} guardam o mesmo nome. Ele entra na lista de repetidos. Comparações: {{ comparisons }}.",
@@ -666,7 +667,7 @@
         "journey": {
           "read": {
             "title": "Encontrar uma moeda",
-            "goal": "Cada moeda tem uma posição. Clique em uma delas ou digite o número e consulte. Veja por que a primeira posição é 0.",
+            "goal": "Cada moeda tem uma posição. Clique em uma delas ou altere o índice para consultar o resultado. Veja por que a primeira posição é 0.",
             "next": "Consulte uma posição para ver o que ela guarda."
           },
           "edit": {
@@ -705,6 +706,7 @@
         "technicalEvents": {
           "initial": "O inventário é um Array: uma sequência que aceita nomes repetidos e usa índices desde 0.",
           "lookup": "readObolo valida o índice e lê items[index]. Índice 0 é válido.",
+          "emptyIndex": "Um campo numérico vazio fornece NaN. Esse valor não representa um índice.",
           "missing": "readObolo retorna undefined para um índice não inteiro, negativo ou fora da lista. O resultado é tratado pela interface.",
           "visit": "traversalSteps percorre o Array e registra a posição lida. Visitar n posições cresce em O(n).",
           "nestedStart": "nestedDuplicateSteps compara pares distintos. O segundo índice começa depois do primeiro.",

@@ -108,3 +108,11 @@ deslocar os demais itens. O campo de índice e o de quantidade em Padaria
 compartilham o controle numérico com setas do tema e preservam a edição e os
 passos do campo nativo. O teste `obolos-controls` mede os itens e percorre as
 duas formas de ajustar o valor.
+
+A revisão da autora identificou larguras diferentes e a consulta presa ao
+último clique. Óbolos e Entregas compartilham uma grade com dimensões iguais
+mesmo quando um identificador ou rótulo precisa de mais de uma linha.
+Na etapa de consulta, mudar
+o índice por clique, digitação ou setas atualiza o destaque e o resultado
+na mesma ação. Na organização da caixa, o índice destaca a posição para a
+próxima ação. O destaque dos algoritmos continua acompanhando as passagens.

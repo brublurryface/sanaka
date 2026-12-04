@@ -599,6 +599,7 @@
           "initial": "The box is ready. Choose an action in this step to observe what happens.",
           "lookup": "Position {{ index }} holds {{ identifier }}. The number identifies the coin’s place in the list.",
           "missing": "Position {{ index }} does not exist in this box. No coin was found.",
+          "emptyIndex": "Enter an index to look up a position.",
           "visit": "Position {{ index }} holds {{ identifier }}. It is highlighted in the box.",
           "nestedStart": "The comparison is ready: we will examine one pair at a time.",
           "equal": "Positions {{ left }} and {{ right }} hold the same name. It enters the repeated list. Comparisons: {{ comparisons }}.",
@@ -666,7 +667,7 @@
         "journey": {
           "read": {
             "title": "Find a coin",
-            "goal": "Each coin has a position. Click one or enter its number and look it up. See why the first position is 0.",
+            "goal": "Each coin has a position. Click one or change the index to see the result. See why the first position is 0.",
             "next": "Look up a position to see what it holds."
           },
           "edit": {
@@ -705,6 +706,7 @@
         "technicalEvents": {
           "initial": "The inventory is an Array: a sequence that permits repeated names and uses indices starting at 0.",
           "lookup": "readObolo validates the index and reads items[index]. Index 0 is valid.",
+          "emptyIndex": "An empty number field returns NaN. This value does not represent an index.",
           "missing": "readObolo returns undefined for a noninteger, negative or out-of-range index. The interface handles that result.",
           "visit": "traversalSteps iterates the Array and records each position read. Visiting n positions grows in O(n).",
           "nestedStart": "nestedDuplicateSteps compares distinct pairs. The second index starts after the first.",

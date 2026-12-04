@@ -14,7 +14,7 @@
   >
     <article class="matrix-experiment-node">
       <p class="sanaka-editorial-label">{{ 'matrix.studies.entregas.waiting' | transloco }}</p>
-      <ol class="study-array">
+      <ol class="study-array study-array--parcels">
         @for (parcel of waiting(); track parcel.id) {
           <li class="study-parcel" [class.study-item--active]="parcel.id === nextParcel()?.id">
             <span>{{ 'matrix.studies.entregas.position' | transloco }} {{ $index + 1 }}</span>
@@ -29,7 +29,7 @@
             }
           </li>
         } @empty {
-          <li>{{ 'matrix.studies.entregas.emptyQueue' | transloco }}</li>
+          <li class="study-array__empty">{{ 'matrix.studies.entregas.emptyQueue' | transloco }}</li>
         }
       </ol>
       @if (lessonIndex() === 2 && history.state().processing; as parcel) {

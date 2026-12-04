@@ -92,4 +92,20 @@ describe('ObolosLab actions', () => {
     lab.changeLesson(-1);
     expect(lab.lessonIndex()).toBe(2);
   });
+
+  it('updates the lookup as the index changes and clears the result for an empty field', () => {
+    const lab = new ObolosLab();
+    lab.selectIndex(1);
+    expect(lab.history.state().activeIndex).toBe(1);
+    expect(lab.history.current().parameters['identifier']).toBe('mors');
+
+    lab.selectIndex(Number.NaN);
+    expect(lab.history.current().explanationKey).toBe('matrix.studies.obolos.events.emptyIndex');
+    expect(lab.history.state().activeIndex).toBeNull();
+
+    lab.changeLesson(1);
+    lab.selectIndex(2);
+    expect(lab.requestedIndex()).toBe(2);
+    expect(lab.history.current().explanationKey).toBe('matrix.studies.obolos.events.initial');
+  });
 });
