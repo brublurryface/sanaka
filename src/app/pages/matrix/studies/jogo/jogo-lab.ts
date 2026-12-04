@@ -3,10 +3,10 @@
  * O template envia eventos; a lógica pura/classe de domínio decide cada resultado.
  */
 import { Component, computed, signal } from '@angular/core';
+import { MatOption, MatSelect } from '@angular/material/select';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatrixStudyFrame } from '../shared/matrix-study-frame';
 import { MatrixStudyDefinition, studySource } from '../shared/matrix-study-definition';
-import { StudyCheck } from '../shared/study-checks';
 import { StudyHistory } from '../shared/study-history';
 import { StudyStepViewer } from '../shared/study-step-viewer';
 import { StudyWalkthrough } from '../shared/study-walkthrough';
@@ -19,11 +19,19 @@ import {
   playGameSteps,
 } from './kalika-game';
 import { GAME_SOURCES } from './jogo-source.generated';
+import type { StudyCheck } from '../shared/study-checks';
 
 @Component({
   selector: 'app-jogo-lab',
   host: { class: 'matrix-study-host' },
-  imports: [MatrixStudyFrame, StudyStepViewer, StudyWalkthrough, TranslocoPipe],
+  imports: [
+    MatOption,
+    MatSelect,
+    MatrixStudyFrame,
+    StudyStepViewer,
+    StudyWalkthrough,
+    TranslocoPipe,
+  ],
   templateUrl: './jogo-lab.html',
 })
 export class JogoLab {
@@ -42,6 +50,20 @@ export class JogoLab {
   // Strings são entradas de formulário. Somente o domínio pode aceitá-las como Move.
   readonly player = signal('rock');
   readonly opponent = signal('scissors');
+  readonly gestureFields = [
+    {
+      id: 'game-player',
+      label: 'player',
+      value: this.player,
+      select: (move: string) => this.choosePlayer(move),
+    },
+    {
+      id: 'game-opponent',
+      label: 'opponent',
+      value: this.opponent,
+      select: (move: string) => this.chooseOpponent(move),
+    },
+  ] as const;
   readonly moves = computed(() =>
     this.variant() === 'rulesExtended' ? EXTENDED_MOVES : CLASSIC_MOVES,
   );

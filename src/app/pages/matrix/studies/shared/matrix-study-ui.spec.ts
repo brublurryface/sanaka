@@ -2,8 +2,10 @@
  * Percursos com traduções reais: começar, agir, entender o retorno e continuar.
  * jsdom verifica contratos e eventos; não substitui a revisão visual em navegador.
  */
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { MatSelectHarness } from '@angular/material/select/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import {
@@ -251,7 +253,7 @@ describe('Matrix guided journeys in the Angular DOM', () => {
     ).toBe(false);
   });
 
-  it('plays immediately, then explains composed rules one at a time', () => {
+  it('plays immediately, then explains composed rules one at a time', async () => {
     const fixture = TestBed.createComponent(JogoLab);
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
@@ -268,14 +270,13 @@ describe('Matrix guided journeys in the Angular DOM', () => {
     expect(root.querySelector('.study-result')!.textContent).toContain('Kālikā vence');
     expect(fixture.componentInstance.stepSource()!.text).toContain('DominanceRule');
     click(root, 'Continuar: Acrescentar dois gestos →', detect);
-    expect(root.querySelectorAll('#game-player option')).toHaveLength(5);
-    const player = root.querySelector('#game-player') as HTMLSelectElement;
-    player.value = 'lizard';
-    player.dispatchEvent(new Event('change', { bubbles: true }));
-    const opponent = root.querySelector('#game-opponent') as HTMLSelectElement;
-    opponent.value = 'spock';
-    opponent.dispatchEvent(new Event('change', { bubbles: true }));
-    detect();
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    const player = await loader.getHarness(MatSelectHarness.with({ selector: '#game-player' }));
+    const opponent = await loader.getHarness(MatSelectHarness.with({ selector: '#game-opponent' }));
+    await player.open();
+    expect(await player.getOptions()).toHaveLength(5);
+    await player.clickOptions({ text: 'Lagarto' });
+    await opponent.clickOptions({ text: 'Spock' });
     click(root, 'Jogar rodada', detect);
     while (fixture.componentInstance.history.canGoForward())
       click(root, 'Examinar próxima regra →', detect);

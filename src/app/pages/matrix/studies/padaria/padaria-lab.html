@@ -49,22 +49,29 @@
         <form (submit)="$event.preventDefault(); createOrder()">
           <div class="study-fields">
             <div class="study-field">
-              <label for="bakery-product">{{
-                'matrix.studies.padaria.controls.product' | transloco
-              }}</label>
-              <select
+              <span
+                id="bakery-product-label"
+                class="study-field__label"
+                (click)="!product.disabled && product.focus()"
+                >{{ 'matrix.studies.padaria.controls.product' | transloco }}</span
+              >
+              <mat-select
                 id="bakery-product"
                 #product
+                class="sanaka-select"
+                aria-labelledby="bakery-product-label"
+                panelClass="sanaka-select-panel"
+                disableOptionCentering
                 [value]="productId()"
                 [disabled]="pending()"
-                (change)="productId.set(product.value)"
+                (selectionChange)="productId.set($event.value)"
               >
                 @for (item of history.state().products; track item.id) {
-                  <option [value]="item.id">
+                  <mat-option [value]="item.id">
                     {{ 'matrix.studies.padaria.products.' + item.id | transloco }}
-                  </option>
+                  </mat-option>
                 }
-              </select>
+              </mat-select>
             </div>
             <div class="study-field">
               <label for="bakery-quantity">{{

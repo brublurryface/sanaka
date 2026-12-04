@@ -1,0 +1,84 @@
+@use '@angular/material' as mat;
+@use 'focus-indicator' as focus;
+
+$outline-width: 2px;
+
+.sanaka-select {
+  box-sizing: border-box;
+  width: 100%;
+
+  @include focus.ring(1px, -1px, rgba(237, 201, 120, 0.28));
+
+  background: rgba(22, 27, 34, 0.92);
+
+  color: var(--sanaka-ivory);
+  font: inherit;
+  font-size: 0.9rem;
+
+  @include mat.select-overrides(
+    (
+      enabled-trigger-text-color: var(--sanaka-ivory),
+      disabled-trigger-text-color: var(--sanaka-ivory-muted),
+      enabled-arrow-color: var(--sanaka-gold-soft),
+      disabled-arrow-color: var(--sanaka-ivory-muted),
+      trigger-text-font: var(--sanaka-font-body),
+      trigger-text-size: 0.9rem,
+    )
+  );
+
+  .mat-mdc-select-trigger {
+    box-sizing: border-box;
+    min-height: 2.9rem;
+    padding-inline: 0.75rem;
+  }
+}
+
+.sanaka-select[aria-disabled='true'] {
+  opacity: 0.55;
+}
+
+.sanaka-select:focus-visible,
+.sanaka-select[aria-expanded='true'] {
+  @include focus.field-ring($outline-width);
+}
+
+// O CDK renderiza o painel fora da árvore do campo.
+div.mat-mdc-select-panel.sanaka-select-panel {
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--sanaka-bg),
+    )
+  );
+  @include mat.option-overrides(
+    (
+      label-text-color: var(--sanaka-ivory),
+      label-text-font: var(--sanaka-font-body),
+      label-text-size: 0.9rem,
+      selected-state-label-text-color: var(--sanaka-gold-soft),
+      selected-state-layer-color: var(--sanaka-surface-soft),
+      focus-state-layer-color: var(--sanaka-gold-soft),
+      hover-state-layer-color: var(--sanaka-surface-soft),
+    )
+  );
+
+  padding: 0;
+  border: $outline-width solid var(--sanaka-gold-soft);
+  // No encontro com o campo, o contorno do próprio campo forma a divisão.
+  border-block-start-width: 0;
+  border-radius: 0;
+
+  .mat-mdc-option.mat-mdc-option-active {
+    @include mat.option-overrides(
+      (
+        label-text-color: var(--sanaka-bg),
+        selected-state-label-text-color: var(--sanaka-bg),
+      )
+    );
+  }
+}
+
+.mat-mdc-select-panel-above div.mat-mdc-select-panel.sanaka-select-panel {
+  border-block-start-width: $outline-width;
+  border-block-end-width: 0;
+  border-radius: 0;
+}

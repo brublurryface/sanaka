@@ -83,9 +83,16 @@ próprio de foco.
 
 A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
 e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST
-já usam contorno sobre a borda. Os selects dos estudos Jogo e Padaria
-também usam o menu nativo. O teste da revisão em Posts mede a largura e a
-posição do painel e exerce seleção, habilitação da subcategoria e Escape.
+já usam contorno sobre a borda. Na PR #130, Jogo e Padaria ainda usavam
+seletores nativos. O teste da revisão em Posts mede a largura e a posição do
+painel e exerce seleção, habilitação da subcategoria e Escape.
+
+Em seguida, a autora apontou a seleção azul em Jogo. A busca pelos controles
+de seleção na aplicação encontrou dois gestos em Jogo e um produto em Padaria
+com a mesma implementação nativa. Os três agora usam o mesmo MatSelect e a
+mesma folha de estilo do seletor e painel de Posts. A lógica de cada estudo segue
+na própria página. A suíte `matrix-select` verifica a geometria, as cores, a
+seleção por teclado, a situação de gesto inválido e o pedido de Padaria.
 
 A retomada recuperou a ordem das entregas, a decisão visual e o critério de
 aceite nas issues e no repositório. A implementação e suas verificações foram

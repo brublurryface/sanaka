@@ -14,39 +14,34 @@
   >
     <article class="matrix-experiment-node">
       <div class="study-fields">
-        <div class="study-field">
-          <label for="game-player">{{ 'matrix.studies.jogo.controls.player' | transloco }}</label>
-          <select
-            id="game-player"
-            #playerChoice
-            [value]="player()"
-            (change)="choosePlayer(playerChoice.value)"
-          >
-            @if (!validPlayer()) {
-              <option [value]="player()">
-                {{ 'matrix.studies.jogo.controls.invalidMove' | transloco }}
-              </option>
-            }
-            @for (move of moves(); track move) {
-              <option [value]="move">{{ 'matrix.studies.jogo.moves.' + move | transloco }}</option>
-            }
-          </select>
-        </div>
-        <div class="study-field">
-          <label for="game-opponent">{{
-            'matrix.studies.jogo.controls.opponent' | transloco
-          }}</label>
-          <select
-            id="game-opponent"
-            #opponentChoice
-            [value]="opponent()"
-            (change)="chooseOpponent(opponentChoice.value)"
-          >
-            @for (move of moves(); track move) {
-              <option [value]="move">{{ 'matrix.studies.jogo.moves.' + move | transloco }}</option>
-            }
-          </select>
-        </div>
+        @for (field of gestureFields; track field.id) {
+          <div class="study-field">
+            <span [id]="field.id + '-label'" class="study-field__label" (click)="choice.focus()">{{
+              'matrix.studies.jogo.controls.' + field.label | transloco
+            }}</span>
+            <mat-select
+              #choice
+              [id]="field.id"
+              class="sanaka-select"
+              [aria-labelledby]="field.id + '-label'"
+              panelClass="sanaka-select-panel"
+              disableOptionCentering
+              [value]="field.value()"
+              (selectionChange)="field.select($event.value)"
+            >
+              @if (field.label === 'player' && !validPlayer()) {
+                <mat-option [value]="player()">
+                  {{ 'matrix.studies.jogo.controls.invalidMove' | transloco }}
+                </mat-option>
+              }
+              @for (move of moves(); track move) {
+                <mat-option [value]="move">{{
+                  'matrix.studies.jogo.moves.' + move | transloco
+                }}</mat-option>
+              }
+            </mat-select>
+          </div>
+        }
       </div>
       <button type="button" class="study-button" (click)="play()" aria-describedby="game-play-help">
         {{ 'matrix.studies.jogo.controls.play' | transloco }}
