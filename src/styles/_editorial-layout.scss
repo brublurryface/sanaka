@@ -4,3 +4,9 @@
   margin-inline: auto;
   padding-block: clamp(3rem, 6vw, 6rem) clamp(4.5rem, 8vw, 8rem);
 }
+
+@mixin editorial-symbol {
+  inline-size: 2.4rem;
+  block-size: 2.9rem;
+  filter: drop-shadow(0 0 0.65rem rgba(224, 106, 45, 0.75));
+}

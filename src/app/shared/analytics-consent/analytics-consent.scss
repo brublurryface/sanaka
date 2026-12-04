@@ -1,3 +1,5 @@
+@use '../../../styles/editorial-layout' as layout;
+
 :host {
   display: flex;
   justify-content: center;
@@ -5,10 +7,15 @@
 
 .analytics-preferences-trigger {
   margin-block-start: 0.875rem;
-  padding-inline: 0.75rem;
+  min-inline-size: 2.75rem;
   color: var(--sanaka-gold-soft);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+}
+
+.analytics-preferences-trigger img {
+  @include layout.editorial-symbol;
+
+  display: block;
+  margin-inline: auto;
 }
 
 .analytics-banner {
