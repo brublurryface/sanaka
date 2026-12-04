@@ -1,6 +1,8 @@
 import { PageLoadingState } from '../../core/navigation/page-loading-state';
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatSelect } from '@angular/material/select';
+import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideTransloco, TranslocoLoader, TranslocoService } from '@jsverse/transloco';
@@ -524,41 +526,45 @@ describe('Posts', () => {
     }
   });
 
+  function filterSelect(id: string): MatSelect {
+    return fixture.debugElement.query(By.css(`#${id}`)).injector.get(MatSelect);
+  }
+
   function selectFilter(id: string, slug: string): void {
-    const select = fixture.nativeElement.querySelector(`#${id}`) as HTMLSelectElement;
-    select.value = slug;
-    select.dispatchEvent(new Event('change'));
+    filterSelect(id)
+      .options.find((option) => option.value === slug)!
+      .select();
     fixture.detectChanges();
   }
 
   it('should expose category and dependent subcategory selectors below search', () => {
     createComponent();
     const compiled = fixture.nativeElement as HTMLElement;
-    const category = compiled.querySelector<HTMLSelectElement>('#posts-category');
-    const subcategory = compiled.querySelector<HTMLSelectElement>('#posts-subcategory');
+    const category = filterSelect('posts-category');
+    const subcategory = filterSelect('posts-subcategory');
 
     expect(
       compiled
         .querySelector('.posts-search')
         ?.nextElementSibling?.classList.contains('posts-filters'),
     ).toBe(true);
-    expect(Array.from(category?.options ?? []).map((option) => option.text)).toEqual([
+    expect(category.options.map((option) => option.viewValue)).toEqual([
       'Todas as categorias',
       'Bruna',
       'Catuhsana',
     ]);
-    expect(subcategory?.disabled).toBe(true);
+    expect(subcategory.disabled).toBe(true);
 
     selectFilter('posts-category', 'bruna');
-    expect(subcategory?.disabled).toBe(false);
-    expect(Array.from(subcategory?.options ?? []).map((option) => option.text)).toEqual([
+    expect(subcategory.disabled).toBe(false);
+    expect(subcategory.options.map((option) => option.viewValue)).toEqual([
       'Todas as subcategorias',
       'Pensamentos',
       'De Preto',
     ]);
 
     selectFilter('posts-category', 'catuhsana');
-    expect(subcategory?.disabled).toBe(true);
+    expect(subcategory.disabled).toBe(true);
     expect(component.subcategoryControl.value).toBe('');
   });
 
@@ -633,11 +639,11 @@ describe('Posts', () => {
     expect(compiled.querySelector('.posts-filters__feedback')?.textContent).toContain(
       'Não foi possível carregar as categorias.',
     );
-    expect(compiled.querySelector<HTMLSelectElement>('#posts-category')?.disabled).toBe(true);
+    expect(filterSelect('posts-category').disabled).toBe(true);
 
     compiled.querySelector<HTMLButtonElement>('.posts-filters__feedback button')?.click();
     fixture.detectChanges();
-    expect(compiled.querySelector<HTMLSelectElement>('#posts-category')?.disabled).toBe(false);
+    expect(filterSelect('posts-category').disabled).toBe(false);
     expect(compiled.querySelector('.posts-filters__feedback')).toBeNull();
   });
 });

@@ -134,10 +134,13 @@
 
 .contact-social:focus-visible,
 .contact-email:focus-visible,
-.contact-message input:focus-visible,
-.contact-message textarea:focus-visible,
 .contact-message button:focus-visible {
   @include focus.ring(1px, 4px);
+}
+
+.contact-message input:focus-visible,
+.contact-message textarea:focus-visible {
+  @include focus.field-ring;
 }
 
 .contact-social__mark {
@@ -235,13 +238,8 @@
   margin-top: 2.25rem;
 }
 
-.contact-message__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.contact-message label {
+.contact-message label,
+.contact-message__field {
   min-width: 0;
   display: grid;
   gap: 0.55rem;
@@ -280,9 +278,15 @@
 }
 
 .contact-message__error {
+  // Mantém o espaço da mensagem, inclusive quando o texto quebra linha.
+  visibility: hidden;
   color: #f1a48c;
 
   font-size: 0.82rem;
+}
+
+.contact-message__error--visible {
+  visibility: visible;
 }
 
 .contact-message__honeypot {
@@ -385,10 +389,6 @@
   .contact-socials,
   .contact-message {
     padding: 1.5rem;
-  }
-
-  .contact-message__row {
-    grid-template-columns: 1fr;
   }
 
   .contact-message__footer {

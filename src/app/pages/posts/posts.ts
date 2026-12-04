@@ -9,6 +9,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
+import { MatOption } from '@angular/material/core';
+import { MatSelect } from '@angular/material/select';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 
@@ -21,6 +23,8 @@ import { PostsStore, PostsViewMode } from './posts.store';
 @Component({
   imports: [
     ReactiveFormsModule,
+    MatSelect,
+    MatOption,
     RouterLink,
     PostCard,
     NewsletterSignup,
@@ -139,17 +143,21 @@ export class Posts {
     input.focus();
   }
 
-  removeCategory(slug: string, input: HTMLSelectElement): void {
+  focusFilter(select: MatSelect): void {
+    if (!select.disabled) select.focus();
+  }
+
+  removeCategory(slug: string, input: MatSelect): void {
     this.store.removeCategory(slug);
     input.focus();
   }
 
-  removeTag(input: HTMLSelectElement): void {
+  removeTag(input: MatSelect): void {
     this.store.removeTag();
     input.focus();
   }
 
-  clearFilters(input: HTMLSelectElement): void {
+  clearFilters(input: MatSelect): void {
     this.store.clearFilters();
     input.focus();
   }
