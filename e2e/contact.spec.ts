@@ -2,7 +2,7 @@ import { expectReady } from './support/assertions';
 import { expect, test } from './support/site';
 import type { Page } from '@playwright/test';
 
-test('keeps the contact fields aligned while showing one validation error', async ({
+test('keeps contact fields in place while showing validation errors', async ({
   page,
   isMobile,
 }) => {
@@ -13,39 +13,48 @@ test('keeps the contact fields aligned while showing one validation error', asyn
   const email = page.locator('input[formcontrolname="email"]');
   const nameError = page.locator('#contact-name-error');
   const emailError = page.locator('#contact-email-error');
+  const message = page.getByRole('textbox', { name: 'Mensagem', exact: true });
+  const messageError = page.locator('#contact-message-error');
   const fieldGeometry = () =>
-    page.locator('.contact-message__row input').evaluateAll((fields) => {
-      const [first, second] = fields.map((field) => field.getBoundingClientRect());
-      return {
-        heights: [first.height, second.height],
-        topDifference: Math.abs(first.top - second.top),
-      };
-    });
+    page
+      .locator('.contact-message :is(input:not([tabindex="-1"]), textarea, button[type="submit"])')
+      .evaluateAll((fields) => {
+        const boxes = fields.map((field) => field.getBoundingClientRect());
+        return boxes.map(({ top, width, height }) => ({ top: top - boxes[0].top, width, height }));
+      });
   const initial = await fieldGeometry();
 
   await name.focus();
   await page.keyboard.press('Tab');
   await expect(nameError).toBeVisible();
-  await expect(emailError).toHaveCount(0);
+  await expect(emailError).toBeHidden();
+  expect(await fieldGeometry()).toEqual(initial);
   await expect(email).toBeFocused();
   await expect(email).toHaveCSS('outline-width', '2px');
   await expect(email).toHaveCSS('outline-offset', '-2px');
-  const withNameError = await fieldGeometry();
-  expect(withNameError.heights).toEqual(initial.heights);
-  if (!isMobile) expect(withNameError.topDifference).toBeLessThan(1);
+  await expect(name).toHaveAccessibleName('Nome');
+  await expect(name).toHaveAccessibleDescription('Informe o seu nome.');
 
   await name.fill('Reader');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(emailError).toBeVisible();
-  await expect(nameError).toHaveCount(0);
+  await expect(nameError).toBeHidden();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
   await expect(name).toBeFocused();
   await expect(name).toHaveCSS('outline-color', 'rgb(237, 201, 120)');
-  const withEmailError = await fieldGeometry();
-  expect(withEmailError.heights).toEqual(initial.heights);
-  if (!isMobile) expect(withEmailError.topDifference).toBeLessThan(1);
+  expect(await fieldGeometry()).toEqual(initial);
+
+  await message.focus();
+  await page.keyboard.press('Tab');
+  await expect(messageError).toBeVisible();
+  expect(await fieldGeometry()).toEqual(initial);
+  const [nameBox, emailBox, subjectBox, messageBox] = initial;
+  expect(emailBox.top).toBeGreaterThan(nameBox.height);
+  expect([emailBox.width, subjectBox.width, messageBox.width]).toEqual(
+    Array(3).fill(nameBox.width),
+  );
 });
 
 async function fillContact(page: Page) {

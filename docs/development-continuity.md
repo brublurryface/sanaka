@@ -74,9 +74,12 @@ o foco ao filtro habilitado. Posts importa diretamente MatSelect e MatOption.
 
 O foco interno dos campos vem de um mixin compartilhado por Posts, Contato,
 Newsletter, Portal REST, mensagem da Matrix e campos dos seus estudos.
-O grid de Contato alinha cada campo pelo topo para que um erro abaixo de Nome
-ou E-mail não estique o campo vizinho. A caixa desabilitada de Saṃvit não
-entra na navegação por Tab. Os checkboxes têm tratamento próprio de foco.
+Em Contato, Nome e E-mail ocupam linhas próprias com a largura do formulário.
+Nome, E-mail e Mensagem reservam o espaço da mensagem de validação, inclusive
+quando ela quebra linha. Exibir o erro mantém as posições dos campos e do
+botão. A mensagem visível descreve o campo sem entrar em seu nome acessível.
+A caixa desabilitada de Saṃvit fica fora do Tab. Os checkboxes têm tratamento
+próprio de foco.
 
 A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
 e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST

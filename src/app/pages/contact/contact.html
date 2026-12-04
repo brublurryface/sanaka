@@ -62,7 +62,8 @@
     <p class="contact-message__intro">{{ 'contact.form.intro' | transloco }}</p>
 
     <form [formGroup]="form" (ngSubmit)="sendMessage()" novalidate>
-      <div class="contact-message__row">
+      <div class="contact-message__field">
+        @let showNameError = form.controls.name.invalid && form.controls.name.touched;
         <label>
           <span>{{ 'contact.form.name' | transloco }}</span>
           <input
@@ -70,18 +71,21 @@
             formControlName="name"
             autocomplete="name"
             [attr.maxlength]="limits.name"
-            [attr.aria-invalid]="form.controls.name.invalid && form.controls.name.touched"
-            [attr.aria-describedby]="
-              form.controls.name.invalid && form.controls.name.touched ? 'contact-name-error' : null
-            "
+            [attr.aria-invalid]="showNameError"
+            [attr.aria-describedby]="showNameError ? 'contact-name-error' : null"
           />
-          @if (form.controls.name.invalid && form.controls.name.touched) {
-            <small id="contact-name-error" class="contact-message__error">
-              {{ 'contact.form.errors.name' | transloco }}
-            </small>
-          }
         </label>
+        <small
+          id="contact-name-error"
+          class="contact-message__error"
+          [class.contact-message__error--visible]="showNameError"
+        >
+          {{ 'contact.form.errors.name' | transloco }}
+        </small>
+      </div>
 
+      <div class="contact-message__field">
+        @let showEmailError = form.controls.email.invalid && form.controls.email.touched;
         <label>
           <span>{{ 'contact.form.email' | transloco }}</span>
           <input
@@ -90,19 +94,17 @@
             autocomplete="email"
             inputmode="email"
             [attr.maxlength]="limits.email"
-            [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
-            [attr.aria-describedby]="
-              form.controls.email.invalid && form.controls.email.touched
-                ? 'contact-email-error'
-                : null
-            "
+            [attr.aria-invalid]="showEmailError"
+            [attr.aria-describedby]="showEmailError ? 'contact-email-error' : null"
           />
-          @if (form.controls.email.invalid && form.controls.email.touched) {
-            <small id="contact-email-error" class="contact-message__error">
-              {{ 'contact.form.errors.email' | transloco }}
-            </small>
-          }
         </label>
+        <small
+          id="contact-email-error"
+          class="contact-message__error"
+          [class.contact-message__error--visible]="showEmailError"
+        >
+          {{ 'contact.form.errors.email' | transloco }}
+        </small>
       </div>
 
       <label>
@@ -110,25 +112,26 @@
         <input type="text" formControlName="subject" [attr.maxlength]="limits.subject" />
       </label>
 
-      <label>
-        <span>{{ 'contact.form.message' | transloco }}</span>
-        <textarea
-          formControlName="message"
-          rows="7"
-          [attr.maxlength]="limits.message"
-          [attr.aria-invalid]="form.controls.message.invalid && form.controls.message.touched"
-          [attr.aria-describedby]="
-            form.controls.message.invalid && form.controls.message.touched
-              ? 'contact-message-error'
-              : null
-          "
-        ></textarea>
-        @if (form.controls.message.invalid && form.controls.message.touched) {
-          <small id="contact-message-error" class="contact-message__error">
-            {{ 'contact.form.errors.message' | transloco }}
-          </small>
-        }
-      </label>
+      <div class="contact-message__field">
+        @let showMessageError = form.controls.message.invalid && form.controls.message.touched;
+        <label>
+          <span>{{ 'contact.form.message' | transloco }}</span>
+          <textarea
+            formControlName="message"
+            rows="7"
+            [attr.maxlength]="limits.message"
+            [attr.aria-invalid]="showMessageError"
+            [attr.aria-describedby]="showMessageError ? 'contact-message-error' : null"
+          ></textarea>
+        </label>
+        <small
+          id="contact-message-error"
+          class="contact-message__error"
+          [class.contact-message__error--visible]="showMessageError"
+        >
+          {{ 'contact.form.errors.message' | transloco }}
+        </small>
+      </div>
 
       <label class="contact-message__honeypot" aria-hidden="true">
         Website
