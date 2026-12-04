@@ -69,6 +69,8 @@ um espaço entre as duas linhas.
 O painel aberto usa o mesmo traço de 2 px nas bordas externas. No encontro
 entre campo e painel, o traço do campo é a única linha, inclusive quando
 o CDK posiciona o painel acima.
+A espessura vem do mesmo token Sass de Posts. O clique no rótulo devolve
+o foco ao filtro habilitado. Posts importa diretamente MatSelect e MatOption.
 
 A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
 e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST

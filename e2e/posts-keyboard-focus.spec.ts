@@ -90,9 +90,13 @@ test('opens a dark category panel aligned to the control and selects by keyboard
   const category = page.getByRole('combobox', { name: 'Categoria', exact: true });
   const subcategory = page.getByRole('combobox', { name: 'Subcategoria', exact: true });
   await expect(subcategory).toBeDisabled();
+  await page.locator('#posts-subcategory-label').click();
+  await expect(subcategory).not.toBeFocused();
   await category.evaluate((field) =>
     field.scrollIntoView({ block: 'center', behavior: 'instant' }),
   );
+  await page.locator('#posts-category-label').click();
+  await expect(category).toBeFocused();
   await category.press('Enter');
 
   const panel = page.getByRole('listbox');
@@ -123,6 +127,8 @@ test('opens a dark category panel aligned to the control and selects by keyboard
   await expect(category).toBeFocused();
   await expect(category).toHaveText('Estudos');
   await expect(subcategory).toBeEnabled();
+  await page.locator('#posts-subcategory-label').click();
+  await expect(subcategory).toBeFocused();
   await subcategory.press('Enter');
   await expect(panel.getByRole('option', { name: 'Reflexões' })).toBeVisible();
   await page.keyboard.press('Escape');

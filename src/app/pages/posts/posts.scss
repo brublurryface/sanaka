@@ -1,5 +1,6 @@
 @use '../../../styles/focus-indicator' as focus;
 @use '../../../styles/editorial-typography' as typography;
+@use 'posts-filter-tokens' as filter-tokens;
 
 :host {
   display: block;
@@ -537,10 +538,13 @@
   }
 }
 
-.posts-search__input:focus-visible,
+.posts-search__input:focus-visible {
+  @include focus.ring(2px, -2px);
+}
+
 .posts-filters__select:focus-visible,
 .posts-filters__select[aria-expanded='true'] {
-  @include focus.ring(2px, -2px);
+  @include focus.ring(filter-tokens.$outline-width, (-1 * filter-tokens.$outline-width));
 }
 
 .posts-view__option:focus-visible,

@@ -67,9 +67,12 @@
   <section class="posts-filters" [attr.aria-label]="'posts.filters.title' | transloco">
     <div class="posts-filters__controls">
       <div class="posts-filters__field">
-        <span id="posts-category-label" class="posts-filters__label">{{
-          'posts.filters.category' | transloco
-        }}</span>
+        <span
+          id="posts-category-label"
+          class="posts-filters__label"
+          (click)="focusFilter(categoryInput)"
+          >{{ 'posts.filters.category' | transloco }}</span
+        >
         <mat-select
           #categoryInput
           id="posts-category"
@@ -87,10 +90,14 @@
       </div>
 
       <div class="posts-filters__field">
-        <span id="posts-subcategory-label" class="posts-filters__label">{{
-          'posts.filters.subcategory' | transloco
-        }}</span>
+        <span
+          id="posts-subcategory-label"
+          class="posts-filters__label"
+          (click)="focusFilter(subcategoryInput)"
+          >{{ 'posts.filters.subcategory' | transloco }}</span
+        >
         <mat-select
+          #subcategoryInput
           id="posts-subcategory"
           class="posts-filters__select"
           aria-labelledby="posts-subcategory-label"

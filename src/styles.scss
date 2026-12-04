@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'app/pages/posts/posts-filter-tokens' as filter-tokens;
 @use 'styles/matrix-code-explorer';
 @use 'styles/matrix-experiment-node';
 @use 'styles/matrix-studies';
@@ -402,7 +403,7 @@ div.mat-mdc-select-panel.posts-filter-panel {
   );
 
   padding: 0;
-  border: 2px solid var(--sanaka-gold-soft);
+  border: filter-tokens.$outline-width solid var(--sanaka-gold-soft);
   // No encontro com o campo, o contorno do próprio campo forma a divisão.
   border-block-start-width: 0;
   border-radius: 0;
@@ -418,7 +419,7 @@ div.mat-mdc-select-panel.posts-filter-panel {
 }
 
 .mat-mdc-select-panel-above div.mat-mdc-select-panel.posts-filter-panel {
-  border-block-start-width: 2px;
+  border-block-start-width: filter-tokens.$outline-width;
   border-block-end-width: 0;
   border-radius: 0;
 }
