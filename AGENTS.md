@@ -55,6 +55,9 @@ de branches dependem de autorização específica da autora.
 
 - Procure implementações equivalentes e seus consumidores, inclusive com nomes
   diferentes, antes de criar componentes, classes, diretivas, pipes ou estilos.
+  Ao mudar a aparência de um estado, procure controles pela função e pelo
+  elemento ou papel, mesmo quando as classes diferirem. Confira se o estado deve
+  usar a mesma regra e registre os consumidores verificados na PR.
 - Mantenha um responsável por estado, requisição e regra compartilhados. Desktop
   e mobile consomem esse responsável. Use CSS responsivo para variações de layout.
   Markup separado precisa preservar o comportamento comum e ser validado nas duas apresentações.

@@ -539,12 +539,12 @@
 }
 
 .posts-search__input:focus-visible {
-  @include focus.ring(2px, -2px);
+  @include focus.field-ring;
 }
 
 .posts-filters__select:focus-visible,
 .posts-filters__select[aria-expanded='true'] {
-  @include focus.ring(filter-tokens.$outline-width, (-1 * filter-tokens.$outline-width));
+  @include focus.field-ring(filter-tokens.$outline-width);
 }
 
 .posts-view__option:focus-visible,

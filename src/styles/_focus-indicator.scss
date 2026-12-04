@@ -5,6 +5,11 @@
   outline-offset: $offset;
 }
 
+// Sobrepõe a borda do campo e mantém o indicador dentro da sua caixa.
+@mixin field-ring($width: 2px) {
+  @include ring($width, (-1 * $width));
+}
+
 @mixin gold-highlight {
   background: var(--sanaka-gold-soft);
   color: var(--sanaka-bg);

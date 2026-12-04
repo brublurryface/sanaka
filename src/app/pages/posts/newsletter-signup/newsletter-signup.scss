@@ -180,12 +180,15 @@
   cursor: pointer;
 }
 
-.newsletter input:focus-visible,
+.newsletter__consent input:focus-visible,
 .newsletter button:focus-visible {
   @include focus.ring(2px, 4px);
 }
 
-.newsletter__email input:focus-visible,
+.newsletter__email input:focus-visible {
+  @include focus.field-ring;
+}
+
 .newsletter__submit:focus-visible {
   outline-offset: -2px;
 }

@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 03/12/2026, horário de São Paulo.
+Última conferência técnica: 04/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -71,6 +71,12 @@ entre campo e painel, o traço do campo é a única linha, inclusive quando
 o CDK posiciona o painel acima.
 A espessura vem do mesmo token Sass de Posts. O clique no rótulo devolve
 o foco ao filtro habilitado. Posts importa diretamente MatSelect e MatOption.
+
+O foco interno dos campos vem de um mixin compartilhado por Posts, Contato,
+Newsletter, Portal REST, mensagem da Matrix e campos dos seus estudos.
+O grid de Contato alinha cada campo pelo topo para que um erro abaixo de Nome
+ou E-mail não estique o campo vizinho. A caixa desabilitada de Saṃvit não
+entra na navegação por Tab. Os checkboxes têm tratamento próprio de foco.
 
 A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
 e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST

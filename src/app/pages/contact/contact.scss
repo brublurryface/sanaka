@@ -134,10 +134,13 @@
 
 .contact-social:focus-visible,
 .contact-email:focus-visible,
-.contact-message input:focus-visible,
-.contact-message textarea:focus-visible,
 .contact-message button:focus-visible {
   @include focus.ring(1px, 4px);
+}
+
+.contact-message input:focus-visible,
+.contact-message textarea:focus-visible {
+  @include focus.field-ring;
 }
 
 .contact-social__mark {
@@ -238,6 +241,7 @@
 .contact-message__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 1rem;
 }
 
