@@ -7,8 +7,8 @@ import { Component, computed, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatrixStudyFrame } from '../shared/matrix-study-frame';
 import { MatrixStudyDefinition, studySource } from '../shared/matrix-study-definition';
-import { StudyCheck } from '../shared/study-checks';
 import { StudyHistory } from '../shared/study-history';
+import { StudyNumberField } from '../shared/study-number-field';
 import { StudyStepViewer } from '../shared/study-step-viewer';
 import { StudyWalkthrough } from '../shared/study-walkthrough';
 import { runOboloChecks } from './obolo-checks';
@@ -25,6 +25,7 @@ import {
   traversalSteps,
 } from './obolo-inventory';
 import { OBOLO_SOURCES } from './obolos-source.generated';
+import type { StudyCheck } from '../shared/study-checks';
 
 // Os cenários são determinísticos: voltar e reiniciar sempre permitem repetir o estudo.
 const INITIAL_INVENTORY = ['samvit', 'mors', 'akasha', 'mors', 'nandini', 'samvit'];
@@ -32,7 +33,7 @@ const INITIAL_INVENTORY = ['samvit', 'mors', 'akasha', 'mors', 'nandini', 'samvi
 @Component({
   selector: 'app-obolos-lab',
   host: { class: 'matrix-study-host' },
-  imports: [MatrixStudyFrame, StudyStepViewer, StudyWalkthrough, TranslocoPipe],
+  imports: [MatrixStudyFrame, StudyNumberField, StudyStepViewer, StudyWalkthrough, TranslocoPipe],
   templateUrl: './obolos-lab.html',
 })
 export class ObolosLab {

@@ -98,3 +98,13 @@ A retomada recuperou a ordem das entregas, a decisão visual e o critério de
 aceite nas issues e no repositório. A implementação e suas verificações foram
 feitas pela mesma sessão e registradas como autorrevisão. O ensaio independente
 da A01 continua pendente.
+
+## Controles de Óbolos e Padaria
+
+No inventário de Óbolos, a borda selecionada passava de 1 px a 2 px e o aviso
+de inspeção mudava as dimensões do item. A borda continua com 1 px nos estados
+do inventário. A inspeção muda o fundo e fornece a descrição acessível sem
+deslocar os demais itens. O campo de índice e o de quantidade em Padaria
+compartilham o controle numérico com setas do tema e preservam a edição e os
+passos do campo nativo. O teste `obolos-controls` mede os itens e percorre as
+duas formas de ajustar o valor.

@@ -132,7 +132,7 @@
     border-color: var(--sanaka-gold-soft);
   }
   .study-button[aria-pressed='true'] {
-    border-width: 2px;
+    border-color: var(--sanaka-gold-soft);
     text-decoration: underline;
     text-underline-offset: 0.3em;
   }
@@ -211,7 +211,7 @@
     color: var(--sanaka-ivory-muted);
   }
   .study-array .study-item--active {
-    border: 2px solid var(--sanaka-gold-soft);
+    border-color: var(--sanaka-gold-soft);
     background: var(--sanaka-surface-soft);
   }
   .study-array .study-item--consumed {
@@ -338,6 +338,9 @@
     display: grid;
     gap: 0.4rem;
     text-align: start;
+  }
+  .study-coin[aria-pressed='true'] {
+    text-decoration: none;
   }
   .study-coin:disabled {
     opacity: 1;

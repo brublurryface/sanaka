@@ -16,25 +16,26 @@
       <p class="sanaka-editorial-label">{{ 'matrix.studies.obolos.inventory' | transloco }}</p>
       <ol class="study-array" start="0">
         @for (identifier of items(); track $index) {
+          @let inspecting =
+            history.state().activeIndex === $index || history.state().comparedIndex === $index;
           <li>
             <button
               type="button"
               class="study-button study-coin"
               [disabled]="lessonIndex() > 1"
-              [class.study-item--active]="
-                history.state().activeIndex === $index || history.state().comparedIndex === $index
-              "
+              [class.study-item--active]="inspecting"
               [attr.aria-pressed]="lessonIndex() < 2 ? requestedIndex() === $index : null"
+              [attr.aria-describedby]="inspecting ? 'obolo-inspection-' + $index : null"
               (click)="selectIndex($index)"
             >
               <span>{{ 'matrix.studies.obolos.index' | transloco }} {{ $index }}</span>
               <strong>{{ identifier }}</strong>
-              @if (
-                history.state().activeIndex === $index || history.state().comparedIndex === $index
-              ) {
-                <span>{{ 'matrix.studies.obolos.comparing' | transloco }}</span>
-              }
             </button>
+            @if (inspecting) {
+              <span class="visually-hidden" [id]="'obolo-inspection-' + $index">{{
+                'matrix.studies.obolos.comparing' | transloco
+              }}</span>
+            }
           </li>
         } @empty {
           <li>{{ 'matrix.studies.obolos.emptyInventory' | transloco }}</li>
@@ -43,12 +44,10 @@
       @if (lessonIndex() < 2) {
         <div class="study-field">
           <label for="obolo-index">{{ 'matrix.studies.obolos.lookupLabel' | transloco }}</label>
-          <input
-            #indexField
-            id="obolo-index"
-            type="number"
+          <app-study-number-field
+            inputId="obolo-index"
             [value]="requestedIndex()"
-            (input)="requestedIndex.set(indexField.valueAsNumber)"
+            (valueChange)="requestedIndex.set($event)"
           />
         </div>
         @if (lessonIndex() === 0) {

@@ -531,6 +531,8 @@
         "conceptLibrary": "Review the concepts",
         "checkLibrary": "Open verification examples",
         "inspectionCount": "Transition {{ current }} of {{ total }}",
+        "increaseNumber": "Increase value",
+        "decreaseNumber": "Decrease value",
         "journeyNavigation": "Experiment steps",
         "lessonComplete": "You have tried this step. Repeat the action or continue.",
         "journeyComplete": "Journey complete. Return to any step to try other choices.",

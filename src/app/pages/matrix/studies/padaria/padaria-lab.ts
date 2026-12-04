@@ -10,6 +10,7 @@ import { MatrixStudyFrame } from '../shared/matrix-study-frame';
 import { MatrixStudyDefinition, studySource } from '../shared/matrix-study-definition';
 import { StudyCheck } from '../shared/study-checks';
 import { StudyHistory } from '../shared/study-history';
+import { StudyNumberField } from '../shared/study-number-field';
 import { StudyStepViewer } from '../shared/study-step-viewer';
 import { StudyWalkthrough } from '../shared/study-walkthrough';
 import {
@@ -34,6 +35,7 @@ import { BAKERY_SOURCES } from './padaria-source.generated';
     MatOption,
     MatSelect,
     MatrixStudyFrame,
+    StudyNumberField,
     StudyStepViewer,
     StudyWalkthrough,
     TranslocoPipe,

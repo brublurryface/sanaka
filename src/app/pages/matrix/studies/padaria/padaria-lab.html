@@ -77,13 +77,11 @@
               <label for="bakery-quantity">{{
                 'matrix.studies.padaria.controls.quantity' | transloco
               }}</label>
-              <input
-                id="bakery-quantity"
-                type="number"
-                #quantityInput
+              <app-study-number-field
+                inputId="bakery-quantity"
                 [value]="quantity()"
                 [disabled]="pending()"
-                (input)="quantity.set(quantityInput.valueAsNumber)"
+                (valueChange)="quantity.set($event)"
               />
             </div>
           </div>

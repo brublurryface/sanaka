@@ -531,6 +531,8 @@
         "conceptLibrary": "Rever os conceitos",
         "checkLibrary": "Abrir exemplos de verificação",
         "inspectionCount": "Passagem {{ current }} de {{ total }}",
+        "increaseNumber": "Aumentar valor",
+        "decreaseNumber": "Diminuir valor",
         "journeyNavigation": "Etapas da experiência",
         "lessonComplete": "Você já experimentou esta etapa. Pode repetir a ação ou seguir.",
         "journeyComplete": "Percurso concluído. Volte a qualquer etapa para experimentar outras escolhas.",
