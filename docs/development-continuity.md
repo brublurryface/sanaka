@@ -8,6 +8,11 @@ publicado antes de retomar, pois este arquivo é um registro de validação loca
 
 ## Última entrega integrada
 
+A [PR #132](https://github.com/brublurryface/sanaka/pull/132) foi integrada em
+`29701bd`. Ela reuniu os seletores compartilhados de Posts, Jogo e Padaria,
+os campos numéricos dos estudos e a sincronização da consulta de Óbolos.
+A descrição da PR vincula as verificações do navegador ao commit `1ba2736`.
+
 A [PR #129](https://github.com/brublurryface/sanaka/pull/129), da
 [issue #126](https://github.com/brublurryface/sanaka/issues/126), foi integrada
 em `86a435c`. A autora confirmou no localhost que o progresso de leitura acompanha
@@ -15,6 +20,17 @@ a rolagem nos dois sentidos e que a capa aparece atrás dos controles. Ela infor
 ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531`.
 
 ## Entrega ativa
+
+Na branch `docs/sanaka-design-system-conventions`, o
+[guia do design system](architecture/design-system.md) registra nomes,
+arquivos responsáveis e consumidores a partir de `29701bd`. O AGENTS.md
+incorpora a convenção e aponta para o inventário. O exemplo de seletor foi
+conferido no template de Posts e cruzado com Jogo e Padaria. A descrição da PR
+registra a revisão publicada e suas verificações. A próxima entrega da
+[#113](https://github.com/brublurryface/sanaka/issues/113) usa o seletor em um
+catálogo executável e verifica os estados do painel nos três contextos.
+
+## Histórico dos controles
 
 A [issue #127](https://github.com/brublurryface/sanaka/issues/127) delimita a
 visibilidade do foco no arquivo Posts. O dourado sólido `--sanaka-gold-soft`
