@@ -1,0 +1,136 @@
+# Design system do Sanaka
+
+O guia indica onde encontrar o padrão de interface, quem o mantém e quais telas
+devem ser verificadas quando ele mudar. A
+[auditoria de reutilização](style-reusability.md) preserva o histórico das
+extrações. A [issue #113](https://github.com/brublurryface/sanaka/issues/113)
+acompanha a evolução do sistema.
+
+## Como encontrar e usar um padrão
+
+Comece pelo papel do controle. Procure, por exemplo, um seletor de opções e seu
+estado aberto, mesmo que o nome usado na tela seja categoria, gesto ou produto.
+Localize a implementação no mapa abaixo e confira seus consumidores antes de
+escolher uma classe, um mixin ou um componente. Defina o que a tela precisa
+acrescentar e registre na PR o alcance da mudança e os estados verificados.
+
+Os componentes de interface recebem dados e emitem intenções. A página, a
+store ou o serviço decide o efeito da ação conforme sua responsabilidade. O
+seletor desenha e anuncia uma escolha. Posts usa a escolha como filtro, Jogo
+como jogada e Padaria como produto do pedido. As regras de dependência ficam em
+[arquitetura e estado](../architecture-boundaries.md).
+
+## Convenção de nomes
+
+| Escopo                                 | Convenção                                                                                          | Exemplos em uso                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Padrão público de interface do Angular | `sanaka-<papel>` para classes. Uma implementação identificável reúne a regra compartilhada.        | `sanaka-select`, `sanaka-select-panel`, `sanaka-editorial-label`                      |
+| Família de funcionalidades             | O nome identifica o domínio e o papel. Para novos padrões dos estudos, use `matrix-study-<papel>`. | `matrix-experiment-node`, `matrix-study-host` e o componente `app-study-number-field` |
+| Tela ou componente local               | O nome identifica o bloco. Use `__element` para partes e `--modifier` para variantes.              | `posts-header__eyebrow`, `contact-message__field`, `contact-message__error--visible`  |
+
+O template de Posts combina `posts-header__eyebrow`, que dá espaçamento local,
+com `sanaka-editorial-label`, que aplica a tipografia comum. Ao criar uma
+variante, dê nome à diferença concreta, como `--compact` para uma apresentação
+compacta. Para estados acessíveis, derive o estilo do atributo ou da
+pseudoclasse disponível quando ele expressar o estado correto, como
+`:focus-visible`, `[aria-expanded='true']` e `[aria-pressed='true']`. Um
+destaque que representa papéis diferentes entre telas pode ter um nome visual,
+com a semântica definida por cada consumidor.
+
+Nomeie arquivos Sass pela regra que fornecem. Em
+[`_focus-indicator.scss`](../../src/styles/_focus-indicator.scss), o namespace
+`focus` e o mixin `field-ring` identificam o contorno de campo. Mantenha o Sass
+local junto do componente responsável. Classes de integração do Angular
+Material e do WordPress pertencem às respectivas superfícies. O prefixo
+`app-` em tags Angular identifica a aplicação. Seu escopo de reuso se lê
+pela localização do componente e pelos consumidores.
+
+Para tokens, diferencie o nome de paleta, como `--sanaka-gold-soft`, do papel
+visual. `--sanaka-color-focus` é um exemplo proposto de token semântico. Seu
+valor poderia apontar para o dourado atual, preservando a possibilidade de
+outro tema fornecer uma cor diferente.
+
+## Mapa de padrões em uso
+
+O mapa toma como referência o código integrado em `29701bd` pela
+[PR #132](https://github.com/brublurryface/sanaka/pull/132). As referências
+apontam para os arquivos que passam a manter os padrões.
+
+| Padrão                           | Implementação responsável                                                                                              | Consumidores e contrato                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Paleta, tipografia e espaçamento | [Tokens em `styles.scss`](../../src/styles.scss) e [mixins editoriais](../../src/styles/_editorial-typography.scss)    | A aplicação consome `--sanaka-*`. Rótulos, títulos e introduções podem combinar o papel compartilhado com espaçamento próprio da tela.                                                                                                                                                                                                                                                                                                                                                                                               |
+| Hero, títulos e seção editorial  | [Classes públicas em `styles.scss`](../../src/styles.scss)                                                             | [Posts](../../src/app/pages/posts/posts.html), [Sobre](../../src/app/pages/about/about.html), [Contato](../../src/app/pages/contact/contact.html), [Matrix](../../src/app/pages/matrix/catalog/matrix-catalog.html) e [Sanaka-loka](../../src/app/pages/sanakaverse/sanakaverse.html) usam a família `sanaka-atmosphere-*` e rótulos editoriais. Sobre, Matrix e Sanaka-loka também usam a composição `sanaka-section-heading`.                                                                                                      |
+| Foco de campo                    | [`focus.field-ring`](../../src/styles/_focus-indicator.scss)                                                           | [Busca de Posts](../../src/app/pages/posts/posts.scss), [Newsletter](../../src/app/pages/posts/newsletter-signup/newsletter-signup.scss), [Contato](../../src/app/pages/contact/contact.scss), [Matrix Componentes](../../src/app/pages/matrix/matrix.scss), [Portal REST](../../src/app/pages/matrix/rest-api/rest-api-portal.scss), [estudos](../../src/styles/_matrix-studies.scss) e [seletor](../../src/styles/_select.scss). O contorno sobrepõe a borda. Fundo, dimensões e validação seguem os contratos de cada consumidor. |
+| Seletor de opções                | [Campo e painel em `_select.scss`](../../src/styles/_select.scss)                                                      | [Categoria e Subcategoria de Posts](../../src/app/pages/posts/posts.html), [dois gestos de Jogo](../../src/app/pages/matrix/studies/jogo/jogo-lab.html) e [Produto de Padaria](../../src/app/pages/matrix/studies/padaria/padaria-lab.html).                                                                                                                                                                                                                                                                                         |
+| Campo numérico dos estudos       | [`StudyNumberField`](../../src/app/pages/matrix/studies/shared/study-number-field.ts)                                  | [Índice em Óbolos](../../src/app/pages/matrix/studies/obolos/obolos-lab.html) e [Quantidade em Padaria](../../src/app/pages/matrix/studies/padaria/padaria-lab.html). O componente fornece digitação e setas e emite o valor. A página decide quando consultar ou enviar.                                                                                                                                                                                                                                                            |
+| Grade de itens dos estudos       | [`study-array` em `_matrix-studies.scss`](../../src/styles/_matrix-studies.scss)                                       | [Inventário de Óbolos](../../src/app/pages/matrix/studies/obolos/obolos-lab.html) e [fila de Entregas](../../src/app/pages/matrix/studies/entregas/entregas-lab.html) compartilham a grade e o destaque visual. A seleção da moeda e a indicação da próxima encomenda têm significados próprios.                                                                                                                                                                                                                                     |
+| Ocultação visual acessível       | [Classe `visually-hidden`](../../src/styles.scss) e [mixin de anúncio](../../src/styles/_accessible-announcement.scss) | A classe atende elementos de Posts, Newsletter e Óbolos. O mixin atende regiões de anúncio no Portal REST e no explorador da Matrix. Os dois contratos estão registrados na [auditoria de estilos](style-reusability.md).                                                                                                                                                                                                                                                                                                            |
+
+Outros padrões com consumidores identificados:
+
+- [Layout e símbolo editorial](../../src/styles/_editorial-layout.scss).
+  Saṃvit e 404 usam `layout.encounter-shell`. O Hamsa do artigo e o cookie do
+  rodapé usam `layout.editorial-symbol` em seus próprios componentes.
+- [Indicador de carregamento](../../src/app/shared/loading-indicator/loading-indicator.ts).
+  O [componente raiz](../../src/app/app.html) apresenta a arte de carregamento de
+  página. Posts e Sanaka-loka também usam o indicador em ações locais. O
+  [registro de carregamento](../../src/app/shared/loading-indicator/page-loading.ts)
+  informa o estado da página que o componente raiz apresenta.
+- [Explorador de código da Matrix](../../src/styles/_matrix-code-explorer.scss).
+  [Componentes](../../src/app/pages/matrix/code-carousel/code-carousel.html) e
+  [REST](../../src/app/pages/matrix/rest-api/code-explorer/rest-code-explorer.html)
+  usam o mesmo quadro. O
+  [visualizador dos estudos](../../src/app/pages/matrix/studies/shared/study-step-viewer.html)
+  reutiliza o estilo da janela de código para exibir a passagem do histórico.
+
+## Exemplo de referência do seletor
+
+O trecho a seguir vem do [filtro Categoria em Posts](../../src/app/pages/posts/posts.html).
+Ele combina o rótulo acessível e o controle do formulário com as duas classes
+do padrão. O painel do CDK é renderizado fora da árvore do campo e recebe
+`sanaka-select-panel` por `panelClass`. `disableOptionCentering` é parte da
+configuração usada pelos cinco controles auditados.
+
+```html
+<mat-select
+  #categoryInput
+  id="posts-category"
+  class="sanaka-select"
+  aria-labelledby="posts-category-label"
+  panelClass="sanaka-select-panel"
+  disableOptionCentering
+  [formControl]="categoryControl"
+>
+  <mat-option value="">{{ 'posts.filters.allCategories' | transloco }}</mat-option>
+  @for (category of rootCategories(); track category.id) {
+  <mat-option [value]="category.slug">{{ category.name }}</mat-option>
+  }
+</mat-select>
+```
+
+O rótulo `posts-category-label` está no mesmo template. A página fornece as
+opções e trata a escolha. Ao alterar o padrão, verifique o nome acessível,
+teclado, foco, desabilitação quando aplicável e a largura e o contorno do
+painel acima e abaixo do campo. Os testes em [Posts](../../e2e/posts-keyboard-focus.spec.ts)
+e [Matrix](../../e2e/matrix-select.spec.ts) exercitam o resultado nos consumidores reais.
+
+## Adoção planejada
+
+1. Usar o seletor como primeiro caso do catálogo executável em Storybook. O exemplo deve
+   renderizar a implementação acima e demonstrar seus estados, com testes nas
+   telas consumidoras.
+2. Comparar Contato e Newsletter para compartilhar as partes equivalentes de
+   campos e avisos. Conferir associação acessível e estabilidade de layout
+   quando o texto quebra linha em português e inglês.
+3. Migrar os nomes da grade dos estudos e dos rótulos editoriais em entregas
+   próprias. `matrix-study-tile-grid` é uma proposta para a grade. O nome em uso
+   permanece no mapa até a migração conjunta de estilos, templates e testes.
+4. Documentar Posts como exemplo de componente, estado de rota e serviço de
+   dados. Demonstrar a apresentação comum de retentativa nos consumidores
+   identificados pela auditoria.
+5. Demonstrar a portabilidade em um exemplo com outro tema e dados fictícios.
+   O contrato público de uma biblioteca pode ser validado por um aplicativo
+   consumidor quando houver esse uso.
+
+Ao concluir uma adoção, atualize o mapa e registre o caminho da implementação,
+as telas verificadas e a evidência dos estados afetados na PR.

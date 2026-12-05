@@ -58,6 +58,10 @@ de branches dependem de autorização específica da autora.
   Ao mudar a aparência de um estado, procure controles pela função e pelo
   elemento ou papel, mesmo quando as classes diferirem. Confira se o estado deve
   usar a mesma regra e registre os consumidores verificados na PR.
+- Consulte o [guia do design system](docs/architecture/design-system.md) para
+  localizar o padrão, seu arquivo responsável e os consumidores conhecidos.
+  Atualize o mapa quando a entrega criar um padrão ou mudar seu contrato,
+  implementação de referência ou consumidores.
 - Mantenha um responsável por estado, requisição e regra compartilhados. Desktop
   e mobile consomem esse responsável. Use CSS responsivo para variações de layout.
   Markup separado precisa preservar o comportamento comum e ser validado nas duas apresentações.
@@ -122,6 +126,15 @@ represente a entrega, como `feat/`, `fix/`, `refactor/`, `test/`, `docs/` ou `ci
 Use commits convencionais com descrição em inglês, como
 `fix(loading): release the page after image failure`. O validador de mensagens está
 em [git-policy.mjs](scripts/git-policy.mjs).
+
+Nomeie classes e estilos pelo papel e pelo menor escopo que atende seus consumidores.
+Use `sanaka-*` para classes públicas de interface da aplicação Angular e o nome da
+família para padrões de domínio, como `matrix-study-*` nos estudos da Matrix.
+Para estilos locais, identifique o bloco e use `__element` e `--modifier` para suas
+partes e variantes. Nomeie arquivos Sass pela responsabilidade e tokens pelo papel
+visual ou valor de paleta que representam. O
+[guia do design system](docs/architecture/design-system.md#convenção-de-nomes)
+traz exemplos e distingue os nomes em uso das propostas de migração.
 
 Comentários e TSDoc são escritos em português e explicam responsabilidades, contratos
 e decisões que exigem contexto, como cancelamento, SSR e efeitos colaterais. Nomes
