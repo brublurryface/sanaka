@@ -1,12 +1,17 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 04/12/2026, horário de São Paulo.
+Última conferência técnica: 05/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
 ## Última entrega integrada
+
+A [PR #133](https://github.com/brublurryface/sanaka/pull/133) foi integrada em
+`7b614b2`. O [guia do design system](architecture/design-system.md) reúne a
+convenção de nomes, as fontes de implementação e os consumidores. O AGENTS.md
+orienta onde consultar esses padrões antes de alterar a interface.
 
 A [PR #132](https://github.com/brublurryface/sanaka/pull/132) foi integrada em
 `29701bd`. Ela reuniu os seletores compartilhados de Posts, Jogo e Padaria,
@@ -21,14 +26,12 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 ## Entrega ativa
 
-Na branch `docs/sanaka-design-system-conventions`, o
-[guia do design system](architecture/design-system.md) registra nomes,
-arquivos responsáveis e consumidores a partir de `29701bd`. O AGENTS.md
-incorpora a convenção e aponta para o inventário. O exemplo de seletor foi
-conferido no template de Posts e cruzado com Jogo e Padaria. A descrição da PR
-registra a revisão publicada e suas verificações. A próxima entrega da
-[#113](https://github.com/brublurryface/sanaka/issues/113) usa o seletor em um
-catálogo executável e verifica os estados do painel nos três contextos.
+Na branch `feat/sanaka-select-storybook`, a
+[#113](https://github.com/brublurryface/sanaka/issues/113) ganha um catálogo
+interativo. O seletor usa o Angular Material e o Sass da aplicação. O build
+em `dist/design-system` tem cenários próprios de navegador. As suítes de
+Posts e Matrix continuam exercitando o seletor nas telas consumidoras.
+O próximo item do guia compara os campos e avisos de Contato e Newsletter.
 
 ## Histórico dos controles
 
