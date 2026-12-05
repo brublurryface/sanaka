@@ -7,8 +7,8 @@ import { Component, computed, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatrixStudyFrame } from '../shared/matrix-study-frame';
 import { MatrixStudyDefinition, studySource } from '../shared/matrix-study-definition';
-import { StudyCheck } from '../shared/study-checks';
 import { StudyHistory } from '../shared/study-history';
+import { StudyNumberField } from '../shared/study-number-field';
 import { StudyStepViewer } from '../shared/study-step-viewer';
 import { StudyWalkthrough } from '../shared/study-walkthrough';
 import { runOboloChecks } from './obolo-checks';
@@ -25,6 +25,7 @@ import {
   traversalSteps,
 } from './obolo-inventory';
 import { OBOLO_SOURCES } from './obolos-source.generated';
+import type { StudyCheck } from '../shared/study-checks';
 
 // Os cenários são determinísticos: voltar e reiniciar sempre permitem repetir o estudo.
 const INITIAL_INVENTORY = ['samvit', 'mors', 'akasha', 'mors', 'nandini', 'samvit'];
@@ -32,7 +33,7 @@ const INITIAL_INVENTORY = ['samvit', 'mors', 'akasha', 'mors', 'nandini', 'samvi
 @Component({
   selector: 'app-obolos-lab',
   host: { class: 'matrix-study-host' },
-  imports: [MatrixStudyFrame, StudyStepViewer, StudyWalkthrough, TranslocoPipe],
+  imports: [MatrixStudyFrame, StudyNumberField, StudyStepViewer, StudyWalkthrough, TranslocoPipe],
   templateUrl: './obolos-lab.html',
 })
 export class ObolosLab {
@@ -107,16 +108,28 @@ export class ObolosLab {
     if (this.lessonIndex() === 0) this.lookup();
   }
 
-  /** A consulta só é registrada quando a pessoa age, não enquanto digita. */
+  /** A consulta usa o mesmo índice ao clicar, digitar ou ajustar pelas setas. */
   lookup(): void {
+    const index = this.requestedIndex();
     const identifier = this.requestedItem();
+    const explanation = Number.isNaN(index) ? 'emptyIndex' : identifier ? 'lookup' : 'missing';
+    const explanationKey = `matrix.studies.obolos.events.${explanation}`;
+    const parameters = { index: String(index), identifier: identifier ?? 'undefined' };
+    const current = this.history.current();
+    if (
+      current.explanationKey === explanationKey &&
+      current.parameters['index'] === parameters.index &&
+      current.parameters['identifier'] === parameters.identifier
+    ) {
+      return;
+    }
     this.history.record({
       state: {
         ...inventoryState(this.items()),
-        activeIndex: identifier ? this.requestedIndex() : null,
+        activeIndex: identifier ? index : null,
       },
-      explanationKey: `matrix.studies.obolos.events.${identifier ? 'lookup' : 'missing'}`,
-      parameters: { index: String(this.requestedIndex()), identifier: identifier ?? 'undefined' },
+      explanationKey,
+      parameters,
     });
   }
 

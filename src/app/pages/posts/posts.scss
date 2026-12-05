@@ -1,6 +1,5 @@
 @use '../../../styles/focus-indicator' as focus;
 @use '../../../styles/editorial-typography' as typography;
-@use 'posts-filter-tokens' as filter-tokens;
 
 :host {
   display: block;
@@ -471,23 +470,6 @@
   }
 }
 
-.posts-filters__select {
-  box-sizing: border-box;
-  width: 100%;
-
-  @include focus.ring(1px, -1px, rgba(237, 201, 120, 0.28));
-
-  background: rgba(22, 27, 34, 0.92);
-
-  color: var(--sanaka-ivory);
-  font: inherit;
-  font-size: 0.9rem;
-}
-
-.posts-filters__select[aria-disabled='true'] {
-  opacity: 0.55;
-}
-
 .posts-filters__active {
   display: flex;
   flex-wrap: wrap;
@@ -540,11 +522,6 @@
 
 .posts-search__input:focus-visible {
   @include focus.field-ring;
-}
-
-.posts-filters__select:focus-visible,
-.posts-filters__select[aria-expanded='true'] {
-  @include focus.field-ring(filter-tokens.$outline-width);
 }
 
 .posts-view__option:focus-visible,

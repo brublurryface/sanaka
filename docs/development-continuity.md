@@ -83,11 +83,41 @@ próprio de foco.
 
 A inspeção de CSS encontrou borda com contorno externo nos campos de Contato
 e dos estudos da Matrix. O campo da Newsletter e a entrada do Portal REST
-já usam contorno sobre a borda. Os selects dos estudos Jogo e Padaria
-também usam o menu nativo. O teste da revisão em Posts mede a largura e a
-posição do painel e exerce seleção, habilitação da subcategoria e Escape.
+já usam contorno sobre a borda. Na PR #130, Jogo e Padaria ainda usavam
+seletores nativos. O teste da revisão em Posts mede a largura e a posição do
+painel e exerce seleção, habilitação da subcategoria e Escape.
+
+Em seguida, a autora apontou a seleção azul em Jogo. A busca pelos controles
+de seleção na aplicação encontrou dois gestos em Jogo e um produto em Padaria
+com a mesma implementação nativa. Os três agora usam o mesmo MatSelect e a
+mesma folha de estilo do seletor e painel de Posts. A lógica de cada estudo segue
+na própria página. A suíte `matrix-select` verifica a geometria, as cores, a
+seleção por teclado, a situação de gesto inválido e o pedido de Padaria.
 
 A retomada recuperou a ordem das entregas, a decisão visual e o critério de
 aceite nas issues e no repositório. A implementação e suas verificações foram
 feitas pela mesma sessão e registradas como autorrevisão. O ensaio independente
 da A01 continua pendente.
+
+## Controles de Óbolos e Padaria
+
+No inventário de Óbolos, a borda selecionada passava de 1 px a 2 px e o aviso
+de inspeção mudava as dimensões do item. A borda continua com 1 px nos estados
+do inventário. A inspeção muda o fundo e fornece a descrição acessível sem
+deslocar os demais itens. O campo de índice e o de quantidade em Padaria
+compartilham o controle numérico com setas do tema e preservam a edição e os
+passos do campo nativo. O teste `obolos-controls` mede os itens e percorre as
+duas formas de ajustar o valor.
+
+A revisão da autora identificou larguras diferentes e a consulta presa ao
+último clique. Óbolos e Entregas compartilham uma grade com dimensões iguais
+mesmo quando um identificador ou rótulo precisa de mais de uma linha.
+Na etapa de consulta, mudar
+o índice por clique, digitação ou setas atualiza o destaque e o resultado
+na mesma ação. Na organização da caixa, o índice destaca a posição para a
+próxima ação. O destaque dos algoritmos continua acompanhando as passagens.
+
+O botão Consultar posição leva a página e o foco até “O que aconteceu?”,
+inclusive quando o índice já está atualizado. Repetir a mesma consulta
+mantém uma única entrada no histórico. A digitação e as setas atualizam o
+resultado enquanto o foco permanece no campo.

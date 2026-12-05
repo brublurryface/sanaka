@@ -63,9 +63,11 @@ export default defineConfig({
       testMatch: [
         '**/puzzle-mask.spec.ts',
         '**/home-loading.spec.ts',
+        '**/obolos-controls.spec.ts',
         '**/reading-progress.spec.ts',
         '**/posts-keyboard-focus.spec.ts',
         '**/contact.spec.ts',
+        '**/matrix-select.spec.ts',
       ],
       use: { ...devices['iPhone 13'] },
     },

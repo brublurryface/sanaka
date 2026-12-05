@@ -531,6 +531,8 @@
         "conceptLibrary": "Rever os conceitos",
         "checkLibrary": "Abrir exemplos de verificação",
         "inspectionCount": "Passagem {{ current }} de {{ total }}",
+        "increaseNumber": "Aumentar valor",
+        "decreaseNumber": "Diminuir valor",
         "journeyNavigation": "Etapas da experiência",
         "lessonComplete": "Você já experimentou esta etapa. Pode repetir a ação ou seguir.",
         "journeyComplete": "Percurso concluído. Volte a qualquer etapa para experimentar outras escolhas.",
@@ -597,6 +599,7 @@
           "initial": "A caixa está pronta. Escolha uma ação desta etapa para observar o que acontece.",
           "lookup": "Na posição {{ index }} está {{ identifier }}. O número identifica o lugar da moeda na lista.",
           "missing": "A posição {{ index }} não existe nesta caixa. Nenhuma moeda foi encontrada.",
+          "emptyIndex": "Digite um índice para consultar uma posição.",
           "visit": "A posição {{ index }} guarda {{ identifier }}. Ela está destacada na caixa.",
           "nestedStart": "A comparação está pronta: vamos examinar uma dupla de cada vez.",
           "equal": "As posições {{ left }} e {{ right }} guardam o mesmo nome. Ele entra na lista de repetidos. Comparações: {{ comparisons }}.",
@@ -664,7 +667,7 @@
         "journey": {
           "read": {
             "title": "Encontrar uma moeda",
-            "goal": "Cada moeda tem uma posição. Clique em uma delas ou digite o número e consulte. Veja por que a primeira posição é 0.",
+            "goal": "Cada moeda tem uma posição. Clique em uma delas ou altere o índice para consultar o resultado. Veja por que a primeira posição é 0.",
             "next": "Consulte uma posição para ver o que ela guarda."
           },
           "edit": {
@@ -691,7 +694,7 @@
         "noneFound": "Nenhum até esta passagem",
         "seen": "Nomes já vistos",
         "help": {
-          "lookup": "A consulta mostra a moeda dessa posição. Um número fora da caixa não encontra nenhuma moeda.",
+          "lookup": "O resultado acompanha o índice. Use o botão para ir até ele. Um número fora da caixa não encontra nenhuma moeda.",
           "add": "Coloca o nome digitado depois da última moeda. Um nome repetido também pode entrar.",
           "remove": "Retira a moeda do número escolhido. As seguintes passam a ocupar as posições anteriores.",
           "search": "A busca confere se cada nome já apareceu. A moeda em exame fica destacada; avance para acompanhar a próxima.",
@@ -703,6 +706,7 @@
         "technicalEvents": {
           "initial": "O inventário é um Array: uma sequência que aceita nomes repetidos e usa índices desde 0.",
           "lookup": "readObolo valida o índice e lê items[index]. Índice 0 é válido.",
+          "emptyIndex": "Um campo numérico vazio fornece NaN. Esse valor não representa um índice.",
           "missing": "readObolo retorna undefined para um índice não inteiro, negativo ou fora da lista. O resultado é tratado pela interface.",
           "visit": "traversalSteps percorre o Array e registra a posição lida. Visitar n posições cresce em O(n).",
           "nestedStart": "nestedDuplicateSteps compara pares distintos. O segundo índice começa depois do primeiro.",

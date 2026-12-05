@@ -2,7 +2,7 @@
   <p id="step-viewer-title" class="sanaka-editorial-label">
     {{ 'matrix.studies.common.stepByStep' | transloco }}
   </p>
-  <p class="study-feedback" role="status" aria-atomic="true">
+  <p #feedback class="study-feedback" role="status" aria-atomic="true" tabindex="-1">
     {{ history().current().explanationKey | transloco: explanationParameters() }}
   </p>
   @if (playback() && history().canGoForward()) {

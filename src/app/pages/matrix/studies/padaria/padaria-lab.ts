@@ -4,11 +4,13 @@
  */
 import { JsonPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
+import { MatOption, MatSelect } from '@angular/material/select';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatrixStudyFrame } from '../shared/matrix-study-frame';
 import { MatrixStudyDefinition, studySource } from '../shared/matrix-study-definition';
 import { StudyCheck } from '../shared/study-checks';
 import { StudyHistory } from '../shared/study-history';
+import { StudyNumberField } from '../shared/study-number-field';
 import { StudyStepViewer } from '../shared/study-step-viewer';
 import { StudyWalkthrough } from '../shared/study-walkthrough';
 import {
@@ -28,7 +30,16 @@ import { BAKERY_SOURCES } from './padaria-source.generated';
 @Component({
   selector: 'app-padaria-lab',
   host: { class: 'matrix-study-host' },
-  imports: [JsonPipe, MatrixStudyFrame, StudyStepViewer, StudyWalkthrough, TranslocoPipe],
+  imports: [
+    JsonPipe,
+    MatOption,
+    MatSelect,
+    MatrixStudyFrame,
+    StudyNumberField,
+    StudyStepViewer,
+    StudyWalkthrough,
+    TranslocoPipe,
+  ],
   templateUrl: './padaria-lab.html',
 })
 export class PadariaLab {
