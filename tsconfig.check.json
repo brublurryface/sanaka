@@ -11,7 +11,11 @@
     "testing/**/*.ts",
     "testing/**/*.mts",
     "experiments/**/*.ts",
+    ".storybook/**/*.ts",
+    ".storybook/**/*.mts",
+    "storybook/**/*.ts",
     "playwright.config.ts",
+    "playwright.storybook.config.ts",
     "vitest*.mts"
   ],
   "references": []
