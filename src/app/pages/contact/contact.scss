@@ -138,11 +138,6 @@
   @include focus.ring(1px, 4px);
 }
 
-.contact-message input:focus-visible,
-.contact-message textarea:focus-visible {
-  @include focus.field-ring;
-}
-
 .contact-social__mark {
   width: 2.6rem;
   height: 2.6rem;
@@ -167,8 +162,7 @@
 }
 
 .contact-social__platform,
-.contact-email > span,
-.contact-message label > span {
+.contact-email > span {
   color: var(--sanaka-gold-soft);
 
   font-size: var(--sanaka-type-editorial-label-size);
@@ -236,57 +230,6 @@
   gap: 1.25rem;
 
   margin-top: 2.25rem;
-}
-
-.contact-message label,
-.contact-message__field {
-  min-width: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.contact-message input,
-.contact-message textarea {
-  width: 100%;
-
-  border: 1px solid rgba(237, 201, 120, 0.22);
-  border-radius: 0;
-  background: rgba(8, 11, 16, 0.72);
-
-  color: var(--sanaka-ivory);
-
-  font: inherit;
-}
-
-.contact-message input {
-  min-height: 3.25rem;
-  padding: 0.8rem 0.9rem;
-}
-
-.contact-message textarea {
-  min-height: 10rem;
-  padding: 0.9rem;
-
-  line-height: 1.65;
-
-  resize: vertical;
-}
-
-.contact-message input:hover,
-.contact-message textarea:hover {
-  border-color: rgba(237, 201, 120, 0.42);
-}
-
-.contact-message__error {
-  // Mantém o espaço da mensagem, inclusive quando o texto quebra linha.
-  visibility: hidden;
-  color: #f1a48c;
-
-  font-size: 0.82rem;
-}
-
-.contact-message__error--visible {
-  visibility: visible;
 }
 
 .contact-message__honeypot {

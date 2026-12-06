@@ -125,8 +125,12 @@ describe('NewsletterSignup', () => {
     submit();
 
     expect(service.subscribe).not.toHaveBeenCalled();
-    expect(element.querySelector('#newsletter-email-error')).toBeNull();
-    expect(element.querySelector('#newsletter-consent-error')).not.toBeNull();
+    expect(element.querySelector('#newsletter-email-error')?.getAttribute('aria-hidden')).toBe(
+      'true',
+    );
+    expect(element.querySelector('#newsletter-consent-error')?.getAttribute('aria-hidden')).toBe(
+      'false',
+    );
   });
 
   it('rejects an invalid email even when consent is checked', async () => {
@@ -136,7 +140,9 @@ describe('NewsletterSignup', () => {
     submit();
 
     expect(service.subscribe).not.toHaveBeenCalled();
-    expect(element.querySelector('#newsletter-email-error')).not.toBeNull();
+    expect(element.querySelector('#newsletter-email-error')?.getAttribute('aria-hidden')).toBe(
+      'false',
+    );
   });
 
   it('normalizes the email and asks the reader to confirm, without announcing a confirmed subscription', async () => {

@@ -1,8 +1,11 @@
 # Fontes dos testes de navegador
 
 Os WOFF2 são cópias originais dos URLs em `testing/font-fixtures.json`, usados pelo
-HTML e pelo CSS de produção examinados em 25/11/2026. O inventário registra tamanho
-e SHA-256. As licenças das famílias estão neste diretório.
+HTML e pelo CSS de produção. O inventário registra tamanho e SHA-256. As licenças
+das famílias estão neste diretório.
+
+`roboto-v51-font-kit.woff2` corresponde à variante de Roboto solicitada no WebKit
+móvel do CI em 06/12/2026. O inventário usa a URL completa, incluindo a query.
 
 A fixture em `e2e/support/site.ts` lê estes arquivos e responde com `font/woff2`.
 O diretório deriva da configuração Playwright e usa caminhos nativos de cada sistema.

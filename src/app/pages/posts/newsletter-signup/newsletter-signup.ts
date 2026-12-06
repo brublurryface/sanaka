@@ -14,6 +14,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { NEWSLETTER_EMAIL_MAX_LENGTH } from '../../../../shared/newsletter';
 import { isUnconfirmedFormError } from '../../../core/http/form-response';
+import { FormField } from '../../../shared/form-field/form-field';
 import { NewsletterService } from './data-access/newsletter.service';
 
 type NewsletterStatus =
@@ -28,7 +29,7 @@ type NewsletterStatus =
 
 @Component({
   selector: 'app-newsletter-signup',
-  imports: [ReactiveFormsModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, TranslocoPipe, FormField],
   templateUrl: './newsletter-signup.html',
   styleUrl: './newsletter-signup.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

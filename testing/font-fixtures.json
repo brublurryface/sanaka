@@ -130,5 +130,11 @@
     "file": "KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2",
     "sha256": "2addf2d86d7a5778653b36d551e97a39da52855f82fac7461cfc1bd86d460aed",
     "bytes": 20556
+  },
+  {
+    "url": "https://fonts.gstatic.com/l/font?kit=KFOBCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabQuYoPsOC-chym82KThn6ufF&skey=a0a0114a1dcab3ac&v=v51",
+    "file": "roboto-v51-font-kit.woff2",
+    "sha256": "b9b50d98ebf4dee430a43a593891529070d96fa69cba56a23256d33553ccc69f",
+    "bytes": 44220
   }
 ]

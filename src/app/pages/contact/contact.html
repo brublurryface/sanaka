@@ -62,75 +62,80 @@
     <p class="contact-message__intro">{{ 'contact.form.intro' | transloco }}</p>
 
     <form [formGroup]="form" (ngSubmit)="sendMessage()" novalidate>
-      <div class="contact-message__field">
-        @let showNameError = form.controls.name.invalid && form.controls.name.touched;
-        <label>
-          <span>{{ 'contact.form.name' | transloco }}</span>
+      <div
+        sanakaFormField
+        #nameField="sanakaFormField"
+        errorId="contact-name-error"
+        [error]="'contact.form.errors.name' | transloco"
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
+      >
+        <label class="sanaka-form-field__label">
+          <span class="sanaka-editorial-label">{{ 'contact.form.name' | transloco }}</span>
           <input
+            class="sanaka-form-field__control"
             type="text"
             formControlName="name"
             autocomplete="name"
+            required
             [attr.maxlength]="limits.name"
-            [attr.aria-invalid]="showNameError"
-            [attr.aria-describedby]="showNameError ? 'contact-name-error' : null"
+            [attr.aria-invalid]="nameField.invalid()"
+            [attr.aria-describedby]="nameField.describedBy()"
           />
         </label>
-        <small
-          id="contact-name-error"
-          class="contact-message__error"
-          [class.contact-message__error--visible]="showNameError"
-        >
-          {{ 'contact.form.errors.name' | transloco }}
-        </small>
       </div>
 
-      <div class="contact-message__field">
-        @let showEmailError = form.controls.email.invalid && form.controls.email.touched;
-        <label>
-          <span>{{ 'contact.form.email' | transloco }}</span>
+      <div
+        sanakaFormField
+        #emailField="sanakaFormField"
+        errorId="contact-email-error"
+        [error]="'contact.form.errors.email' | transloco"
+        [invalid]="form.controls.email.invalid && form.controls.email.touched"
+      >
+        <label class="sanaka-form-field__label">
+          <span class="sanaka-editorial-label">{{ 'contact.form.email' | transloco }}</span>
           <input
+            class="sanaka-form-field__control"
             type="email"
             formControlName="email"
             autocomplete="email"
             inputmode="email"
+            required
             [attr.maxlength]="limits.email"
-            [attr.aria-invalid]="showEmailError"
-            [attr.aria-describedby]="showEmailError ? 'contact-email-error' : null"
+            [attr.aria-invalid]="emailField.invalid()"
+            [attr.aria-describedby]="emailField.describedBy()"
           />
         </label>
-        <small
-          id="contact-email-error"
-          class="contact-message__error"
-          [class.contact-message__error--visible]="showEmailError"
-        >
-          {{ 'contact.form.errors.email' | transloco }}
-        </small>
       </div>
 
-      <label>
-        <span>{{ 'contact.form.subject' | transloco }}</span>
-        <input type="text" formControlName="subject" [attr.maxlength]="limits.subject" />
+      <label class="sanaka-form-field__label">
+        <span class="sanaka-editorial-label">{{ 'contact.form.subject' | transloco }}</span>
+        <input
+          class="sanaka-form-field__control"
+          type="text"
+          formControlName="subject"
+          [attr.maxlength]="limits.subject"
+        />
       </label>
 
-      <div class="contact-message__field">
-        @let showMessageError = form.controls.message.invalid && form.controls.message.touched;
-        <label>
-          <span>{{ 'contact.form.message' | transloco }}</span>
+      <div
+        sanakaFormField
+        #messageField="sanakaFormField"
+        errorId="contact-message-error"
+        [error]="'contact.form.errors.message' | transloco"
+        [invalid]="form.controls.message.invalid && form.controls.message.touched"
+      >
+        <label class="sanaka-form-field__label">
+          <span class="sanaka-editorial-label">{{ 'contact.form.message' | transloco }}</span>
           <textarea
+            class="sanaka-form-field__control"
             formControlName="message"
             rows="7"
+            required
             [attr.maxlength]="limits.message"
-            [attr.aria-invalid]="showMessageError"
-            [attr.aria-describedby]="showMessageError ? 'contact-message-error' : null"
+            [attr.aria-invalid]="messageField.invalid()"
+            [attr.aria-describedby]="messageField.describedBy()"
           ></textarea>
         </label>
-        <small
-          id="contact-message-error"
-          class="contact-message__error"
-          [class.contact-message__error--visible]="showMessageError"
-        >
-          {{ 'contact.form.errors.message' | transloco }}
-        </small>
       </div>
 
       <label class="contact-message__honeypot" aria-hidden="true">

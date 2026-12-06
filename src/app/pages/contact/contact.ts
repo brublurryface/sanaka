@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { isUnconfirmedFormError } from '../../core/http/form-response';
+import { FormField } from '../../shared/form-field/form-field';
 
 import { CONTACT_SOCIAL_LINKS } from './contact-social-links';
 import { ContactService } from './data-access/contact.service';
@@ -13,7 +14,7 @@ type ContactStatus = 'idle' | 'sending' | 'success' | 'rate-limited' | 'unconfir
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, TranslocoPipe, FormField],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
