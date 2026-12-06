@@ -15,9 +15,13 @@ import { FormField } from '../src/app/shared/form-field/form-field';
       [error]="error()"
       [invalid]="invalid()"
     >
-      <label class="sanaka-form-field__label">
-        <span class="sanaka-editorial-label">E-mail</span>
+      <div class="sanaka-form-field__label">
+        <label for="catalog-email" class="sanaka-editorial-label">E-mail</label>
+        <p id="catalog-email-description" class="form-field-example__help">
+          Usado para confirmar a assinatura.
+        </p>
         <input
+          id="catalog-email"
           class="sanaka-form-field__control"
           type="email"
           autocomplete="email"
@@ -25,21 +29,26 @@ import { FormField } from '../src/app/shared/form-field/form-field';
           [attr.aria-invalid]="field.invalid()"
           [attr.aria-describedby]="field.describedBy()"
         />
-      </label>
+      </div>
     </div>
-    <p id="catalog-email-description">Use um endereço em que você possa receber mensagens.</p>
   `,
   styles: `
     :host {
       display: block;
       max-inline-size: 19rem;
     }
+
+    .form-field-example__help {
+      margin: 0;
+      color: var(--sanaka-ivory-muted);
+      font-size: 0.82rem;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class FormFieldExample {
-  readonly invalid = input(false);
-  readonly error = input('Informe um e-mail válido.');
+  readonly invalid = input.required<boolean>();
+  readonly error = input.required<string>();
 }
 
 const meta: Meta<FormFieldExample> = {
@@ -47,6 +56,7 @@ const meta: Meta<FormFieldExample> = {
   title: 'Controles/Campo de formulário',
   component: FormFieldExample,
   tags: ['autodocs'],
+  args: { invalid: false, error: 'Informe um e-mail válido.' },
   parameters: {
     docs: {
       description: {
@@ -62,7 +72,6 @@ type Story = StoryObj<FormFieldExample>;
 
 export const Default: Story = {
   name: 'Padrão',
-  args: { error: 'Informe um e-mail válido, com no máximo 254 caracteres.' },
 };
 
 export const Invalid: Story = {

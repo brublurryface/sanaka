@@ -28,14 +28,20 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 A [PR #134](https://github.com/brublurryface/sanaka/pull/134) introduziu o
 catálogo interativo da [#113](https://github.com/brublurryface/sanaka/issues/113).
-A revisão `82e286f` passou no CI e serve de base para
-`feat/sanaka-form-fields` enquanto a PR aguarda integração.
+Foi integrada à `main` em `c52e6a1`. A
+[PR #135](https://github.com/brublurryface/sanaka/pull/135) foi integrada à
+branch do Storybook em `e469c8d`. A
+[PR #136](https://github.com/brublurryface/sanaka/pull/136) reúne os campos
+compartilhados em `fix/integrate-shared-form-fields`, com destino à `main`.
 
 Contato e Newsletter compartilham a apresentação do campo e a composição da
 descrição acessível. No build base, os avisos da Newsletter deslocavam o
 consentimento e o texto de privacidade. Os cenários de navegador conferem
 as posições antes, durante e depois da validação em português e inglês.
-O catálogo inclui o campo e o aviso em seus estados principais. O
+No catálogo, os avisos de uma e duas linhas tinham alturas diferentes e moviam
+o texto de ajuda abaixo do campo. O exemplo agora exibe a ajuda junto do
+rótulo e mantém o aviso abaixo da caixa. Um teste mede a posição dos três
+elementos em todos os estados. O
 [guia do design system](architecture/design-system.md) reúne os consumidores e
 o próximo item planejado.
 
