@@ -67,6 +67,7 @@ export default defineConfig({
         '**/reading-progress.spec.ts',
         '**/posts-keyboard-focus.spec.ts',
         '**/contact.spec.ts',
+        '**/newsletter-fields.spec.ts',
         '**/matrix-select.spec.ts',
       ],
       use: { ...devices['iPhone 13'] },

@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 05/12/2026, horário de São Paulo.
+Última conferência técnica: 06/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -26,12 +26,18 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 ## Entrega ativa
 
-Na branch `feat/sanaka-select-storybook`, a
-[#113](https://github.com/brublurryface/sanaka/issues/113) ganha um catálogo
-interativo. O seletor usa o Angular Material e o Sass da aplicação. O build
-em `dist/design-system` tem cenários próprios de navegador. As suítes de
-Posts e Matrix continuam exercitando o seletor nas telas consumidoras.
-O próximo item do guia compara os campos e avisos de Contato e Newsletter.
+A [PR #134](https://github.com/brublurryface/sanaka/pull/134) introduziu o
+catálogo interativo da [#113](https://github.com/brublurryface/sanaka/issues/113).
+A revisão `82e286f` passou no CI e serve de base para
+`feat/sanaka-form-fields` enquanto a PR aguarda integração.
+
+Contato e Newsletter compartilham a apresentação do campo e a composição da
+descrição acessível. No build base, os avisos da Newsletter deslocavam o
+consentimento e o texto de privacidade. Os cenários de navegador conferem
+as posições antes, durante e depois da validação em português e inglês.
+O catálogo inclui o campo e o aviso em seus estados principais. O
+[guia do design system](architecture/design-system.md) reúne os consumidores e
+o próximo item planejado.
 
 ## Histórico dos controles
 

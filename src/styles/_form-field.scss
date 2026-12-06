@@ -1,0 +1,48 @@
+@use 'focus-indicator' as focus;
+
+.sanaka-form-field,
+.sanaka-form-field__label {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+}
+
+.sanaka-form-field__control {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 0.9rem;
+
+  border: 1px solid rgba(237, 201, 120, 0.22);
+  border-radius: 0;
+  background: rgba(8, 11, 16, 0.72);
+  color: var(--sanaka-ivory);
+
+  font: inherit;
+}
+
+textarea.sanaka-form-field__control {
+  min-height: 10rem;
+  padding: 0.9rem;
+
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.sanaka-form-field__control:hover:not(:disabled) {
+  border-color: rgba(237, 201, 120, 0.42);
+}
+
+.sanaka-form-field__control:focus-visible {
+  @include focus.field-ring;
+}
+
+.sanaka-form-field__error {
+  color: #f1a48c;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+// A mensagem ocupa o mesmo espaço nos dois estados, inclusive com várias linhas.
+.sanaka-form-field__error[aria-hidden='true'] {
+  visibility: hidden;
+}

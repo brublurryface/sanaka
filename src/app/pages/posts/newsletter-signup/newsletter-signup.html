@@ -25,23 +25,30 @@
         >
           <legend class="visually-hidden">{{ 'newsletter.title' | transloco }}</legend>
           <div class="newsletter__fields">
-            <label class="newsletter__email">
-              <span class="sanaka-editorial-label">{{ 'newsletter.email' | transloco }}</span>
-              <input
-                type="email"
-                required
-                formControlName="email"
-                autocomplete="email"
-                inputmode="email"
-                [maxlength]="emailMaxLength"
-                [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
-                [attr.aria-describedby]="
-                  form.controls.email.invalid && form.controls.email.touched
-                    ? 'newsletter-email-error newsletter-privacy'
-                    : 'newsletter-privacy'
-                "
-              />
-            </label>
+            <div
+              sanakaFormField
+              class="newsletter__email"
+              #emailField="sanakaFormField"
+              errorId="newsletter-email-error"
+              descriptionId="newsletter-privacy"
+              [error]="'newsletter.errors.email' | transloco"
+              [invalid]="form.controls.email.invalid && form.controls.email.touched"
+            >
+              <label class="sanaka-form-field__label">
+                <span class="sanaka-editorial-label">{{ 'newsletter.email' | transloco }}</span>
+                <input
+                  class="sanaka-form-field__control"
+                  type="email"
+                  required
+                  formControlName="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  [maxlength]="emailMaxLength"
+                  [attr.aria-invalid]="emailField.invalid()"
+                  [attr.aria-describedby]="emailField.describedBy()"
+                />
+              </label>
+            </div>
             <button class="newsletter__submit" type="submit" [disabled]="!canSubmit()">
               {{
                 (status() === 'submitting' ? 'newsletter.submitting' : 'newsletter.submit')
@@ -51,31 +58,24 @@
             </button>
           </div>
 
-          @if (form.controls.email.invalid && form.controls.email.touched) {
-            <p id="newsletter-email-error" class="newsletter__error">
-              {{ 'newsletter.errors.email' | transloco }}
-            </p>
-          }
-
-          <label class="newsletter__consent">
-            <input
-              type="checkbox"
-              required
-              formControlName="consent"
-              [attr.aria-invalid]="form.controls.consent.invalid && form.controls.consent.touched"
-              [attr.aria-describedby]="
-                form.controls.consent.invalid && form.controls.consent.touched
-                  ? 'newsletter-consent-error'
-                  : null
-              "
-            />
-            <span>{{ 'newsletter.consent' | transloco }}</span>
-          </label>
-          @if (form.controls.consent.invalid && form.controls.consent.touched) {
-            <p id="newsletter-consent-error" class="newsletter__error">
-              {{ 'newsletter.errors.consent' | transloco }}
-            </p>
-          }
+          <div
+            sanakaFormField
+            #consentField="sanakaFormField"
+            errorId="newsletter-consent-error"
+            [error]="'newsletter.errors.consent' | transloco"
+            [invalid]="form.controls.consent.invalid && form.controls.consent.touched"
+          >
+            <label class="newsletter__consent">
+              <input
+                type="checkbox"
+                required
+                formControlName="consent"
+                [attr.aria-invalid]="consentField.invalid()"
+                [attr.aria-describedby]="consentField.describedBy()"
+              />
+              <span>{{ 'newsletter.consent' | transloco }}</span>
+            </label>
+          </div>
 
           <label class="newsletter__honeypot" aria-hidden="true">
             {{ 'newsletter.website' | transloco }}

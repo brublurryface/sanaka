@@ -112,12 +112,17 @@ describe('Contact', () => {
 
   it('should expose validation errors before sending an empty form', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelectorAll('.contact-message__error--visible')).toHaveLength(0);
+    expect(compiled.querySelectorAll('[aria-invalid="true"]')).toHaveLength(0);
     compiled.querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
 
     expect(contactService.send).not.toHaveBeenCalled();
-    expect(compiled.querySelectorAll('.contact-message__error--visible')).toHaveLength(3);
+    const invalid = Array.from(compiled.querySelectorAll('[aria-invalid="true"]'));
+    expect(invalid.map((field) => field.getAttribute('aria-describedby'))).toEqual([
+      'contact-name-error',
+      'contact-email-error',
+      'contact-message-error',
+    ]);
   });
 
   it('should send a valid message and show its success state', () => {

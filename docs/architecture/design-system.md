@@ -26,7 +26,7 @@ como jogada e Padaria como produto do pedido. As regras de dependência ficam em
 | -------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Padrão público de interface do Angular | `sanaka-<papel>` para classes. Uma implementação identificável reúne a regra compartilhada.        | `sanaka-select`, `sanaka-select-panel`, `sanaka-editorial-label`                      |
 | Família de funcionalidades             | O nome identifica o domínio e o papel. Para novos padrões dos estudos, use `matrix-study-<papel>`. | `matrix-experiment-node`, `matrix-study-host` e o componente `app-study-number-field` |
-| Tela ou componente local               | O nome identifica o bloco. Use `__element` para partes e `--modifier` para variantes.              | `posts-header__eyebrow`, `contact-message__field`, `contact-message__error--visible`  |
+| Tela ou componente local               | O nome identifica o bloco. Use `__element` para partes e `--modifier` para variantes.              | `posts-header__eyebrow`, `contact-message__footer`, `newsletter__fields`              |
 
 O template de Posts combina `posts-header__eyebrow`, que dá espaçamento local,
 com `sanaka-editorial-label`, que aplica a tipografia comum. Ao criar uma
@@ -68,6 +68,12 @@ apontam para os arquivos que passam a manter os padrões.
 
 Outros padrões com consumidores identificados:
 
+- [Campo e aviso de formulário](../../src/app/shared/form-field/form-field.ts).
+  Contato e Newsletter usam `sanakaFormField` e as classes `sanaka-form-field__label`
+  e `sanaka-form-field__control` do [Sass compartilhado](../../src/styles/_form-field.scss).
+  O componente reserva a altura do aviso traduzido e fornece a descrição do
+  controle. A Newsletter reaproveita o aviso no checkbox de consentimento e
+  mantém a informação de privacidade na descrição do e-mail.
 - [Layout e símbolo editorial](../../src/styles/_editorial-layout.scss).
   Saṃvit e 404 usam `layout.encounter-shell`. O Hamsa do artigo e o cookie do
   rodapé usam `layout.editorial-symbol` em seus próprios componentes.
@@ -121,6 +127,14 @@ Seletor**, há quatro exemplos com dados locais: Padrão, Com seleção, Painel
 aberto e Desabilitado. A aba de documentação indica as classes e a configuração
 do Angular Material usadas pelas telas.
 
+Em **Controles > Campo de formulário**, o exemplo usa o componente real nos
+estados padrão, com aviso e com aviso em duas linhas. Projete o controle nativo
+com seu rótulo. Passe `errorId` único, o texto traduzido em `error` e a condição
+de exibição em `invalid`. Ligue `aria-invalid` a `invalid()` e
+`aria-describedby` a `describedBy()` da referência `sanakaFormField`.
+`descriptionId` pode indicar uma descrição que precisa continuar associada
+ao campo em ambos os estados. A tela mantém a validação e o envio.
+
 O [exemplo Angular](../../storybook/select.stories.ts) usa `MatSelect`,
 `MatOption` e o [Sass da aplicação](../../src/styles.scss). O catálogo pode
 ser usado sem subir o servidor do Sanaka ou acessar o WordPress. Ele tem um
@@ -131,16 +145,13 @@ WebKit com perfil móvel. Para instalar os navegadores localmente, use
 
 ## Adoção planejada
 
-1. Comparar Contato e Newsletter para compartilhar as partes equivalentes de
-   campos e avisos. Conferir associação acessível e estabilidade de layout
-   quando o texto quebra linha em português e inglês.
-2. Migrar os nomes da grade dos estudos e dos rótulos editoriais em entregas
+1. Migrar os nomes da grade dos estudos e dos rótulos editoriais em entregas
    próprias. `matrix-study-tile-grid` é uma proposta para a grade. O nome em uso
    permanece no mapa até a migração conjunta de estilos, templates e testes.
-3. Documentar Posts como exemplo de componente, estado de rota e serviço de
+2. Documentar Posts como exemplo de componente, estado de rota e serviço de
    dados. Demonstrar a apresentação comum de retentativa nos consumidores
    identificados pela auditoria.
-4. Demonstrar a portabilidade em um exemplo com outro tema e dados fictícios.
+3. Demonstrar a portabilidade em um exemplo com outro tema e dados fictícios.
    O contrato público de uma biblioteca pode ser validado por um aplicativo
    consumidor quando houver esse uso.
 
