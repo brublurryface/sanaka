@@ -103,6 +103,22 @@
           },
           "defaultConfiguration": "development"
         },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": ".storybook",
+            "port": 6006,
+            "styles": ["src/styles.scss"]
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": ".storybook",
+            "outputDir": "dist/design-system",
+            "styles": ["src/styles.scss"]
+          }
+        },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {

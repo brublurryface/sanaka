@@ -114,21 +114,33 @@ teclado, foco, desabilitação quando aplicável e a largura e o contorno do
 painel acima e abaixo do campo. Os testes em [Posts](../../e2e/posts-keyboard-focus.spec.ts)
 e [Matrix](../../e2e/matrix-select.spec.ts) exercitam o resultado nos consumidores reais.
 
+## Catálogo interativo
+
+Execute `npm run storybook` e acesse <http://localhost:6006>. Em **Controles >
+Seletor**, há quatro exemplos com dados locais: Padrão, Com seleção, Painel
+aberto e Desabilitado. A aba de documentação indica as classes e a configuração
+do Angular Material usadas pelas telas.
+
+O [exemplo Angular](../../storybook/select.stories.ts) usa `MatSelect`,
+`MatOption` e o [Sass da aplicação](../../src/styles.scss). O catálogo pode
+ser usado sem subir o servidor do Sanaka ou acessar o WordPress. Ele tem um
+build próprio em `dist/design-system`, gerado por `npm run build:storybook`.
+`npm run test:storybook` exercita esse build no Chromium desktop e no
+WebKit com perfil móvel. Para instalar os navegadores localmente, use
+`npx playwright install chromium webkit`.
+
 ## Adoção planejada
 
-1. Usar o seletor como primeiro caso do catálogo executável em Storybook. O exemplo deve
-   renderizar a implementação acima e demonstrar seus estados, com testes nas
-   telas consumidoras.
-2. Comparar Contato e Newsletter para compartilhar as partes equivalentes de
+1. Comparar Contato e Newsletter para compartilhar as partes equivalentes de
    campos e avisos. Conferir associação acessível e estabilidade de layout
    quando o texto quebra linha em português e inglês.
-3. Migrar os nomes da grade dos estudos e dos rótulos editoriais em entregas
+2. Migrar os nomes da grade dos estudos e dos rótulos editoriais em entregas
    próprias. `matrix-study-tile-grid` é uma proposta para a grade. O nome em uso
    permanece no mapa até a migração conjunta de estilos, templates e testes.
-4. Documentar Posts como exemplo de componente, estado de rota e serviço de
+3. Documentar Posts como exemplo de componente, estado de rota e serviço de
    dados. Demonstrar a apresentação comum de retentativa nos consumidores
    identificados pela auditoria.
-5. Demonstrar a portabilidade em um exemplo com outro tema e dados fictícios.
+4. Demonstrar a portabilidade em um exemplo com outro tema e dados fictícios.
    O contrato público de uma biblioteca pode ser validado por um aplicativo
    consumidor quando houver esse uso.
 

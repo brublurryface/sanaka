@@ -1,0 +1,16 @@
+import type { StorybookConfig } from '@storybook/angular-vite';
+
+const config: StorybookConfig = {
+  stories: ['../storybook/**/*.stories.ts'],
+  addons: ['@storybook/addon-docs'],
+  core: { disableTelemetry: true },
+  framework: {
+    name: '@storybook/angular-vite',
+    options: {
+      tsconfig: '.storybook/tsconfig.json',
+      builder: { viteConfigPath: '.storybook/vite.config.mts' },
+    },
+  },
+};
+
+export default config;

@@ -15,6 +15,8 @@ export default [
       'e2e/**/*.ts',
       'testing/**/*.{ts,mts}',
       'experiments/**/*.ts',
+      '.storybook/**/*.{ts,mts}',
+      'storybook/**/*.ts',
       '*.ts',
       '*.mts',
     ],
@@ -53,7 +55,7 @@ export default [
     },
   },
   {
-    files: ['src/**/*.html'],
+    files: ['src/**/*.html', 'storybook/**/*.html'],
     languageOptions: { parser: templateParser },
     plugins: { '@angular-eslint/template': templates },
     rules: {
