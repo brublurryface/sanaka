@@ -38,7 +38,7 @@ test('keeps every inventory tile stable when the pointer moves and the inspected
   await page.goto('/matrix/obolos');
   await expectReady(page);
 
-  const inventory = page.locator('.study-array');
+  const inventory = page.locator('.matrix-study-tile-grid');
   const coins = inventory.getByRole('button');
   const first = coins.nth(0);
   const second = coins.nth(1);
@@ -84,7 +84,8 @@ test('keeps numeric stepping available by pointer and keyboard in both studies',
   await page.goto('/matrix/obolos');
   await expectReady(page);
   const index = page.getByRole('spinbutton', { name: /Posição que você quer consultar/ });
-  const coins = page.locator('.study-array').getByRole('button');
+  const inventory = page.locator('.matrix-study-tile-grid');
+  const coins = inventory.getByRole('button');
   const result = page.locator('.study-step-viewer').getByRole('status');
   await expect(index).toHaveValue('0');
   await coins.nth(0).click();
@@ -106,7 +107,7 @@ test('keeps numeric stepping available by pointer and keyboard in both studies',
   await expect(coins.nth(4)).toHaveCSS('background-color', 'rgb(29, 36, 48)');
   await expect(result).toContainText('Na posição 4 está nandini.');
   await index.fill('99');
-  await expect(page.locator('.study-array button[aria-pressed="true"]')).toHaveCount(0);
+  await expect(inventory.locator('button[aria-pressed="true"]')).toHaveCount(0);
   await expect(result).toContainText('A posição 99 não existe');
   await index.fill('');
   await expect(result).toContainText('Digite um índice para consultar uma posição.');
@@ -126,14 +127,17 @@ test('keeps numeric stepping available by pointer and keyboard in both studies',
   await expect(decrease).toBeDisabled();
 });
 
-test('keeps the queued delivery tiles uniform alongside the next parcel label', async ({
+test('keeps delivery tiles uniform and highlights the next parcel as the queue advances', async ({
   page,
 }) => {
   await page.goto('/matrix/entregas');
   await expectReady(page);
-  const parcels = page.locator('.study-parcel');
+  const queue = page.locator('.matrix-study-tile-grid');
+  const parcels = queue.locator('.matrix-study-tile-grid__tile');
   await expect(parcels).toHaveCount(3);
   await expect(parcels.first()).toContainText('Próxima a sair');
+  await expect(parcels.first()).toHaveCSS('background-color', 'rgb(29, 36, 48)');
+  await expect(parcels.nth(1)).toHaveCSS('background-color', 'rgb(22, 27, 34)');
   const sizes = await parcels.evaluateAll((tiles) =>
     tiles.map((tile) => {
       const { width, height } = tile.getBoundingClientRect();
@@ -141,4 +145,19 @@ test('keeps the queued delivery tiles uniform alongside the next parcel label', 
     }),
   );
   expect(new Set(sizes).size).toBe(1);
+
+  const nextName = await parcels.nth(1).locator('strong').innerText();
+  const remove = page.getByRole('button', { name: 'Retirar próxima encomenda', exact: true });
+  await remove.click();
+  await expect(parcels).toHaveCount(2);
+  await expect(parcels.first().locator('strong')).toHaveText(nextName);
+  await expect(parcels.first()).toContainText('Próxima a sair');
+  await expect(parcels.first()).toHaveCSS('background-color', 'rgb(29, 36, 48)');
+
+  await remove.click();
+  await remove.click();
+  const empty = queue.getByText('Nenhuma encomenda aguarda na fila.');
+  await expect(empty).toBeVisible();
+  await expect(empty).toHaveCSS('grid-column', '1 / -1');
+  await expect(remove).toBeDisabled();
 });

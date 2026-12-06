@@ -14,22 +14,31 @@
   >
     <article class="matrix-experiment-node">
       <p class="sanaka-editorial-label">{{ 'matrix.studies.entregas.waiting' | transloco }}</p>
-      <ol class="study-array study-array--parcels">
+      <ol class="matrix-study-tile-grid matrix-study-tile-grid--parcels">
         @for (parcel of waiting(); track parcel.id) {
-          <li class="study-parcel" [class.study-item--active]="parcel.id === nextParcel()?.id">
-            <span>{{ 'matrix.studies.entregas.position' | transloco }} {{ $index + 1 }}</span>
+          <li
+            class="matrix-study-tile-grid__tile matrix-study-tile-grid__tile--parcel"
+            [class.matrix-study-tile-grid__tile--highlighted]="parcel.id === nextParcel()?.id"
+          >
+            <span class="matrix-study-tile-grid__meta">
+              {{ 'matrix.studies.entregas.position' | transloco }} {{ $index + 1 }}
+            </span>
             <strong>{{ parcel.label }}</strong>
             @if (parcel.id === nextParcel()?.id) {
-              <span>{{ 'matrix.studies.entregas.nextParcel' | transloco }}</span>
+              <span class="matrix-study-tile-grid__meta">
+                {{ 'matrix.studies.entregas.nextParcel' | transloco }}
+              </span>
             }
             @if (lessonIndex() === 2 && parcel.attempts > 0) {
-              <span
-                >{{ 'matrix.studies.entregas.attempts' | transloco }} {{ parcel.attempts }}</span
-              >
+              <span class="matrix-study-tile-grid__meta">
+                {{ 'matrix.studies.entregas.attempts' | transloco }} {{ parcel.attempts }}
+              </span>
             }
           </li>
         } @empty {
-          <li class="study-array__empty">{{ 'matrix.studies.entregas.emptyQueue' | transloco }}</li>
+          <li class="matrix-study-tile-grid__empty">
+            {{ 'matrix.studies.entregas.emptyQueue' | transloco }}
+          </li>
         }
       </ol>
       @if (lessonIndex() === 2 && history.state().processing; as parcel) {
