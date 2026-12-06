@@ -29,7 +29,7 @@ for (const { locale, newsletter } of [
     const geometry = () =>
       form
         .locator(
-          'input[type=email], #newsletter-email-error, button[type=submit], input[type=checkbox], #newsletter-privacy',
+          'label:has(input[type=email]), label:has(input[type=email]) span, input[type=email], #newsletter-email-error, button[type=submit], input[type=checkbox], #newsletter-privacy',
         )
         .evaluateAll((elements) => {
           const boxes = elements.map((element) => element.getBoundingClientRect());
@@ -62,7 +62,10 @@ for (const { locale, newsletter } of [
       `${newsletter.errors.email} ${newsletter.privacy}`,
     );
     await expect(consent).toHaveAccessibleDescription(newsletter.errors.consent);
-    const [emailBox, errorBox, submitBox] = await geometry();
+    const [labelBox, labelText, emailBox, errorBox, submitBox] = await geometry();
+    expect(emailBox.top).toBeGreaterThan(labelText.top + labelText.height);
+    expect(emailBox.left).toEqual(labelBox.left);
+    expect(emailBox.width).toEqual(labelBox.width);
     expect(errorBox.top).toBeGreaterThan(emailBox.top + emailBox.height);
     if (isMobile) {
       expect(submitBox.top).toBeGreaterThan(errorBox.top + errorBox.height);
