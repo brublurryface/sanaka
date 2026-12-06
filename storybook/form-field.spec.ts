@@ -1,15 +1,20 @@
 import { expect, test } from '@playwright/test';
 
-test('keeps the label, field and help in place in every validation example', async ({ page }) => {
+const longError = 'Informe um e-mail válido, com no máximo 254 caracteres.';
+const description = 'Usado para confirmar a assinatura.';
+
+test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', (route) =>
     route.fulfill({ contentType: 'text/css', body: '' }),
   );
+});
+
+test('keeps the label, field and help in place in every validation example', async ({ page }) => {
   const preview = '/iframe.html?viewMode=story&id=controles-campo-de-formulario';
-  const description = 'Usado para confirmar a assinatura.';
   const label = page.locator('.sanaka-editorial-label');
   const field = page.getByRole('textbox', { name: 'E-mail', exact: true });
-  const error = page.locator('#catalog-email-error');
-  const helper = page.locator('#catalog-email-description');
+  const error = page.locator('.sanaka-form-field__error');
+  const helper = page.getByText(description, { exact: true });
   const positions = () =>
     Promise.all([label.boundingBox(), field.boundingBox(), helper.boundingBox()]);
 
@@ -27,9 +32,7 @@ test('keeps the label, field and help in place in every validation example', asy
   await expect(error).toBeVisible();
   await expect.poll(positions).toEqual(defaultPositions);
   await expect(field).toHaveAttribute('aria-invalid', 'true');
-  await expect(field).toHaveAccessibleDescription(
-    `Informe um e-mail válido, com no máximo 254 caracteres. ${description}`,
-  );
+  await expect(field).toHaveAccessibleDescription(`${longError} ${description}`);
   expect(
     await error.evaluate(
       (element) =>
@@ -44,4 +47,19 @@ test('keeps the label, field and help in place in every validation example', asy
   await page.keyboard.press('Tab');
   await expect(field).toBeFocused();
   await expect(field).toHaveCSS('outline-offset', '-2px');
+});
+
+test('keeps separate label and description associations for examples rendered together', async ({
+  page,
+}) => {
+  await page.goto('/?path=/docs/controles-campo-de-formulario--docs');
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  const namedFields = preview.getByRole('textbox', { name: 'E-mail', exact: true });
+
+  await expect(preview.getByText(longError, { exact: true })).toBeVisible();
+  const examples = await namedFields.count();
+  expect(examples).toBeGreaterThanOrEqual(3);
+  await expect(preview.locator('input[type=email]')).toHaveCount(examples);
+  await expect(namedFields.first()).toHaveAccessibleDescription(description);
+  await expect(namedFields.last()).toHaveAccessibleDescription(`${longError} ${description}`);
 });

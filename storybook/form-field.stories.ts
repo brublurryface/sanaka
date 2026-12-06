@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 
 import { FormField } from '../src/app/shared/form-field/form-field';
 
+let nextExampleId = 0;
+
 @Component({
   selector: 'app-form-field-example',
   imports: [FormField],
@@ -10,18 +12,18 @@ import { FormField } from '../src/app/shared/form-field/form-field';
     <div
       sanakaFormField
       #field="sanakaFormField"
-      errorId="catalog-email-error"
-      descriptionId="catalog-email-description"
+      [errorId]="errorId"
+      [descriptionId]="descriptionId"
       [error]="error()"
       [invalid]="invalid()"
     >
       <div class="sanaka-form-field__label">
-        <label for="catalog-email" class="sanaka-editorial-label">E-mail</label>
-        <p id="catalog-email-description" class="form-field-example__help">
+        <label [for]="fieldId" class="sanaka-editorial-label">E-mail</label>
+        <p [id]="descriptionId" class="form-field-example__help">
           Usado para confirmar a assinatura.
         </p>
         <input
-          id="catalog-email"
+          [id]="fieldId"
           class="sanaka-form-field__control"
           type="email"
           autocomplete="email"
@@ -49,6 +51,11 @@ import { FormField } from '../src/app/shared/form-field/form-field';
 class FormFieldExample {
   readonly invalid = input.required<boolean>();
   readonly error = input.required<string>();
+
+  // A página Docs renderiza várias instâncias do exemplo no mesmo documento.
+  protected readonly fieldId = `catalog-email-${nextExampleId++}`;
+  protected readonly errorId = `${this.fieldId}-error`;
+  protected readonly descriptionId = `${this.fieldId}-description`;
 }
 
 const meta: Meta<FormFieldExample> = {
