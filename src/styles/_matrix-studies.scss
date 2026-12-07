@@ -195,36 +195,51 @@
     background: var(--sanaka-surface);
   }
 
-  .study-array {
+  .matrix-study-tile-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, min(100%, var(--study-array-item-width, 6.25rem)));
+    grid-template-columns: repeat(
+      auto-fill,
+      min(100%, var(--matrix-study-tile-grid-item-width, 6.25rem))
+    );
     grid-auto-rows: 1fr;
     gap: 0.75rem;
     padding: 0;
     list-style: none;
   }
-  .study-array li {
+  .matrix-study-tile-grid > li {
     display: grid;
     gap: 0.45rem;
     min-inline-size: 0;
   }
-  .study-array--parcels {
-    --study-array-item-width: 8rem;
+  .matrix-study-tile-grid--parcels {
+    --matrix-study-tile-grid-item-width: 8rem;
   }
-  .study-array__empty {
+  .matrix-study-tile-grid__empty {
     grid-column: 1 / -1;
   }
-  .study-array span {
+  .matrix-study-tile-grid__meta {
     font-size: var(--sanaka-type-editorial-label-size);
     color: var(--sanaka-ivory-muted);
   }
-  .study-array .study-item--active {
+  .matrix-study-tile-grid .matrix-study-tile-grid__tile--highlighted {
     border-color: var(--sanaka-gold-soft);
     background: var(--sanaka-surface-soft);
   }
-  .study-array .study-item--consumed {
-    opacity: 0.55;
-    text-decoration: line-through;
+  .matrix-study-tile-grid__tile {
+    align-content: start;
+    overflow-wrap: anywhere;
+  }
+  .matrix-study-tile-grid__tile--coin {
+    display: grid;
+    gap: 0.4rem;
+    text-align: start;
+  }
+  .matrix-study-tile-grid__tile--coin[aria-pressed='true'] {
+    text-decoration: none;
+  }
+  .matrix-study-tile-grid__tile--coin:disabled {
+    opacity: 1;
+    cursor: default;
   }
   .study-result {
     padding: 1rem;
@@ -339,29 +354,11 @@
   .study-playback {
     margin-block: 1rem;
   }
-  .study-parcel,
+  .matrix-study-tile-grid__tile--parcel,
   .study-menu li {
     padding: 1rem;
     border: 1px solid rgba(237, 201, 120, 0.32);
     background: var(--sanaka-surface);
-  }
-  .study-parcel {
-    align-content: start;
-    overflow-wrap: anywhere;
-  }
-  .study-coin {
-    display: grid;
-    align-content: start;
-    gap: 0.4rem;
-    overflow-wrap: anywhere;
-    text-align: start;
-  }
-  .study-coin[aria-pressed='true'] {
-    text-decoration: none;
-  }
-  .study-coin:disabled {
-    opacity: 1;
-    cursor: default;
   }
   .study-menu {
     display: grid;

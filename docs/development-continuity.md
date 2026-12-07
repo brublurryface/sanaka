@@ -8,6 +8,11 @@ publicado antes de retomar, pois este arquivo é um registro de validação loca
 
 ## Última entrega integrada
 
+A [PR #136](https://github.com/brublurryface/sanaka/pull/136) foi integrada em
+`2dafae5`. Contato e Newsletter compartilham campos e avisos. No Storybook,
+rótulo, ajuda e caixa mantêm a posição ao alternar os estados do exemplo. A
+autora confirmou a correção no localhost.
+
 A [PR #133](https://github.com/brublurryface/sanaka/pull/133) foi integrada em
 `7b614b2`. O [guia do design system](architecture/design-system.md) reúne a
 convenção de nomes, as fontes de implementação e os consumidores. O AGENTS.md
@@ -26,24 +31,16 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 ## Entrega ativa
 
-A [PR #134](https://github.com/brublurryface/sanaka/pull/134) introduziu o
-catálogo interativo da [#113](https://github.com/brublurryface/sanaka/issues/113).
-Foi integrada à `main` em `c52e6a1`. A
-[PR #135](https://github.com/brublurryface/sanaka/pull/135) foi integrada à
-branch do Storybook em `e469c8d`. A
-[PR #136](https://github.com/brublurryface/sanaka/pull/136) reúne os campos
-compartilhados em `fix/integrate-shared-form-fields`, com destino à `main`.
+A branch `refactor/matrix-study-tile-grid` adota o nome definido no
+[guia do design system](architecture/design-system.md) para a grade dos estudos.
+Óbolos e Entregas compartilham variantes de um mesmo bloco. O destaque visual
+tem um único seletor. A seleção de moeda continua ligada ao botão pressionado
+e a próxima encomenda é identificada pelo texto da fila.
 
-Contato e Newsletter compartilham a apresentação do campo e a composição da
-descrição acessível. No build base, os avisos da Newsletter deslocavam o
-consentimento e o texto de privacidade. Os cenários de navegador conferem
-as posições antes, durante e depois da validação em português e inglês.
-No catálogo, os avisos de uma e duas linhas tinham alturas diferentes e moviam
-o texto de ajuda abaixo do campo. O exemplo agora exibe a ajuda junto do
-rótulo e mantém o aviso abaixo da caixa. Um teste mede a posição dos três
-elementos em todos os estados. O
-[guia do design system](architecture/design-system.md) reúne os consumidores e
-o próximo item planejado.
+Os testes de navegador abrangem dimensões, destaque, navegação de Óbolos e o
+avanço da fila de Entregas até o estado vazio. O próximo item da
+[#113](https://github.com/brublurryface/sanaka/issues/113) é a nomenclatura dos
+rótulos editoriais.
 
 ## Histórico dos controles
 

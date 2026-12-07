@@ -15,7 +15,7 @@
     <article class="matrix-experiment-node">
       <p class="sanaka-editorial-label">{{ 'matrix.studies.obolos.inventory' | transloco }}</p>
       @let choosingIndex = lessonIndex() < 2;
-      <ol class="study-array" start="0">
+      <ol class="matrix-study-tile-grid" start="0">
         @for (identifier of items(); track $index) {
           @let selected = choosingIndex && requestedIndex() === $index;
           @let inspecting =
@@ -24,14 +24,16 @@
           <li>
             <button
               type="button"
-              class="study-button study-coin"
+              class="study-button matrix-study-tile-grid__tile matrix-study-tile-grid__tile--coin"
               [disabled]="lessonIndex() > 1"
-              [class.study-item--active]="selected || inspecting"
+              [class.matrix-study-tile-grid__tile--highlighted]="selected || inspecting"
               [attr.aria-pressed]="choosingIndex ? selected : null"
               [attr.aria-describedby]="inspecting ? 'obolo-inspection-' + $index : null"
               (click)="selectIndex($index)"
             >
-              <span>{{ 'matrix.studies.obolos.index' | transloco }} {{ $index }}</span>
+              <span class="matrix-study-tile-grid__meta">
+                {{ 'matrix.studies.obolos.index' | transloco }} {{ $index }}
+              </span>
               <strong>{{ identifier }}</strong>
             </button>
             @if (inspecting) {
@@ -41,7 +43,7 @@
             }
           </li>
         } @empty {
-          <li class="study-array__empty">
+          <li class="matrix-study-tile-grid__empty">
             {{ 'matrix.studies.obolos.emptyInventory' | transloco }}
           </li>
         }
