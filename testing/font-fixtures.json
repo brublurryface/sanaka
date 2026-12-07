@@ -136,5 +136,29 @@
     "file": "roboto-v51-font-kit.woff2",
     "sha256": "b9b50d98ebf4dee430a43a593891529070d96fa69cba56a23256d33553ccc69f",
     "bytes": 44220
+  },
+  {
+    "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTGbXZdND2M&skey=c491285d6722e4fa&v=v20",
+    "file": "inter-v20-latin-kit.woff2",
+    "sha256": "76658c751953637fc8bd972c0c8581103ff50fd1a301c016c6ee8cbe2d651db6",
+    "bytes": 37508
+  },
+  {
+    "url": "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfU5NJeWUdIOjBeTGbXZdDD2MHsQ&skey=c491285d6722e4fa&v=v20",
+    "file": "inter-v20-latin-ext-kit.woff2",
+    "sha256": "081fdda89c30b49eb1c1a4148c749ea61e8b6d3c70fcc362c40a878626107364",
+    "bytes": 59804
+  },
+  {
+    "url": "https://fonts.gstatic.com/l/font?kit=co3hmX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86eHjmeyOkkv20ULzqxhhXP9w&skey=a863d1376a24bd7a&v=v21",
+    "file": "cormorant-garamond-v21-latin-kit.woff2",
+    "sha256": "2e0ae1397cc09d8d811227808fe0532edeaf28d32b0af1db9a3fe4cab1f3381f",
+    "bytes": 38700
+  },
+  {
+    "url": "https://fonts.gstatic.com/l/font?kit=co3hmX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86eHjmeyOkkv20ULzqxhhZP9ya5Q&skey=a863d1376a24bd7a&v=v21",
+    "file": "cormorant-garamond-v21-latin-ext-kit.woff2",
+    "sha256": "1ffba3f6e1e2152183e72b4e3049860a57a864de8b58448a64bc7ada0b17de2b",
+    "bytes": 34032
   }
 ]

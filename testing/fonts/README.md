@@ -4,8 +4,9 @@ Os WOFF2 são cópias originais dos URLs em `testing/font-fixtures.json`, usados
 HTML e pelo CSS de produção. O inventário registra tamanho e SHA-256. As licenças
 das famílias estão neste diretório.
 
-`roboto-v51-font-kit.woff2` corresponde à variante de Roboto solicitada no WebKit
-móvel do CI em 06/12/2026. O inventário usa a URL completa, incluindo a query.
+O inventário usa a URL completa, incluindo a query. Ele inclui a variante de
+Roboto solicitada no WebKit móvel em 06/12/2026 e os kits Latin e Latin Extended
+de Inter e Cormorant Garamond solicitados pelo CI em 07/12/2026.
 
 A fixture em `e2e/support/site.ts` lê estes arquivos e responde com `font/woff2`.
 O diretório deriva da configuração Playwright e usa caminhos nativos de cada sistema.

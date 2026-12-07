@@ -60,7 +60,7 @@ test('o compilador Angular rejeita uma propriedade inexistente no template', () 
 });
 
 test('fixtures preservam os bytes das fontes originais e o cabeçalho WOFF2', async () => {
-  assert.equal(fontFixtures.length, 23);
+  assert.equal(fontFixtures.length, 27);
   for (const font of fontFixtures) {
     const body = await readFile(new URL(`../testing/fonts/${font.file}`, import.meta.url));
     assert.equal(body.toString('ascii', 0, 4), 'wOF2', font.file);
