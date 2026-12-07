@@ -54,13 +54,12 @@ html {
 
   /* Papéis tipográficos compartilhados pelos cabeçalhos do site. */
   --sanaka-type-editorial-label-size: 0.8rem;
+  --sanaka-type-editorial-label-weight: 700;
+  --sanaka-type-editorial-label-line-height: 1.5;
+  --sanaka-type-editorial-label-spacing: 0.2em;
   --sanaka-type-interface-meta-size: 0.9rem;
   --sanaka-type-code-size: clamp(1rem, 1.5vw, 1.08rem);
   --sanaka-type-signature-size: clamp(1.25rem, 2vw, 1.6rem);
-  --sanaka-type-eyebrow-size: var(--sanaka-type-editorial-label-size);
-  --sanaka-type-eyebrow-weight: 700;
-  --sanaka-type-eyebrow-line-height: 1.5;
-  --sanaka-type-eyebrow-spacing: 0.2em;
 
   --sanaka-type-home-title-size: clamp(3.6rem, 5vw, 5.6rem);
   --sanaka-type-home-title-line-height: 0.92;
@@ -191,8 +190,14 @@ html {
 
 .sanaka-editorial-label {
   margin: 0;
+  color: var(--sanaka-gold-soft);
 
-  @include typography.editorial-eyebrow;
+  font-family: var(--sanaka-font-body);
+  font-size: var(--sanaka-type-editorial-label-size);
+  font-weight: var(--sanaka-type-editorial-label-weight);
+  line-height: var(--sanaka-type-editorial-label-line-height);
+  letter-spacing: var(--sanaka-type-editorial-label-spacing);
+  text-transform: uppercase;
 }
 
 .sanaka-section-heading {
