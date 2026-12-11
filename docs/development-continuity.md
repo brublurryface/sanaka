@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 07/12/2026, horário de São Paulo.
+Última conferência técnica: 11/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -44,6 +44,11 @@ O check local aprovou 900 testes Angular, 368 de servidor e a compilação de
 produção. A comparação com `3943937` em Chromium confirmou a mesma tipografia
 e geometria nas áreas migradas em 320, 760 e 1440 px de largura. A descrição
 da PR registra a revisão publicada e os checks.
+
+A [PR #138](https://github.com/brublurryface/sanaka/pull/138) inclui a prevenção
+da falha de fontes em navegador. O build obteve URLs de fontes que variavam no
+Google Fonts. Site e Storybook agora usam os WOFF2 versionados, com os mesmos
+pesos e subconjuntos. O navegador valida o carregamento a partir da origem do site.
 
 A próxima adoção documenta Posts como exemplo de componente, estado de rota e
 acesso a dados.

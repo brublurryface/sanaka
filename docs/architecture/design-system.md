@@ -34,6 +34,13 @@ seção de caminhos da Home seguem a mesma composição. A classe compartilhada
 usa os tokens `--sanaka-type-editorial-label-*` em
 [`styles.scss`](../../src/styles.scss).
 
+O site e o Storybook usam as mesmas fontes WOFF2. As famílias, os pesos e os
+subconjuntos de caracteres são definidos em
+[`_fonts.scss`](../../src/styles/_fonts.scss). Os binários e as licenças ficam em
+[`public/fonts`](../../public/fonts), e os tamanhos e hashes originais em
+[`font-assets.json`](../../testing/font-assets.json). A produção e o build
+carregam essas fontes sem consultar o Google Fonts.
+
 Os rótulos do explorador de código, dos nós da Matrix e da janela de óbolos
 combinam a classe compartilhada com ajustes locais de tamanho ou
 espaçamento entre letras. Em Sobre, as classes
