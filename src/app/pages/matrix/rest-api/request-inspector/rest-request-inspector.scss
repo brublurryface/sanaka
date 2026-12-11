@@ -20,7 +20,6 @@ section:last-child {
   border-bottom: 0;
 }
 
-header p,
 dt,
 h3 {
   color: var(--sanaka-gold-soft);
@@ -30,13 +29,8 @@ h3 {
   text-transform: uppercase;
 }
 
-header p,
 h3 {
   margin: 0;
-}
-
-header p {
-  letter-spacing: 0.2em;
 }
 
 h2 {

@@ -11,8 +11,8 @@ function observationPolicy(analytics: boolean): string {
   return [
     "default-src 'self'",
     `script-src 'self'${googleScript}`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     `img-src 'self' data: https://cms.sanaka.com.br https://images-assets.nasa.gov${googleResources}`,
     `connect-src 'self' https://cms.sanaka.com.br https://images-api.nasa.gov${googleConnections}`,
     "frame-src 'self'",

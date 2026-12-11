@@ -235,9 +235,7 @@ describe('About', () => {
     fixture.detectChanges();
 
     expect(compiled.querySelector('.about-story h2')?.textContent).toContain('Cycle 5');
-    expect(
-      compiled.querySelector('.about-story__content > p:not(.about-eyebrow)')?.textContent,
-    ).toContain('Excerpt 5');
+    expect(compiled.querySelector('.about-story__excerpt')?.textContent).toContain('Excerpt 5');
     const storyLink = compiled.querySelector<HTMLAnchorElement>('.about-story__link');
 
     expect(storyLink?.getAttribute('href')).toBe('/posts/cycle-5');

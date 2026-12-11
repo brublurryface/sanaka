@@ -3,12 +3,6 @@ import { expect, test } from '@playwright/test';
 const longError = 'Informe um e-mail válido, com no máximo 254 caracteres.';
 const description = 'Usado para confirmar a assinatura.';
 
-test.beforeEach(async ({ page }) => {
-  await page.route('https://fonts.googleapis.com/**', (route) =>
-    route.fulfill({ contentType: 'text/css', body: '' }),
-  );
-});
-
 test('keeps the label, field and help in place in every validation example', async ({ page }) => {
   const preview = '/iframe.html?viewMode=story&id=controles-campo-de-formulario';
   const label = page.locator('.sanaka-editorial-label');

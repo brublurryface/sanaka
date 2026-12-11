@@ -34,22 +34,12 @@
     letter-spacing: 0.08em;
   }
 
-  .node-heading p,
-  .node-heading h3 {
-    margin: 0;
-  }
-
-  .node-heading p {
-    color: var(--sanaka-gold-soft);
-
-    font-size: var(--sanaka-type-editorial-label-size);
-    font-weight: 700;
+  .node-heading__eyebrow {
     letter-spacing: 0.16em;
-    text-transform: uppercase;
   }
 
   .node-heading h3 {
-    margin-top: 0.25rem;
+    margin: 0.25rem 0 0;
 
     font-family: var(--sanaka-font-display);
     font-size: clamp(1.8rem, 3vw, 2.5rem);

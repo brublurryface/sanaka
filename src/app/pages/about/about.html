@@ -14,7 +14,7 @@
   <div class="about-hero__veil sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
 
   <div class="about-hero__content sanaka-atmosphere-shell">
-    <p class="about-eyebrow sanaka-editorial-label sanaka-atmosphere-copy-shadow">
+    <p class="sanaka-editorial-label sanaka-atmosphere-copy-shadow">
       {{ 'about.hero.eyebrow' | transloco }}
     </p>
     <h1 id="about-title">
@@ -30,7 +30,7 @@
 <section class="about-puzzle" aria-labelledby="about-puzzle-title">
   <header class="about-section-heading sanaka-section-heading">
     <div>
-      <p class="about-eyebrow sanaka-editorial-label">{{ 'about.puzzle.eyebrow' | transloco }}</p>
+      <p class="sanaka-editorial-label">{{ 'about.puzzle.eyebrow' | transloco }}</p>
       <h2 id="about-puzzle-title">
         <span>{{ 'about.puzzle.title.line1' | transloco }}</span>
         <span>{{ 'about.puzzle.title.line2' | transloco }}</span>
@@ -111,9 +111,9 @@
     </div>
 
     <div class="about-story__content">
-      <p class="about-eyebrow sanaka-editorial-label">{{ 'about.story.eyebrow' | transloco }}</p>
+      <p class="sanaka-editorial-label">{{ 'about.story.eyebrow' | transloco }}</p>
       <h2>{{ cycle.title }}</h2>
-      <p>{{ cycle.excerpt }}</p>
+      <p class="about-story__excerpt">{{ cycle.excerpt }}</p>
       <a
         class="about-story__link"
         [routerLink]="['/posts', cycle.slug]"
@@ -129,9 +129,9 @@
 
 <section class="about-destinations" [attr.aria-label]="'about.destinationsLabel' | transloco">
   <article class="about-destination about-destination--contact">
-    <p class="about-eyebrow sanaka-editorial-label">{{ 'about.contact.eyebrow' | transloco }}</p>
+    <p class="sanaka-editorial-label">{{ 'about.contact.eyebrow' | transloco }}</p>
     <h2>{{ 'about.contact.title' | transloco }}</h2>
-    <p>{{ 'about.contact.intro' | transloco }}</p>
+    <p class="about-destination__intro">{{ 'about.contact.intro' | transloco }}</p>
     <a class="about-destination__status" routerLink="/contato">
       {{ 'about.contact.status' | transloco }}
       <span aria-hidden="true">→</span>
@@ -139,9 +139,9 @@
   </article>
 
   <article class="about-destination about-destination--universe">
-    <p class="about-eyebrow sanaka-editorial-label">{{ 'about.universe.eyebrow' | transloco }}</p>
+    <p class="sanaka-editorial-label">{{ 'about.universe.eyebrow' | transloco }}</p>
     <h2>{{ 'about.universe.title' | transloco }}</h2>
-    <p>{{ 'about.universe.intro' | transloco }}</p>
+    <p class="about-destination__intro">{{ 'about.universe.intro' | transloco }}</p>
     <a class="about-destination__status" routerLink="/sanaka-loka" target="_blank" rel="noopener">
       {{ 'about.universe.status' | transloco }}
       <span class="sanaka-arrow" aria-hidden="true"></span>

@@ -9,21 +9,16 @@
     gap: 2rem;
   }
 
-  .code-explorer__header p,
   .code-explorer__header > span {
     color: var(--sanaka-gold-soft);
     font-size: var(--sanaka-type-interface-meta-size);
     font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .code-explorer__header p {
-    margin: 0;
-    letter-spacing: 0.2em;
-  }
-
-  .code-explorer__header > span {
-    letter-spacing: 0.1em;
+  .code-explorer__eyebrow {
+    font-size: var(--sanaka-type-interface-meta-size);
   }
 
   .code-explorer__announcement {

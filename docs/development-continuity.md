@@ -1,12 +1,16 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 06/12/2026, horário de São Paulo.
+Última conferência técnica: 11/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
 ## Última entrega integrada
+
+A [PR #137](https://github.com/brublurryface/sanaka/pull/137) foi integrada em
+`3943937`. Óbolos e Entregas compartilham `matrix-study-tile-grid`. Os
+cenários de navegador cobrem seleção, avanço da fila, dimensões e estado vazio.
 
 A [PR #136](https://github.com/brublurryface/sanaka/pull/136) foi integrada em
 `2dafae5`. Contato e Newsletter compartilham campos e avisos. No Storybook,
@@ -31,16 +35,23 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 ## Entrega ativa
 
-A branch `refactor/matrix-study-tile-grid` adota o nome definido no
-[guia do design system](architecture/design-system.md) para a grade dos estudos.
-Óbolos e Entregas compartilham variantes de um mesmo bloco. O destaque visual
-tem um único seletor. A seleção de moeda continua ligada ao botão pressionado
-e a próxima encomenda é identificada pelo texto da fila.
+A branch `refactor/editorial-label-names` alinha a nomenclatura dos rótulos
+editoriais da [#113](https://github.com/brublurryface/sanaka/issues/113).
+`sanaka-editorial-label` aplica a tipografia comum. As classes dos
+componentes identificam seus próprios ajustes. O
+[guia do design system](architecture/design-system.md) reúne esses contratos.
+O check local aprovou 900 testes Angular, 368 de servidor e a compilação de
+produção. A comparação com `3943937` em Chromium confirmou a mesma tipografia
+e geometria nas áreas migradas em 320, 760 e 1440 px de largura. A descrição
+da PR registra a revisão publicada e os checks.
 
-Os testes de navegador abrangem dimensões, destaque, navegação de Óbolos e o
-avanço da fila de Entregas até o estado vazio. O próximo item da
-[#113](https://github.com/brublurryface/sanaka/issues/113) é a nomenclatura dos
-rótulos editoriais.
+A [PR #138](https://github.com/brublurryface/sanaka/pull/138) inclui a prevenção
+da falha de fontes em navegador. O build obteve URLs de fontes que variavam no
+Google Fonts. Site e Storybook agora usam os WOFF2 versionados, com os mesmos
+pesos e subconjuntos. O navegador valida o carregamento a partir da origem do site.
+
+A próxima adoção documenta Posts como exemplo de componente, estado de rota e
+acesso a dados.
 
 ## Histórico dos controles
 

@@ -1,5 +1,4 @@
 @use '../../../../styles/focus-indicator' as focus;
-@use '../../../../styles/editorial-typography' as typography;
 
 :host {
   display: block;
@@ -142,10 +141,8 @@
   container-type: inline-size;
 }
 
-.eyebrow {
+.sanctuary-hero__eyebrow {
   margin: 0 0 1.6rem;
-
-  @include typography.editorial-eyebrow(var(--sanaka-type-eyebrow-size));
 }
 
 h1 {
@@ -566,7 +563,7 @@ h1 > span {
     max-width: 30rem;
   }
 
-  .eyebrow {
+  .sanctuary-hero__eyebrow {
     margin-bottom: 1.15rem;
   }
 
@@ -614,7 +611,7 @@ h1 > span {
     max-width: 100%;
   }
 
-  .eyebrow {
+  .sanctuary-hero__eyebrow {
     margin-bottom: 0.9rem;
 
     letter-spacing: 0.15em;
@@ -700,7 +697,7 @@ h1 > span {
     gap: 0.45rem;
   }
 
-  .eyebrow {
+  .sanctuary-hero__eyebrow {
     margin-bottom: 0.75rem;
   }
 

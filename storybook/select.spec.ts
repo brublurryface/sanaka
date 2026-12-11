@@ -2,12 +2,6 @@ import { expect, test } from '@playwright/test';
 
 const storyUrl = (state: string) => `/iframe.html?id=controles-seletor--${state}&viewMode=story`;
 
-test.beforeEach(async ({ page }) => {
-  await page.route('https://fonts.googleapis.com/**', (route) =>
-    route.fulfill({ contentType: 'text/css', body: '' }),
-  );
-});
-
 test('renders the shared field and panel and restores focus after keyboard selection', async ({
   page,
 }) => {
