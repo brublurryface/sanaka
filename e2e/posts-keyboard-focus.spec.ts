@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 
+import { expectRetryFocus, expectRetryNotice } from '../testing/retry-appearance';
 import { article } from './fixtures/wordpress';
 import { expectReady } from './support/assertions';
 import { expect, type Site, test } from './support/site';
@@ -31,6 +32,15 @@ async function expectVisibleFocus(control: Locator): Promise<void> {
   await expect(control).toHaveCSS('outline-style', 'solid');
   await expect(control).toHaveCSS('outline-color', 'rgb(237, 201, 120)');
   await expect(control).toHaveCSS('outline-width', '2px');
+  await expectUnclippedFocus(control);
+}
+
+async function expectVisibleRetryFocus(control: Locator): Promise<void> {
+  await expectRetryFocus(control);
+  await expectUnclippedFocus(control);
+}
+
+async function expectUnclippedFocus(control: Locator): Promise<void> {
   await expect
     .poll(() =>
       control.evaluate((element) => {
@@ -224,7 +234,7 @@ test('shows a visible keyboard focus on the archive retry', async ({ page, site 
   await expect(alert).toBeVisible();
   await page.getByRole('button', { name: 'Por páginas' }).focus();
   await page.keyboard.press('Tab');
-  await expectVisibleFocus(alert.getByRole('button', { name: 'Tentar novamente' }));
+  await expectVisibleRetryFocus(alert.getByRole('button', { name: 'Tentar novamente' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: article.title.rendered })).toBeVisible();
   await expect(alert).toHaveCount(0);
@@ -246,10 +256,10 @@ test('shows keyboard focus on load more and its retry after a failed request', a
   const alert = page
     .getByRole('alert')
     .filter({ hasText: 'Não foi possível carregar mais publicações' });
-  await expect(alert).toBeVisible();
+  await expectRetryNotice(alert, 'start');
   await lastPost.focus();
   await page.keyboard.press('Tab');
-  await expectVisibleFocus(alert.getByRole('button', { name: 'Tentar novamente' }));
+  await expectVisibleRetryFocus(alert.getByRole('button', { name: 'Tentar novamente' }));
   const retry = site.holdNext('archive');
   await page.keyboard.press('Enter');
   await retry.requested;

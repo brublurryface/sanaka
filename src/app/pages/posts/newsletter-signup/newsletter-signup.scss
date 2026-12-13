@@ -161,22 +161,8 @@
   color: #f1a48c;
 }
 
-.newsletter__retry {
-  margin-top: 0.75rem;
-  padding: 0.25rem 0;
-
-  border: 0;
-  border-bottom: 1px dotted currentColor;
-  background: transparent;
-  color: var(--sanaka-gold-soft);
-
-  font: inherit;
-  font-size: var(--sanaka-type-interface-meta-size);
-  cursor: pointer;
-}
-
 .newsletter__consent input:focus-visible,
-.newsletter button:focus-visible {
+.newsletter__submit:focus-visible {
   @include focus.ring(2px, 4px);
 }
 

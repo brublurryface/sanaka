@@ -19,28 +19,22 @@
   width: min(72rem, calc(100% - 3rem));
   margin: 0 auto;
   padding: clamp(6rem, 14vw, 11rem) 0;
+}
 
+.post-detail__feedback[role='status'] {
   color: var(--sanaka-ivory-muted);
 
   text-align: center;
 }
 
-.post-detail__feedback button,
 .post-detail__feedback a {
   display: block;
   width: fit-content;
   margin: 1.5rem auto 0;
   padding: 0.7rem 1rem;
-
   border: 1px solid rgba(237, 201, 120, 0.5);
-  background: transparent;
-
   color: var(--sanaka-gold-soft);
-
-  font: inherit;
   text-decoration: none;
-
-  cursor: pointer;
 }
 
 .post-detail__art {

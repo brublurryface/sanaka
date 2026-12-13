@@ -121,7 +121,7 @@ describe('ArcanePortal', () => {
     fixture.componentRef.setInput('phase', 'error');
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('.portal-state button').click();
+    fixture.nativeElement.querySelector('.portal-retry button').click();
 
     expect(retryRequested).toHaveBeenCalledOnce();
   });

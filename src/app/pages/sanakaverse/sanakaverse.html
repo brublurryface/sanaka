@@ -44,12 +44,13 @@
       @if (isLoading()) {
         <app-page-loading variant="sabala" labelKey="sanakaverse.loading" />
       } @else if (hasError()) {
-        <div class="sanakaverse-feedback sanakaverse-feedback--error" role="alert">
-          <p>{{ 'sanakaverse.error.title' | transloco }}</p>
-          <button type="button" (click)="retry()">
-            {{ 'sanakaverse.error.retry' | transloco }}
-          </button>
-        </div>
+        <div
+          sanakaRetryNotice
+          class="sanakaverse-feedback sanaka-retry-notice--centered"
+          [message]="'sanakaverse.error.title' | transloco"
+          [actionLabel]="'sanakaverse.error.retry' | transloco"
+          (retryRequested)="retry()"
+        ></div>
       } @else if (books().length > 0) {
         <ol
           id="sanakaverse-books"
@@ -108,11 +109,14 @@
             />
           }
           @if (hasLoadMoreError()) {
-            <p role="alert">{{ 'sanakaverse.pagination.error' | transloco }}</p>
+            <p class="sanaka-retry-message" role="alert">
+              {{ 'sanakaverse.pagination.error' | transloco }}
+            </p>
           }
           @if (hasMore()) {
             <button
               type="button"
+              class="sanaka-outlined-button"
               aria-controls="sanakaverse-books"
               [disabled]="isLoadingMore()"
               (click)="loadMore()"

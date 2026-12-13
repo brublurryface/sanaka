@@ -312,38 +312,14 @@
 
   margin: 0;
   padding: 2rem 0;
+}
 
+.posts-empty,
+app-loading-indicator.posts-feedback {
   color: var(--sanaka-ivory-muted);
 
   font-family: var(--sanaka-font-body);
   font-size: 0.95rem;
-}
-
-.posts-feedback p {
-  margin: 0;
-}
-
-.posts-feedback button,
-.posts-pagination__error button {
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-
-  border: 1px solid rgba(237, 201, 120, 0.46);
-
-  background: transparent;
-
-  color: var(--sanaka-gold-soft);
-
-  font: inherit;
-
-  cursor: pointer;
-}
-
-.posts-feedback button:hover,
-.posts-feedback button:focus-visible,
-.posts-pagination__error button:hover,
-.posts-pagination__error button:focus-visible {
-  border-color: var(--sanaka-gold-soft);
 }
 
 /* -----------------------
@@ -428,14 +404,7 @@
 }
 
 .posts-pagination__error {
-  color: var(--sanaka-ivory-muted);
-
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-.posts-pagination__error p {
-  margin: 0;
+  width: 100%;
 }
 
 /* -----------------------
@@ -496,12 +465,10 @@
   cursor: pointer;
 }
 
-.posts-filters__clear,
-.posts-filters__feedback button {
+.posts-filters__clear {
   padding: 0.5rem;
   border: 0;
   background: transparent;
-
   color: var(--sanaka-gold-soft);
   font: inherit;
   font-size: 0.85rem;
@@ -512,12 +479,6 @@
 
 .posts-filters__feedback {
   margin: 0.8rem 0 0;
-  color: var(--sanaka-ivory-muted);
-  font-size: 0.85rem;
-
-  p {
-    margin: 0;
-  }
 }
 
 .posts-search__input:focus-visible {
@@ -526,7 +487,6 @@
 
 .posts-view__option:focus-visible,
 .posts-pagination button:focus-visible,
-.posts-feedback button:focus-visible,
 .posts-filters button:focus-visible {
   @include focus.ring(2px, var(--posts-focus-offset));
 }

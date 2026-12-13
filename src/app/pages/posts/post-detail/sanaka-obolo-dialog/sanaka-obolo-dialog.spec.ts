@@ -83,6 +83,23 @@ describe('SanakaOboloDialog', () => {
     expect(focus).toHaveBeenCalledOnce();
   });
 
+  it('retries a failed read without submitting an offer', () => {
+    const retry = vi.fn();
+    const offer = vi.fn();
+    fixture.componentInstance.retryRequested.subscribe(retry);
+    fixture.componentInstance.offerRequested.subscribe(offer);
+    fixture.componentRef.setInput('status', 'load-error');
+    fixture.detectChanges();
+
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.sanaka-outlined-button',
+    );
+    expect(button?.textContent).toContain('Tentar novamente');
+    button?.click();
+    expect(retry).toHaveBeenCalledOnce();
+    expect(offer).not.toHaveBeenCalled();
+  });
+
   it('should emit one offer request and reveal the reverse after success', () => {
     const offerRequested = vi.fn();
     const compiled = fixture.nativeElement as HTMLElement;

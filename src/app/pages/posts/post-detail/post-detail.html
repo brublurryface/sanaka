@@ -4,10 +4,13 @@
       <app-page-loading variant="maninaga" labelKey="posts.detail.loading" />
     }
     @case ('error') {
-      <div class="post-detail__feedback" role="alert">
-        <p>{{ 'posts.detail.error' | transloco }}</p>
-        <button type="button" (click)="retry()">{{ 'common.actions.retry' | transloco }}</button>
-      </div>
+      <div
+        sanakaRetryNotice
+        class="post-detail__feedback sanaka-retry-notice--centered"
+        [message]="'posts.detail.error' | transloco"
+        [actionLabel]="'common.actions.retry' | transloco"
+        (retryRequested)="retry()"
+      ></div>
     }
     @case ('not-found') {
       <div class="post-detail__feedback" role="status">

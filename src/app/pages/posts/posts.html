@@ -125,12 +125,13 @@
     @if (isLoadingCategories()) {
       <p class="visually-hidden" role="status">{{ 'posts.filters.loading' | transloco }}</p>
     } @else if (hasCategoriesError()) {
-      <div class="posts-filters__feedback" role="alert">
-        <p>{{ 'posts.filters.error' | transloco }}</p>
-        <button type="button" (click)="retryCategories()">
-          {{ 'common.actions.retry' | transloco }}
-        </button>
-      </div>
+      <div
+        sanakaRetryNotice
+        class="posts-filters__feedback"
+        [message]="'posts.filters.error' | transloco"
+        [actionLabel]="'common.actions.retry' | transloco"
+        (retryRequested)="retryCategories()"
+      ></div>
     }
 
     @if (hasActiveFilters()) {
@@ -202,10 +203,13 @@
         [label]="'posts.loading' | transloco"
       />
     } @else if (hasError()) {
-      <div class="posts-feedback" role="alert">
-        <p>{{ 'posts.error.message' | transloco }}</p>
-        <button type="button" (click)="retry()">{{ 'common.actions.retry' | transloco }}</button>
-      </div>
+      <div
+        sanakaRetryNotice
+        class="posts-feedback"
+        [message]="'posts.error.message' | transloco"
+        [actionLabel]="'common.actions.retry' | transloco"
+        (retryRequested)="retry()"
+      ></div>
     } @else if (posts().length > 0) {
       @for (post of posts(); track post.id) {
         <app-post-card [post]="post" />
@@ -219,12 +223,13 @@
     @if (viewMode() === 'continuous') {
       <div class="posts-pagination posts-pagination--continuous">
         @if (hasLoadMoreError()) {
-          <div class="posts-pagination__error" role="alert">
-            <p>{{ 'posts.pagination.error' | transloco }}</p>
-            <button type="button" (click)="retry()">
-              {{ 'common.actions.retry' | transloco }}
-            </button>
-          </div>
+          <div
+            sanakaRetryNotice
+            class="posts-pagination__error"
+            [message]="'posts.pagination.error' | transloco"
+            [actionLabel]="'common.actions.retry' | transloco"
+            (retryRequested)="retry()"
+          ></div>
         } @else if (hasMore()) {
           <button
             type="button"

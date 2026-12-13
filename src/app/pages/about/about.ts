@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 
 import { PageLoading } from '../../shared/loading-indicator/page-loading';
+import { RetryNotice } from '../../shared/retry-notice/retry-notice';
 import { AboutPuzzleArt } from './about-puzzle-art/about-puzzle-art';
 import { ABOUT_PUZZLE_PIECE_PATHS } from './about-puzzle.geometry';
 import { AboutPuzzleMobile } from './about-puzzle-mobile/about-puzzle-mobile';
@@ -12,7 +13,7 @@ import { AboutCyclePost, AboutCyclesService } from './data-access/about-cycles.s
 
 @Component({
   selector: 'app-about',
-  imports: [RouterLink, TranslocoPipe, AboutPuzzleArt, AboutPuzzleMobile, PageLoading],
+  imports: [RouterLink, TranslocoPipe, AboutPuzzleArt, AboutPuzzleMobile, PageLoading, RetryNotice],
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })

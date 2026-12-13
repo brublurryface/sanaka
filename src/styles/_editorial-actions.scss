@@ -1,0 +1,45 @@
+@use 'focus-indicator' as focus;
+
+.sanaka-retry-notice {
+  display: grid;
+  justify-items: start;
+  text-align: start;
+}
+
+.sanaka-retry-notice--centered {
+  justify-items: center;
+  text-align: center;
+}
+
+.sanaka-retry-message,
+.sanaka-outlined-button {
+  font: 400 1rem / 1.5 var(--sanaka-font-body);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.sanaka-retry-message {
+  margin: 0;
+  color: var(--sanaka-ivory-muted);
+}
+
+.sanaka-retry-message + .sanaka-outlined-button {
+  margin-block-start: 2rem;
+}
+
+.sanaka-outlined-button {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--sanaka-gold-soft);
+  border-radius: 0;
+  background: rgba(13, 17, 23, 0.78);
+  color: var(--sanaka-gold-soft);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus.ring(1px, 5px, var(--sanaka-ivory));
+  }
+}

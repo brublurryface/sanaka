@@ -329,7 +329,7 @@ describe('About', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('app-page-loading')).toBeNull();
-    expect(compiled.querySelector('.about-feedback--error button')).not.toBeNull();
+    expect(compiled.querySelector('.about-feedback[role="alert"] button')).not.toBeNull();
   });
 
   it('should show a retry action when WordPress cannot load the cycles', () => {
@@ -338,7 +338,9 @@ describe('About', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const retryButton = compiled.querySelector<HTMLButtonElement>('.about-feedback--error button');
+    const retryButton = compiled.querySelector<HTMLButtonElement>(
+      '.about-feedback[role="alert"] button',
+    );
 
     expect(retryButton).not.toBeNull();
 

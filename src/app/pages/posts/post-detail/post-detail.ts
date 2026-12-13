@@ -13,6 +13,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { catchError, distinctUntilChanged, map, of, startWith, Subject, switchMap } from 'rxjs';
 
 import { PageLoading } from '../../../shared/loading-indicator/page-loading';
+import { RetryNotice } from '../../../shared/retry-notice/retry-notice';
 import type { PostDetailState } from '../post';
 import { PostDate } from '../post-date';
 import { bindPostDocument } from './post-document';
@@ -31,6 +32,7 @@ import { SanakaOboloWidget } from './sanaka-obolo-widget/sanaka-obolo-widget';
     SanakaOboloWidget,
     SanakaOboloDialog,
     PageLoading,
+    RetryNotice,
     PostDate,
     ReadingProgress,
   ],

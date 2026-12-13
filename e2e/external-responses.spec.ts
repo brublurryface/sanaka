@@ -1,4 +1,5 @@
-import { article } from './fixtures/wordpress';
+import { expectRetryAppearance, expectRetryNotice } from '../testing/retry-appearance';
+import { article, books } from './fixtures/wordpress';
 import { expectReady, fullPageLoading } from './support/assertions';
 import { expect, test, type RequestKind } from './support/site';
 
@@ -27,6 +28,10 @@ for (const collection of collections) {
     if (collection.kind === 'article') {
       await expect(page.getByText('Esta publicação não foi encontrada.')).toHaveCount(0);
     }
+    await expectRetryNotice(
+      alert,
+      collection.kind === 'article' || collection.kind === 'books' ? 'center' : 'start',
+    );
     const retry = site.holdNext(collection.kind);
     await alert.getByRole('button').click();
     await retry.requested;
@@ -62,6 +67,7 @@ test('does not query publications until a malformed editorial boundary is revali
   await expect(page.getByRole('heading', { name: article.title.rendered })).toBeVisible();
   const categoryFeedback = page.locator('.posts-filters__feedback[role="alert"]');
   await expect(categoryFeedback).toBeVisible();
+  await expectRetryNotice(categoryFeedback, 'start');
   await categoryFeedback.getByRole('button').click();
   await expect(categoryFeedback).toHaveCount(0);
   await expect(alert).toHaveCount(0);
@@ -129,7 +135,9 @@ test('retries a malformed NASA search instead of presenting a false empty result
   await expect(portal.locator('.portal--error')).toBeVisible();
   await expect(portal.locator('.portal--empty')).toHaveCount(0);
   expect(searches).toBe(1);
-  await portal.getByRole('button', { name: 'Tentar novamente' }).click();
+  const retry = portal.getByRole('button', { name: 'Tentar novamente' });
+  await expectRetryAppearance(portal.locator('.portal-retry p'), retry);
+  await retry.click();
   await expect(portal.locator('.portal--success')).toBeVisible();
   await expect(portal.locator('.portal__image--ready')).toBeVisible();
   await expect(portal.getByRole('heading', { name: 'Imagem NASA de teste' })).toBeVisible();
@@ -148,6 +156,7 @@ test('keeps newsletter input and consent until the server confirms a request', a
   const section = page.locator('app-newsletter-signup');
   await expect(section.locator('form')).toHaveCount(0);
 
+  await expectRetryAppearance(section.getByRole('status'), section.getByRole('button'));
   const retry = site.holdNext('newsletter');
   await section.getByRole('button').click();
   await retry.requested;
@@ -173,4 +182,99 @@ test('keeps newsletter input and consent until the server confirms a request', a
   await expect(section.getByRole('status')).toContainText('Pedido recebido.');
   await expect(section.locator('form')).toHaveCount(0);
   expect(submits).toBe(2);
+});
+
+test('translates the book retry without repeating the request until Enter', async ({
+  page,
+  site,
+}) => {
+  site.failNext('books');
+  await page.goto('/sanaka-loka');
+  const alert = page.getByRole('alert');
+  await expect(alert).toContainText('A órbita dos livros se desfez por um instante.');
+  await expect(alert.getByRole('button', { name: 'Tentar reunir os volumes' })).toBeVisible();
+  await expectReady(page);
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(alert).toContainText("The books' orbit came apart for a moment.");
+  const retry = alert.getByRole('button', { name: 'Gather the volumes again' });
+  await expect(retry).toBeVisible();
+  expect(site.count('books')).toBe(1);
+  await retry.press('Enter');
+  await expect(page.getByRole('link', { name: /Volume de teste/ })).toBeVisible();
+  await expect(alert).toHaveCount(0);
+  expect(site.count('books')).toBe(2);
+});
+
+test('keeps the book pagination action when the next page fails', async ({ page, site }) => {
+  const first = site.holdNext('books');
+  await page.goto('/sanaka-loka');
+  await first.requested;
+  const headers = {
+    'access-control-allow-origin': '*',
+    'access-control-expose-headers': 'X-WP-Total, X-WP-TotalPages',
+    'X-WP-Total': '13',
+    'X-WP-TotalPages': '2',
+  };
+  await first.release({
+    headers,
+    json: Array.from({ length: 12 }, (_, i) => ({
+      ...books[0],
+      id: 800 + i,
+      slug: 'book-' + i,
+    })),
+  });
+  const items = page.locator('#sanakaverse-books li');
+  await expect(items).toHaveCount(12);
+  await expectReady(page);
+  site.failNext('books');
+  const button = page.getByRole('button', { name: 'Carregar mais livros' });
+  await button.press('Enter');
+  const retry = page.getByRole('button', { name: 'Tentar novamente' });
+  await expectRetryAppearance(page.getByRole('alert'), retry);
+  await expect(retry).toHaveAttribute('aria-controls', 'sanakaverse-books');
+  await expect(items).toHaveCount(12);
+  const next = site.holdNext('books');
+  await retry.press('Enter');
+  await next.requested;
+  await next.release({ headers, json: books });
+  await expect(items).toHaveCount(13);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  expect(site.count('books')).toBe(3);
+});
+
+test('retries the obolo count with a read and leaves the offer to the reader', async ({
+  page,
+  site,
+  baseURL,
+}) => {
+  const methods: string[] = [];
+  await page.route('**/sanaka/v1/obolos/nandini', async (route) => {
+    methods.push(route.request().method());
+    await route.fulfill({
+      status: methods.length === 1 ? 503 : 200,
+      headers: { 'access-control-allow-origin': '*' },
+      json: { characterSlug: 'nandini', total: 4 },
+    });
+  });
+  const post = site.holdNext('article');
+  await page.goto('/posts/' + article.slug);
+  await post.requested;
+  await post.release({
+    json: [
+      {
+        ...article,
+        sanaka_character_slug: 'nandini',
+        sanaka_character_name: 'Nandinī',
+        sanaka_obolo_front: new URL('/images/posts/temple/hamsa.svg', baseURL).href,
+      },
+    ],
+  });
+  await expectReady(page);
+  await page.locator('sanaka-obolo-widget button:visible').click();
+  const dialog = page.getByRole('dialog');
+  const retry = dialog.getByRole('button', { name: 'Tentar novamente' });
+  await expectRetryAppearance(dialog.locator('#obolo-dialog-status'), retry);
+  await retry.click();
+  await expect(dialog.getByRole('button', { name: 'Ofertar um óbolo' })).toBeEnabled();
+  expect(methods).toEqual(['GET', 'GET']);
 });

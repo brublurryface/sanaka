@@ -73,10 +73,6 @@
         <div class="portal-state">
           <span class="portal-state__symbol" aria-hidden="true">×</span>
           <strong>{{ 'matrix.rest.portal.error.title' | transloco }}</strong>
-          <small>{{ 'matrix.rest.portal.error.text' | transloco }}</small>
-          <button type="button" (click)="retryRequested.emit()">
-            {{ 'common.actions.retry' | transloco }}
-          </button>
         </div>
       }
 
@@ -93,6 +89,15 @@
     }
   </div>
 </div>
+
+@if (phase === 'error') {
+  <div class="portal-retry">
+    <p class="sanaka-retry-message">{{ 'matrix.rest.portal.error.text' | transloco }}</p>
+    <button class="sanaka-outlined-button" type="button" (click)="retryRequested.emit()">
+      {{ 'common.actions.retry' | transloco }}
+    </button>
+  </div>
+}
 
 <p class="portal-announcement" aria-live="polite" aria-atomic="true">
   @switch (phase) {

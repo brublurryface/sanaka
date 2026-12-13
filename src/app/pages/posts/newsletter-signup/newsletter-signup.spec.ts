@@ -224,7 +224,7 @@ describe('NewsletterSignup', () => {
     await render();
     expect(element.querySelector('form')).toBeNull();
 
-    element.querySelector<HTMLButtonElement>('.newsletter__retry')!.click();
+    element.querySelector<HTMLButtonElement>('.newsletter__registration button')!.click();
     fixture.detectChanges();
 
     expect(service.getAvailability).toHaveBeenCalledTimes(2);
