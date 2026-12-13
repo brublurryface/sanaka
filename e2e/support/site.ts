@@ -1,8 +1,4 @@
 import { test as base, expect, type BrowserContext, type Route } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
-
-import fontFixtures from '../../testing/font-fixtures.json';
 
 import { article, books, categories, cycles } from '../fixtures/wordpress';
 
@@ -99,7 +95,7 @@ export class Site {
     this.responses.set(kind, queue);
   }
 
-  async install(context: BrowserContext, baseURL: string, fontDirectory: string): Promise<void> {
+  async install(context: BrowserContext, baseURL: string): Promise<void> {
     const origin = new URL(baseURL).origin;
     await context.route('**/*', async (route) => {
       const request = route.request();
@@ -117,21 +113,6 @@ export class Site {
       if (request.method() !== 'GET') {
         this.unexpectedRequests.push(`${request.method()} ${url.origin}${url.pathname}`);
         await route.abort('blockedbyclient');
-        return;
-      }
-      if (url.origin === 'https://fonts.googleapis.com') {
-        await route.fulfill({ status: 200, contentType: 'text/css', body: '' });
-        return;
-      }
-      if (url.origin === 'https://fonts.gstatic.com') {
-        const font = fontFixtures.find((fixture) => fixture.url === url.href);
-        if (!font) {
-          this.unexpectedRequests.push(`Fonte sem fixture: ${url.href}`);
-          await route.abort('blockedbyclient');
-          return;
-        }
-        const body = await readFile(resolve(fontDirectory, font.file));
-        await route.fulfill({ status: 200, contentType: 'font/woff2', body });
         return;
       }
       if (url.origin === origin && !url.pathname.startsWith('/api/')) {
@@ -228,7 +209,7 @@ export const test = base.extend<{ site: Site }>({
           fontWarnings.push(text);
         }
       });
-      await site.install(context, baseURL!, resolve(testInfo.config.rootDir, '../testing/fonts'));
+      await site.install(context, baseURL!);
       await context.addInitScript(() => {
         const probe = {
           loadingFrames: 0,
@@ -286,7 +267,7 @@ export const test = base.extend<{ site: Site }>({
           'All external services must be mocked; writes are forbidden.',
         ).toEqual([]);
         expect(errors, 'The production application must not throw browser exceptions.').toEqual([]);
-        expect(fontWarnings, 'Fontes de teste precisam ser válidas, com MIME binário.').toEqual([]);
+        expect(fontWarnings, 'O site deve servir fontes válidas com MIME binário.').toEqual([]);
         const violations = await page.evaluate(
           () => window.sanakaBrowserProbe?.cspViolations ?? [],
         );

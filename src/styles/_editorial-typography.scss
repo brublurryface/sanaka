@@ -17,18 +17,6 @@
   line-height: var(--sanaka-type-hero-intro-line-height);
 }
 
-@mixin editorial-eyebrow($size: var(--sanaka-type-editorial-label-size)) {
-  color: var(--sanaka-gold-soft);
-
-  font-family: var(--sanaka-font-body);
-  font-size: $size;
-  font-weight: var(--sanaka-type-eyebrow-weight);
-  line-height: var(--sanaka-type-eyebrow-line-height);
-  letter-spacing: var(--sanaka-type-eyebrow-spacing);
-
-  text-transform: uppercase;
-}
-
 @mixin section-title-scale {
   font-size: clamp(2.5rem, 4vw, 3.8rem);
   line-height: 0.95;

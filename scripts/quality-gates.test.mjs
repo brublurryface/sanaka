@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ESLint } from 'eslint';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import fontFixtures from '../testing/font-fixtures.json' with { type: 'json' };
+import fontAssets from '../testing/font-assets.json' with { type: 'json' };
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -59,10 +59,12 @@ test('o compilador Angular rejeita uma propriedade inexistente no template', () 
   }
 });
 
-test('fixtures preservam os bytes das fontes originais e o cabeçalho WOFF2', async () => {
-  assert.equal(fontFixtures.length, 23);
-  for (const font of fontFixtures) {
-    const body = await readFile(new URL(`../testing/fonts/${font.file}`, import.meta.url));
+test('fontes publicadas preservam os bytes originais e o cabeçalho WOFF2', async () => {
+  const directory = new URL('../public/fonts/', import.meta.url);
+  const files = (await readdir(directory)).filter((file) => file.endsWith('.woff2'));
+  assert.deepEqual(files.sort(), fontAssets.map((font) => font.file).sort());
+  for (const font of fontAssets) {
+    const body = await readFile(new URL(font.file, directory));
     assert.equal(body.toString('ascii', 0, 4), 'wOF2', font.file);
     assert.equal(body.length, font.bytes, font.file);
     assert.equal(createHash('sha256').update(body).digest('hex'), font.sha256, font.file);

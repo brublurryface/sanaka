@@ -34,17 +34,18 @@ formulários e arquivos originais em `public/loadings/sabala/hysteria/`.
 As origens vindas de conteúdo editorial ou de respostas externas podem mudar;
 desvios devem produzir observações, sem a liberação automática de novos hosts.
 
-| Recurso                                           | Origem ou mecanismo observado                    | Decisão inicial                           |
-| ------------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
-| Angular, traduções, artes, Matrix e manifest      | Própria origem                                   | `self` na observação                      |
-| Roboto, Material Icons, Inter, Cormorant Garamond | `fonts.googleapis.com` e `fonts.gstatic.com`     | Origens exatas em estilos e fontes        |
-| Estilos Angular e CSS crítico                     | `style` em HTML e inserido durante execução      | `unsafe-inline` só para estilos           |
-| CSS crítico do build                              | Handlers inline gerados pelo Angular             | Scripts inline geram observação           |
-| Conteúdo, imagens e óbolos WordPress              | `cms.sanaka.com.br`                              | Conexões e imagens inventariadas          |
-| Matrix REST: busca e imagem NASA                  | `images-api.nasa.gov`, `images-assets.nasa.gov`  | Origens exatas; novos hosts geram relatos |
-| Śabala/Hysteria                                   | Iframe, CSS, JS, WebP e PNG locais               | Enquadramento da mesma origem permitido   |
-| Notas e letras do renderer                        | Atributos de estilo atualizados pelo JS original | Estilos inline preservados                |
-| SMTP e Brevo                                      | Somente servidor                                 | Nenhuma origem nova no navegador          |
+| Recurso                                      | Origem ou mecanismo observado                    | Decisão inicial                           |
+| -------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| Angular, traduções, artes, Matrix e manifest | Própria origem                                   | `self` na observação                      |
+| Estilos Angular e CSS crítico                | `style` em HTML e inserido durante execução      | `unsafe-inline` só para estilos           |
+| CSS crítico do build                         | Handlers inline gerados pelo Angular             | Scripts inline geram observação           |
+| Conteúdo, imagens e óbolos WordPress         | `cms.sanaka.com.br`                              | Conexões e imagens inventariadas          |
+| Matrix REST: busca e imagem NASA             | `images-api.nasa.gov`, `images-assets.nasa.gov`  | Origens exatas; novos hosts geram relatos |
+| Śabala/Hysteria                              | Iframe, CSS, JS, WebP e PNG locais               | Enquadramento da mesma origem permitido   |
+| Notas e letras do renderer                   | Atributos de estilo atualizados pelo JS original | Estilos inline preservados                |
+| SMTP e Brevo                                 | Somente servidor                                 | Nenhuma origem nova no navegador          |
+
+As fontes WOFF2 do site são servidas pela própria origem e usam `font-src 'self'`.
 
 A candidata usa `default-src 'self'`, restringe objetos a `none` e observa
 `base-uri` e `form-action` da própria origem. `data:` aparece apenas em imagens.
