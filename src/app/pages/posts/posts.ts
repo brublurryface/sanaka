@@ -16,6 +16,7 @@ import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 
 import { LoadingIndicator } from '../../shared/loading-indicator/loading-indicator';
 import { PageLoading } from '../../shared/loading-indicator/page-loading';
+import { RetryNotice } from '../../shared/retry-notice/retry-notice';
 import { PostCard } from './post-card/post-card';
 import { NewsletterSignup } from './newsletter-signup/newsletter-signup';
 import { PostsStore, PostsViewMode } from './posts.store';
@@ -31,6 +32,7 @@ import { PostsStore, PostsViewMode } from './posts.store';
     TranslocoPipe,
     LoadingIndicator,
     PageLoading,
+    RetryNotice,
   ],
   selector: 'app-posts',
   styleUrl: './posts.scss',

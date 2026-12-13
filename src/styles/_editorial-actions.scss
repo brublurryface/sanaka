@@ -1,0 +1,39 @@
+@use 'focus-indicator' as focus;
+
+@mixin text-action {
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--sanaka-gold-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@mixin centered-action {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(237, 201, 120, 0.5);
+  background: transparent;
+  color: var(--sanaka-gold-soft);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@mixin surface-action {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--sanaka-gold-soft);
+  background: rgba(13, 17, 23, 0.78);
+  color: var(--sanaka-gold-soft);
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus.ring(1px, 5px, var(--sanaka-ivory));
+  }
+}

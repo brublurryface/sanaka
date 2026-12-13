@@ -174,3 +174,24 @@ test('keeps newsletter input and consent until the server confirms a request', a
   await expect(section.locator('form')).toHaveCount(0);
   expect(submits).toBe(2);
 });
+
+test('translates the book retry without repeating the request until Enter', async ({
+  page,
+  site,
+}) => {
+  site.failNext('books');
+  await page.goto('/sanaka-loka');
+  const alert = page.getByRole('alert');
+  await expect(alert).toContainText('A órbita dos livros se desfez por um instante.');
+  await expect(alert.getByRole('button', { name: 'Tentar reunir os volumes' })).toBeVisible();
+  await expectReady(page);
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(alert).toContainText("The books' orbit came apart for a moment.");
+  const retry = alert.getByRole('button', { name: 'Gather the volumes again' });
+  await expect(retry).toBeVisible();
+  expect(site.count('books')).toBe(1);
+  await retry.press('Enter');
+  await expect(page.getByRole('link', { name: /Volume de teste/ })).toBeVisible();
+  await expect(alert).toHaveCount(0);
+  expect(site.count('books')).toBe(2);
+});

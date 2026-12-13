@@ -1,3 +1,4 @@
+@use '../../../styles/editorial-actions' as actions;
 @use '../../../styles/focus-indicator' as focus;
 @use '../../../styles/editorial-typography' as typography;
 
@@ -8,6 +9,8 @@
 .posts-page {
   --posts-content-width: var(--sanaka-page-shell-width);
   --posts-focus-offset: 2px;
+  --posts-action-transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  --sanaka-retry-focus-offset: var(--posts-focus-offset);
 
   min-height: 100vh;
 
@@ -251,10 +254,7 @@
 
   cursor: pointer;
 
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    color 180ms ease;
+  transition: var(--posts-action-transition);
 }
 
 .posts-view__option {
@@ -317,33 +317,6 @@
 
   font-family: var(--sanaka-font-body);
   font-size: 0.95rem;
-}
-
-.posts-feedback p {
-  margin: 0;
-}
-
-.posts-feedback button,
-.posts-pagination__error button {
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-
-  border: 1px solid rgba(237, 201, 120, 0.46);
-
-  background: transparent;
-
-  color: var(--sanaka-gold-soft);
-
-  font: inherit;
-
-  cursor: pointer;
-}
-
-.posts-feedback button:hover,
-.posts-feedback button:focus-visible,
-.posts-pagination__error button:hover,
-.posts-pagination__error button:focus-visible {
-  border-color: var(--sanaka-gold-soft);
 }
 
 /* -----------------------
@@ -428,14 +401,10 @@
 }
 
 .posts-pagination__error {
-  color: var(--sanaka-ivory-muted);
+  --sanaka-retry-transition: var(--posts-action-transition);
 
   font-size: 0.9rem;
   text-align: center;
-}
-
-.posts-pagination__error p {
-  margin: 0;
 }
 
 /* -----------------------
@@ -496,28 +465,13 @@
   cursor: pointer;
 }
 
-.posts-filters__clear,
-.posts-filters__feedback button {
-  padding: 0.5rem;
-  border: 0;
-  background: transparent;
-
-  color: var(--sanaka-gold-soft);
-  font: inherit;
-  font-size: 0.85rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
+.posts-filters__clear {
+  @include actions.text-action;
 }
 
 .posts-filters__feedback {
   margin: 0.8rem 0 0;
-  color: var(--sanaka-ivory-muted);
   font-size: 0.85rem;
-
-  p {
-    margin: 0;
-  }
 }
 
 .posts-search__input:focus-visible {
@@ -526,7 +480,6 @@
 
 .posts-view__option:focus-visible,
 .posts-pagination button:focus-visible,
-.posts-feedback button:focus-visible,
 .posts-filters button:focus-visible {
   @include focus.ring(2px, var(--posts-focus-offset));
 }

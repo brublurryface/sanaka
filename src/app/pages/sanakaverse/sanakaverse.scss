@@ -1,3 +1,4 @@
+@use '../../../styles/editorial-actions' as actions;
 @use '../../../styles/focus-indicator' as focus;
 @use '../../../styles/editorial-typography' as typography;
 
@@ -286,22 +287,8 @@
   margin: 0;
 }
 
-.sanakaverse-feedback button,
 .sanakaverse-pagination button {
-  padding: 0.8rem 1rem;
-
-  border: 1px solid var(--sanaka-gold-soft);
-  background: rgba(13, 17, 23, 0.78);
-
-  color: var(--sanaka-gold-soft);
-
-  font: inherit;
-  cursor: pointer;
-}
-
-.sanakaverse-feedback button:focus-visible,
-.sanakaverse-pagination button:focus-visible {
-  @include focus.ring(1px, 5px, var(--sanaka-ivory));
+  @include actions.surface-action;
 }
 
 .sanakaverse-pagination {

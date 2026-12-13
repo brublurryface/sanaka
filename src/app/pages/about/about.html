@@ -48,10 +48,14 @@
   @if (isLoading()) {
     <app-page-loading variant="samvit" labelKey="about.puzzle.loading" />
   } @else if (hasError()) {
-    <div class="about-feedback about-feedback--error" role="alert">
-      <p>{{ 'about.puzzle.error' | transloco }}</p>
-      <button type="button" (click)="retry()">{{ 'common.actions.retry' | transloco }}</button>
-    </div>
+    <div
+      sanakaRetryNotice
+      class="about-feedback"
+      appearance="panel"
+      [message]="'about.puzzle.error' | transloco"
+      [actionLabel]="'common.actions.retry' | transloco"
+      (retryRequested)="retry()"
+    ></div>
   } @else {
     <div
       class="about-puzzle__board about-puzzle__board--desktop"

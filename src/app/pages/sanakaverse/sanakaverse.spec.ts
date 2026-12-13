@@ -153,7 +153,7 @@ describe('Sanakaverse', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('app-page-loading')).toBeNull();
-    expect(compiled.querySelector('.sanakaverse-feedback--error button')).not.toBeNull();
+    expect(compiled.querySelector('.sanakaverse-feedback[role="alert"] button')).not.toBeNull();
   });
 
   it('should show an explicit empty state for a successfully loaded empty collection', () => {
@@ -219,7 +219,7 @@ describe('Sanakaverse', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     const retryButton = compiled.querySelector<HTMLButtonElement>(
-      '.sanakaverse-feedback--error button',
+      '.sanakaverse-feedback[role="alert"] button',
     );
 
     expect(retryButton).not.toBeNull();
@@ -292,7 +292,7 @@ describe('Sanakaverse', () => {
     compiled.querySelector<HTMLButtonElement>('.sanakaverse-pagination button')?.click();
     fixture.detectChanges();
     expect(compiled.querySelectorAll('.sanakaverse-book')).toHaveLength(12);
-    expect(compiled.querySelector('.sanakaverse-feedback--error')).toBeNull();
+    expect(compiled.querySelector('.sanakaverse-feedback[role="alert"]')).toBeNull();
     expect(compiled.querySelector('.sanakaverse-pagination [role="alert"]')).not.toBeNull();
     expect(compiled.querySelector('.sanakaverse-pagination button')?.textContent).toContain(
       'Tentar novamente',
