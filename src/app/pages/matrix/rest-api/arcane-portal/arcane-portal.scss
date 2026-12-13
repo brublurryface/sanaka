@@ -228,6 +228,11 @@ app-metatron-mark.portal-state__symbol {
   color: var(--sanaka-fire);
 }
 
+.portal-retry {
+  max-width: 32rem;
+  margin: 1rem auto 0;
+}
+
 .portal-announcement {
   @include announcement.visually-hidden;
 }

@@ -1,4 +1,3 @@
-@use '../../../styles/editorial-actions' as actions;
 @use '../../../styles/focus-indicator' as focus;
 @use '../../../styles/editorial-typography' as typography;
 
@@ -9,8 +8,6 @@
 .posts-page {
   --posts-content-width: var(--sanaka-page-shell-width);
   --posts-focus-offset: 2px;
-  --posts-action-transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
-  --sanaka-retry-focus-offset: var(--posts-focus-offset);
 
   min-height: 100vh;
 
@@ -254,7 +251,10 @@
 
   cursor: pointer;
 
-  transition: var(--posts-action-transition);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .posts-view__option {
@@ -312,7 +312,10 @@
 
   margin: 0;
   padding: 2rem 0;
+}
 
+.posts-empty,
+app-loading-indicator.posts-feedback {
   color: var(--sanaka-ivory-muted);
 
   font-family: var(--sanaka-font-body);
@@ -401,10 +404,7 @@
 }
 
 .posts-pagination__error {
-  --sanaka-retry-transition: var(--posts-action-transition);
-
-  font-size: 0.9rem;
-  text-align: center;
+  width: 100%;
 }
 
 /* -----------------------
@@ -466,12 +466,19 @@
 }
 
 .posts-filters__clear {
-  @include actions.text-action;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--sanaka-gold-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .posts-filters__feedback {
   margin: 0.8rem 0 0;
-  font-size: 0.85rem;
 }
 
 .posts-search__input:focus-visible {

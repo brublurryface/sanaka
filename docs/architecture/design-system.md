@@ -85,11 +85,11 @@ apontam para os arquivos que passam a manter os padrões.
 Outros padrões com consumidores identificados:
 
 - [Aviso de retentativa](../../src/app/shared/retry-notice/retry-notice.ts).
-  Posts, artigo, Sobre e Sanaka-loka usam `sanakaRetryNotice`. O
-  [estilo do aviso](../../src/app/shared/retry-notice/retry-notice.scss) combina
-  as [ações editoriais](../../src/styles/_editorial-actions.scss) usadas também
-  por Limpar filtros, pelo link de retorno de um artigo ausente e pela paginação
-  de livros. A tela mantém o layout externo e escolhe a ação a repetir.
+  Posts, artigo, Sobre e Sanaka-loka usam `sanakaRetryNotice`. A
+  [folha de ações editoriais](../../src/styles/_editorial-actions.scss)
+  define `sanaka-retry-message` e `sanaka-outlined-button`. A única variação
+  do aviso é o alinhamento de texto e botão. Use o modificador
+  `sanaka-retry-notice--centered` em Artigo e Sanaka-loka.
 - [Campo e aviso de formulário](../../src/app/shared/form-field/form-field.ts).
   Contato e Newsletter usam `sanakaFormField` e as classes `sanaka-form-field__label`
   e `sanaka-form-field__control` do [Sass compartilhado](../../src/styles/_form-field.scss).
@@ -169,25 +169,54 @@ artigos já exibidos e recuperar a página que falhou com uma única ação.
    para entregar modelos à aplicação. O aviso desconhece a URL, o formato da
    resposta e a paginação.
 
-A mesma ação visual tem efeitos diferentes conforme o estado da tela.
+O padrão visual vem de Sanaka-loka. Mensagem e botão usam Inter de `1rem`
+com entrelinha de `1.5`. O botão tem fundo escuro, borda dourada de 1 px e
+espaço interno de `0.8rem 1rem`. A distância até a mensagem é de `2rem`.
+O foco do botão usa o contorno marfim de 1 px com afastamento de 5 px.
+A largura acompanha o texto traduzido. A tela pode posicionar o conjunto,
+sem redefinir tipografia, moldura ou dimensões do botão.
 
-| Consumidor                                                       | `appearance`        | Ação da tela                                                           |
-| ---------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------- |
-| Posts, consulta inicial                                          | `outlined` (padrão) | Repetir a consulta atual.                                              |
-| Posts, carregar mais                                             | `outlined`          | Recuperar a página pendente e preservar a lista.                       |
-| Posts, categorias                                                | `text`              | Consultar as categorias e repetir a lista apenas se ela também falhou. |
-| [Artigo](../../src/app/pages/posts/post-detail/post-detail.html) | `centered`          | Consultar o artigo. Quando ele não existe, oferecer o link de retorno. |
-| [Sobre](../../src/app/pages/about/about.html)                    | `panel`             | Recarregar os ciclos do quebra-cabeça.                                 |
-| [Sanaka-loka](../../src/app/pages/sanakaverse/sanakaverse.html)  | `surface`           | Recarregar a coleção com a ação “Tentar reunir os volumes”.            |
+| Consumidor                                                       | Alinhamento | Ação da tela                                                           |
+| ---------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------- |
+| Posts, consulta inicial                                          | Esquerda    | Repetir a consulta atual.                                              |
+| Posts, carregar mais                                             | Esquerda    | Recuperar a página pendente e preservar a lista.                       |
+| Posts, categorias                                                | Esquerda    | Consultar as categorias e repetir a lista apenas se ela também falhou. |
+| [Artigo](../../src/app/pages/posts/post-detail/post-detail.html) | Centro      | Consultar o artigo. Quando ele não existe, oferecer o link de retorno. |
+| [Sobre](../../src/app/pages/about/about.html)                    | Esquerda    | Recarregar os ciclos do quebra-cabeça.                                 |
+| [Sanaka-loka](../../src/app/pages/sanakaverse/sanakaverse.html)  | Centro      | Recarregar a coleção com a ação “Tentar reunir os volumes”.            |
 
-Use o aviso quando a falha de leitura pede um botão próprio. A paginação de
-livros mantém o botão de carregar mais, seu foco e a relação `aria-controls`
-ao mudar de estado. O envio da Newsletter e a oferta de óbolos têm efeitos
-de escrita e regras próprias de confirmação.
+Use o componente quando a falha de leitura pede um alerta com botão próprio.
+As mesmas classes atendem estruturas que precisam manter seu contrato acessível.
+A paginação de livros preserva o botão e `aria-controls`. A
+[Newsletter](../../src/app/pages/posts/newsletter-signup/newsletter-signup.html)
+anuncia a disponibilidade como estado. O
+[portal REST](../../src/app/pages/matrix/rest-api/arcane-portal/arcane-portal.html)
+mantém o anúncio próprio e a ação fora da área circular. A
+[janela de óbolos](../../src/app/pages/posts/post-detail/sanaka-obolo-dialog/sanaka-obolo-dialog.html)
+mantém a descrição do diálogo. Tentar novamente consulta o contador. Somente a
+ação de oferta envia o óbolo.
+
+O [teste visual compartilhado](../../testing/retry-appearance.ts) verifica o
+padrão nos exemplos do Storybook e nos consumidores reais. Compare os avisos
+entre si ao alterar o componente, inclusive em telas estreitas.
 
 Confira a [recuperação e a troca de idioma](../../e2e/external-responses.spec.ts)
 e o [foco na lista e na paginação](../../e2e/posts-keyboard-focus.spec.ts) ao
 alterar esse contrato.
+
+### Migração dos estilos de retentativa
+
+| Regra anterior                                                                              | Regra vigente                                                                                                |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `RetryAppearance`, `appearance` e os seletores `data-appearance` da primeira versão         | `sanakaRetryNotice` aplica o padrão. Somente o alinhamento admite `sanaka-retry-notice--centered`.           |
+| `surface-action` e estilos locais do botão de nova tentativa, incluindo `newsletter__retry` | `sanaka-outlined-button` usa o desenho original de Sanaka-loka. A mensagem usa `sanaka-retry-message`.       |
+| `about-feedback--error` e `sanakaverse-feedback--error`                                     | O papel acessível `alert` identifica o aviso. O estado vazio continua com `status`.                          |
+| `text-action` e `centered-action`                                                           | Limpar filtros e voltar à lista após um artigo ausente continuam locais. São ações distintas da retentativa. |
+
+As classes de layout de cada página continuam responsáveis por largura, posição na
+grade e espaço externo. Aplique o padrão ao controle de repetir a leitura.
+Enviar uma inscrição, ofertar um óbolo e abrir uma nova busca mantêm seus
+controles próprios.
 
 ## Catálogo interativo
 

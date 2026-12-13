@@ -47,9 +47,19 @@ Cada tela mantém a decisão de qual leitura repetir. O
 [guia de arquitetura de Posts](architecture/design-system.md#posts-como-referência-de-arquitetura)
 liga essas decisões à página, à store de rota e ao serviço de dados.
 O Storybook demonstra os seis casos em **Avisos > Retentativa**.
-Em Chromium a comparação com `fe8f092` em 320 e 1440 px preservou dimensões,
-tipografia e cores nos seis avisos, em repouso e com foco. Passaram 39 cenários
-locais de navegador e 10 do catálogo. A PR registra o resultado do CI.
+Na [PR #139](https://github.com/brublurryface/sanaka/pull/139), a revisão
+de `5ee11d2` identificou cinco apresentações para a mesma ação. A comparação
+anterior verificou cada tela com sua versão antiga e preservou a inconsistência.
+A autora escolheu o visual de Sanaka-loka para todos os avisos. Apenas Artigo e
+Sanaka-loka centralizam a mensagem e o botão. O teste verifica a mesma regra
+no catálogo e nas páginas. Em 320 e 1440 px, os seis avisos usam Inter de
+16 px e botões com cerca de 52 px de altura. A PR registra a árvore e o CI.
+A conferência de consumidores encontrou candidatos anteriores à PR sem
+referência direta nos templates ou scripts. Na próxima revisão de estilos da
+#113, conferir `sanaka-atmosphere-hero--compact`, `--sanaka-atmosphere-image-opacity`,
+`token-template` e os tokens de paleta `--sanaka-fire-deep`, `--sanaka-jewel-blue`,
+`--sanaka-jewel-purple` e `--sanaka-samvit-mustard`. Antes de remover qualquer um,
+verificar geração dinâmica, consumidores externos e o contrato da paleta.
 A próxima adoção prevista é um exemplo de portabilidade com tema e dados fictícios.
 
 ## Histórico dos controles

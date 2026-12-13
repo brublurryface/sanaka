@@ -6,8 +6,7 @@
     @case ('error') {
       <div
         sanakaRetryNotice
-        class="post-detail__feedback"
-        appearance="centered"
+        class="post-detail__feedback sanaka-retry-notice--centered"
         [message]="'posts.detail.error' | transloco"
         [actionLabel]="'common.actions.retry' | transloco"
         (retryRequested)="retry()"

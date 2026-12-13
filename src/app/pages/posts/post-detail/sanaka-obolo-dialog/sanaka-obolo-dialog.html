@@ -63,7 +63,11 @@
         </p>
       }
 
-      <p id="obolo-dialog-status" class="obolo-dialog__status" aria-live="polite">
+      <p
+        id="obolo-dialog-status"
+        [class]="status() === 'load-error' ? 'sanaka-retry-message' : 'obolo-dialog__status'"
+        aria-live="polite"
+      >
         @switch (status()) {
           @case ('loading') {
             {{ 'posts.detail.obolo.loading' | transloco }}
@@ -87,7 +91,7 @@
       </p>
 
       @if (status() === 'load-error') {
-        <button class="obolo-dialog__primary" type="button" (click)="retryRequested.emit()">
+        <button class="sanaka-outlined-button" type="button" (click)="retryRequested.emit()">
           {{ 'common.actions.retry' | transloco }}
         </button>
       } @else {

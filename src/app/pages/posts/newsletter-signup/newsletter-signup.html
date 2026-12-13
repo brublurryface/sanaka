@@ -9,8 +9,8 @@
     @if (status() === 'checking') {
       <p class="newsletter__feedback" role="status">{{ 'newsletter.checking' | transloco }}</p>
     } @else if (status() === 'unavailable') {
-      <p class="newsletter__feedback" role="status">{{ 'newsletter.unavailable' | transloco }}</p>
-      <button class="newsletter__retry" type="button" (click)="checkAvailability()">
+      <p class="sanaka-retry-message" role="status">{{ 'newsletter.unavailable' | transloco }}</p>
+      <button class="sanaka-outlined-button" type="button" (click)="checkAvailability()">
         {{ 'common.actions.retry' | transloco }}
       </button>
     } @else if (status() === 'pending-confirmation') {
