@@ -1,43 +1,23 @@
 <div>
   <section
-    class="rest-hero sanaka-atmosphere-hero sanaka-atmosphere-hero--cinematic"
+    sanakaEditorialHero
+    class="rest-hero"
     aria-labelledby="rest-title"
+    [image]="{
+      src: '/images/matrix/rest-api/rest-api-atmosphere-desktop.webp',
+      width: 1983,
+      height: 793,
+      alt: 'matrix.rest.header.imageAlt' | transloco,
+    }"
   >
-    <img
-      class="sanaka-atmosphere-hero__image"
-      src="/images/matrix/rest-api/rest-api-atmosphere-desktop.webp"
-      width="1983"
-      height="793"
-      fetchpriority="high"
-      decoding="async"
-      [alt]="'matrix.rest.header.imageAlt' | transloco"
-    />
-    <div class="sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
-
-    <div class="rest-shell rest-hero__content sanaka-atmosphere-shell">
-      <a class="rest-hero__back" routerLink="/matrix">
-        <span aria-hidden="true">←</span>
-        {{ 'common.matrix.backToCatalog' | transloco }}
-      </a>
-
-      <p class="sanaka-editorial-label sanaka-atmosphere-copy-shadow">
-        {{ 'matrix.rest.header.eyebrow' | transloco }}
-      </p>
-
-      <h1 id="rest-title">
-        <span>{{ 'matrix.rest.header.title.line1' | transloco }}</span>
-        {{ 'matrix.rest.header.title.line2' | transloco }}
-      </h1>
-
-      <p class="rest-hero__intro sanaka-atmosphere-copy-shadow">
-        {{ 'matrix.rest.header.intro' | transloco }}
-      </p>
-
-      <a class="rest-hero__action" routerLink="/matrix/rest-api" fragment="rest-exhibit">
-        {{ 'matrix.rest.header.action' | transloco }}
-        <span aria-hidden="true">↓</span>
-      </a>
-    </div>
+    <div
+      sanakaExperimentIntro
+      class="rest-shell matrix-hero--compact"
+      prefix="matrix.rest.header"
+      titleId="rest-title"
+      route="/matrix/rest-api"
+      fragment="rest-exhibit"
+    ></div>
   </section>
 
   <section id="rest-exhibit" class="rest-exhibit" aria-labelledby="rest-exhibit-title">

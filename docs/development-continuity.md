@@ -8,6 +8,9 @@ publicado antes de retomar, pois este arquivo é um registro de validação loca
 
 ## Última entrega integrada
 
+A [PR #139](https://github.com/brublurryface/sanaka/pull/139) foi integrada em
+`4a0d07a`. Os avisos de retentativa usam o mesmo componente e dois alinhamentos.
+
 A [PR #138](https://github.com/brublurryface/sanaka/pull/138) foi integrada em
 `dc10129`. O rótulo `sanaka-editorial-label` reúne a tipografia editorial da
 [#113](https://github.com/brublurryface/sanaka/issues/113). Site e Storybook
@@ -40,6 +43,22 @@ a rolagem nos dois sentidos e que a capa aparece atrás dos controles. Ela infor
 ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531`.
 
 ## Entrega ativa
+
+A branch `refactor/editorial-hero` parte de `4a0d07a`. O cabeçalho editorial
+compartilha arte, prioridade e véu em sete páginas e no quadro de quatro
+estudos. Componentes e REST compartilham a introdução e a navegação.
+Confira os dois estados em **Editorial > Cabeçalho** no Storybook.
+O teste `e2e/editorial-hero.spec.ts` percorre as onze rotas.
+
+Após a integração, revisar em entregas separadas, nesta ordem:
+
+1. Contadores, estados vazios e tipografia secundária.
+2. Contratos de formulário, incluindo o limite de 254 caracteres do e-mail.
+3. Validação da paginação do WordPress.
+4. Sete estilos candidatos a remoção, confirmando usos dinâmicos e responsivos.
+5. Portabilidade do sistema visual com um tema fictício.
+
+## Histórico dos avisos
 
 A branch `refactor/shared-retry-notice` parte de `dc10129`. O componente
 `sanakaRetryNotice` reúne seis avisos de Posts, artigo, Sobre e Sanaka-loka.

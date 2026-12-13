@@ -1,26 +1,22 @@
 <div class="matrix-study">
+  @let artwork = study().desktopImage;
   <section
-    class="sanaka-atmosphere-hero sanaka-atmosphere-hero--cinematic study-hero"
-    [class.study-hero--neutral]="!study().desktopImage"
+    sanakaEditorialHero
+    class="study-hero"
+    [class.study-hero--neutral]="!artwork"
     aria-labelledby="study-title"
+    [image]="
+      artwork
+        ? {
+            src: artwork,
+            mobileSrc: study().mobileImage,
+            width: 2400,
+            height: 1000,
+            alt: translationKey() + '.imageAlt' | transloco,
+          }
+        : null
+    "
   >
-    @if (study().desktopImage; as image) {
-      <picture>
-        @if (study().mobileImage; as mobileImage) {
-          <source media="(max-width: 700px)" [srcset]="mobileImage" />
-        }
-        <img
-          class="sanaka-atmosphere-hero__image"
-          [src]="image"
-          width="2400"
-          height="1000"
-          fetchpriority="high"
-          decoding="async"
-          [alt]="translationKey() + '.imageAlt' | transloco"
-        />
-      </picture>
-    }
-    <div class="sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
     <div class="sanaka-atmosphere-shell">
       <a class="study-back" routerLink="/matrix"
         >← {{ 'common.matrix.backToCatalog' | transloco }}</a

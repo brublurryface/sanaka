@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialHero } from '../../../shared/editorial-hero/editorial-hero';
 import { MATRIX_EXPERIMENTS } from '../matrix-experiments';
 
 @Component({
   selector: 'app-matrix-catalog',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [EditorialHero, RouterLink, TranslocoPipe],
   templateUrl: './matrix-catalog.html',
   styleUrl: './matrix-catalog.scss',
 })

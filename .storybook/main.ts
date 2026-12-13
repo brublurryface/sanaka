@@ -2,7 +2,10 @@ import type { StorybookConfig } from '@storybook/angular-vite';
 
 const config: StorybookConfig = {
   stories: ['../storybook/**/*.stories.ts'],
-  staticDirs: [{ from: '../public/fonts/licenses', to: '/fonts/licenses' }],
+  staticDirs: [
+    { from: '../public/images/matrix/components', to: '/images/matrix/components' },
+    { from: '../public/fonts/licenses', to: '/fonts/licenses' },
+  ],
   addons: ['@storybook/addon-docs'],
   core: { disableTelemetry: true },
   framework: {

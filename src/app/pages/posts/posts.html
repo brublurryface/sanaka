@@ -4,20 +4,16 @@
 
 <div class="posts-page">
   <header
-    class="posts-header sanaka-atmosphere-hero sanaka-atmosphere-hero--cinematic"
+    sanakaEditorialHero
+    class="posts-header"
     aria-labelledby="posts-title"
+    [image]="{
+      src: '/images/posts/posts-atmosphere-desktop.webp',
+      width: 1941,
+      height: 810,
+      alt: 'posts.header.imageAlt' | transloco,
+    }"
   >
-    <img
-      class="posts-header__image sanaka-atmosphere-hero__image"
-      src="/images/posts/posts-atmosphere-desktop.webp"
-      width="1941"
-      height="810"
-      fetchpriority="high"
-      decoding="async"
-      [alt]="'posts.header.imageAlt' | transloco"
-    />
-    <div class="posts-header__veil sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
-
     <div class="posts-header__content sanaka-atmosphere-shell">
       <p class="posts-header__eyebrow sanaka-editorial-label sanaka-atmosphere-copy-shadow">
         {{ 'posts.header.eyebrow' | transloco }}

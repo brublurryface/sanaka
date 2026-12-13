@@ -12,6 +12,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/rout
 import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 
 import { LoadingIndicator } from '../../shared/loading-indicator/loading-indicator';
@@ -23,6 +24,7 @@ import { PostsStore, PostsViewMode } from './posts.store';
 
 @Component({
   imports: [
+    EditorialHero,
     ReactiveFormsModule,
     MatSelect,
     MatOption,

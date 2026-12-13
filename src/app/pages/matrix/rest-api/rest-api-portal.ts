@@ -1,8 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialHero } from '../../../shared/editorial-hero/editorial-hero';
+import { ExperimentIntro } from '../experiment-intro/experiment-intro';
 import { catchError, map, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
 
 import { NASA_IMAGE_PRESETS } from './nasa-image-presets';
@@ -19,7 +20,14 @@ type SearchOutcome =
 
 @Component({
   selector: 'app-rest-api-portal',
-  imports: [RouterLink, TranslocoPipe, ArcanePortal, RestCodeExplorer, RestRequestInspector],
+  imports: [
+    EditorialHero,
+    ExperimentIntro,
+    TranslocoPipe,
+    ArcanePortal,
+    RestCodeExplorer,
+    RestRequestInspector,
+  ],
   templateUrl: './rest-api-portal.html',
   styleUrl: './rest-api-portal.scss',
 })

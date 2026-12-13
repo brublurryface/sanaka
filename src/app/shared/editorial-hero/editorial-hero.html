@@ -1,0 +1,18 @@
+@if (image(); as art) {
+  <picture>
+    @if (art.mobileSrc) {
+      <source media="(max-width: 700px)" [srcset]="art.mobileSrc" />
+    }
+    <img
+      class="sanaka-atmosphere-hero__image"
+      [src]="art.src"
+      [width]="art.width"
+      [height]="art.height"
+      fetchpriority="high"
+      decoding="async"
+      [alt]="art.alt"
+    />
+  </picture>
+}
+<div class="sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
+<ng-content />

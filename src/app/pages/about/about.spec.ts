@@ -111,7 +111,7 @@ describe('About', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     const heroClasses = compiled.querySelector('.about-hero')?.classList;
-    const heroImage = compiled.querySelector<HTMLImageElement>('.about-hero__image');
+    const heroImage = compiled.querySelector<HTMLImageElement>('.sanaka-atmosphere-hero__image');
     const puzzleImage = compiled.querySelector('.about-puzzle__art image');
 
     expect(heroClasses?.contains('sanaka-atmosphere-hero')).toBe(true);
@@ -121,7 +121,7 @@ describe('About', () => {
     expect(heroImage?.getAttribute('width')).toBe('1942');
     expect(heroImage?.getAttribute('height')).toBe('809');
     expect(heroImage?.getAttribute('alt')).toContain('dragões de sombra');
-    expect(compiled.querySelector('.about-hero__veil')).not.toBeNull();
+    expect(compiled.querySelector('.sanaka-atmosphere-hero__veil')).not.toBeNull();
     expect(compiled.querySelectorAll('.about-hero h1 span')).toHaveLength(2);
     expect(compiled.querySelectorAll('.about-section-heading h2 span')).toHaveLength(2);
     expect(compiled.querySelectorAll('.about-puzzle__piece')).toHaveLength(9);
