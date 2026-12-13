@@ -233,10 +233,13 @@ de exibição em `invalid`. Ligue `aria-invalid` a `invalid()` e
 `descriptionId` pode indicar uma descrição que precisa continuar associada
 ao campo em ambos os estados. A tela mantém a validação e o envio.
 
-Em **Avisos > Retentativa**, os [seis exemplos](../../storybook/retry-notice.stories.ts)
-mostram as mensagens e as ações das telas. Use Tab para chegar ao botão e
-Enter ou Espaço para acioná-lo. O contador do exemplo deve avançar uma vez
-por ação, sem acesso ao WordPress.
+Em **Avisos > Retentativa**, os [dois exemplos](../../storybook/retry-notice.stories.ts)
+mostram os alinhamentos **Padrão** e **Centralizado**. Edite `message` e
+`actionLabel` em Controls. Use Tab para chegar ao botão e Enter ou Espaço
+para acionar uma tentativa. O contador é um recurso de demonstração local.
+Como informação de apoio, usa `--sanaka-type-interface-meta-size`, o mesmo
+tamanho do indicador de trecho no explorador da Matrix. As páginas recebem
+apenas a mensagem e a ação.
 
 O [exemplo Angular](../../storybook/select.stories.ts) usa `MatSelect`,
 `MatOption` e o [Sass da aplicação](../../src/styles.scss). O catálogo pode

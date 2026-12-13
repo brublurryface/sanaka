@@ -46,7 +46,11 @@ A branch `refactor/shared-retry-notice` parte de `dc10129`. O componente
 Cada tela mantém a decisão de qual leitura repetir. O
 [guia de arquitetura de Posts](architecture/design-system.md#posts-como-referência-de-arquitetura)
 liga essas decisões à página, à store de rota e ao serviço de dados.
-O Storybook demonstra os seis casos em **Avisos > Retentativa**.
+O Storybook demonstra os dois alinhamentos em **Avisos > Retentativa**.
+A revisão de `07f39b5` eliminou quatro exemplos que variavam só no conteúdo.
+Os seis fluxos permanecem nos testes da aplicação. O AGENTS.md registra
+a revisão de reutilização antes da implementação e da publicação.
+
 Na [PR #139](https://github.com/brublurryface/sanaka/pull/139), a revisão
 de `5ee11d2` identificou cinco apresentações para a mesma ação. A comparação
 anterior verificou cada tela com sua versão antiga e preservou a inconsistência.

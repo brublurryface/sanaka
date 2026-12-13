@@ -53,6 +53,14 @@ de branches dependem de autorização específica da autora.
 
 ## Arquitetura e reutilização
 
+- Antes de implementar, identifique o contrato comum, as diferenças que precisam
+  existir e os critérios de aceite. Antes de publicar, confronte a solução com
+  esses critérios e compare os consumidores entre si. Revise o que ficou sem
+  uso ou redundante após cada mudança de direção.
+- No Storybook, crie exemplos por estado, comportamento ou variação visual
+  relevante. Use Controls para diferenças apenas de texto ou dados. Mantenha
+  um caso específico quando o conteúdo impuser um risco verificável, como
+  quebra de linha. Cubra os fluxos de cada página nos testes da aplicação.
 - Procure implementações equivalentes e seus consumidores, inclusive com nomes
   diferentes, antes de criar componentes, classes, diretivas, pipes ou estilos.
   Ao mudar a aparência de um estado, procure controles pela função e pelo
