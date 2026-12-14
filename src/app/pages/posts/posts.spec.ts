@@ -304,7 +304,7 @@ describe('Posts', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     const hero = compiled.querySelector<HTMLElement>('.posts-header');
-    const image = hero?.querySelector<HTMLImageElement>('.posts-header__image');
+    const image = hero?.querySelector<HTMLImageElement>('.sanaka-atmosphere-hero__image');
 
     expect(hero?.classList.contains('sanaka-atmosphere-hero--cinematic')).toBe(true);
     expect(image?.getAttribute('src')).toBe('/images/posts/posts-atmosphere-desktop.webp');

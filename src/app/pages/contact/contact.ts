@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { isUnconfirmedFormError } from '../../core/http/form-response';
 import { FormField } from '../../shared/form-field/form-field';
 
@@ -14,7 +15,7 @@ type ContactStatus = 'idle' | 'sending' | 'success' | 'rate-limited' | 'unconfir
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, TranslocoPipe, FormField],
+  imports: [EditorialHero, ReactiveFormsModule, TranslocoPipe, FormField],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

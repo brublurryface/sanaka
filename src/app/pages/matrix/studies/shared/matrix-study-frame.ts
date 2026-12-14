@@ -7,6 +7,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialHero } from '../../../../shared/editorial-hero/editorial-hero';
 import { CodeExplorerController } from '../../code-explorer.controller';
 import { MATRIX_EXPERIMENTS } from '../../matrix-experiments';
 import { StudyCheck } from './study-checks';
@@ -17,7 +18,7 @@ import { StudySourceCode } from './study-source-code';
 @Component({
   selector: 'app-matrix-study-frame',
   host: { class: 'matrix-study-host' },
-  imports: [RouterLink, TranslocoPipe, StudySourceCode],
+  imports: [EditorialHero, RouterLink, TranslocoPipe, StudySourceCode],
   templateUrl: './matrix-study-frame.html',
 })
 export class MatrixStudyFrame extends CodeExplorerController<StudySource> {

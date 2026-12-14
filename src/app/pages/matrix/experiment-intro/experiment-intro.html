@@ -1,0 +1,22 @@
+<a class="matrix-hero__back" routerLink="/matrix">
+  <span aria-hidden="true">←</span>
+  {{ 'common.matrix.backToCatalog' | transloco }}
+</a>
+
+<p class="sanaka-editorial-label sanaka-atmosphere-copy-shadow">
+  {{ prefix() + '.eyebrow' | transloco }}
+</p>
+
+<h1 [id]="titleId()">
+  <span>{{ prefix() + '.title.line1' | transloco }}</span>
+  {{ prefix() + '.title.line2' | transloco }}
+</h1>
+
+<p class="matrix-hero__intro sanaka-atmosphere-copy-shadow">
+  {{ prefix() + '.intro' | transloco }}
+</p>
+
+<a class="matrix-hero__action" [routerLink]="route()" [fragment]="fragment()">
+  {{ prefix() + '.action' | transloco }}
+  <span aria-hidden="true">↓</span>
+</a>

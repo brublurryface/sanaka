@@ -3,20 +3,16 @@
 
   <div class="sanakaverse__content">
     <header
-      class="sanakaverse-hero sanaka-atmosphere-hero sanaka-atmosphere-hero--cinematic"
+      sanakaEditorialHero
+      class="sanakaverse-hero"
       aria-labelledby="sanakaverse-title"
+      [image]="{
+        src: '/images/sanakaverse/sanakaverse-atmosphere-desktop.webp',
+        width: 1774,
+        height: 887,
+        alt: 'sanakaverse.hero.imageAlt' | transloco,
+      }"
     >
-      <img
-        class="sanaka-atmosphere-hero__image"
-        src="/images/sanakaverse/sanakaverse-atmosphere-desktop.webp"
-        width="1774"
-        height="887"
-        fetchpriority="high"
-        decoding="async"
-        [alt]="'sanakaverse.hero.imageAlt' | transloco"
-      />
-      <div class="sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
-
       <div class="sanakaverse-hero__content sanaka-atmosphere-shell">
         <p class="sanaka-editorial-label sanaka-atmosphere-copy-shadow">
           {{ 'sanakaverse.hero.eyebrow' | transloco }}

@@ -95,7 +95,7 @@ describe('Contact', () => {
 
   it('should present the approved atmosphere and the three active social profiles', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    const image = compiled.querySelector<HTMLImageElement>('.contact-hero__image');
+    const image = compiled.querySelector<HTMLImageElement>('.sanaka-atmosphere-hero__image');
     const socialLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.contact-social'));
 
     expect(image?.getAttribute('src')).toBe('/images/contact/contact-atmosphere-desktop.webp');

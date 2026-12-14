@@ -1,18 +1,14 @@
 <section
-  class="about-hero sanaka-atmosphere-hero sanaka-atmosphere-hero--cinematic"
+  sanakaEditorialHero
+  class="about-hero"
   aria-labelledby="about-title"
+  [image]="{
+    src: '/images/about/about-atmosphere-desktop.webp',
+    width: 1942,
+    height: 809,
+    alt: 'about.hero.imageAlt' | transloco,
+  }"
 >
-  <img
-    class="about-hero__image sanaka-atmosphere-hero__image"
-    src="/images/about/about-atmosphere-desktop.webp"
-    width="1942"
-    height="809"
-    fetchpriority="high"
-    decoding="async"
-    [alt]="'about.hero.imageAlt' | transloco"
-  />
-  <div class="about-hero__veil sanaka-atmosphere-hero__veil" aria-hidden="true"></div>
-
   <div class="about-hero__content sanaka-atmosphere-shell">
     <p class="sanaka-editorial-label sanaka-atmosphere-copy-shadow">
       {{ 'about.hero.eyebrow' | transloco }}

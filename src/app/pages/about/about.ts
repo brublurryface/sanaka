@@ -2,6 +2,7 @@ import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { finalize } from 'rxjs';
 
 import { PageLoading } from '../../shared/loading-indicator/page-loading';
@@ -13,7 +14,15 @@ import { AboutCyclePost, AboutCyclesService } from './data-access/about-cycles.s
 
 @Component({
   selector: 'app-about',
-  imports: [RouterLink, TranslocoPipe, AboutPuzzleArt, AboutPuzzleMobile, PageLoading, RetryNotice],
+  imports: [
+    EditorialHero,
+    RouterLink,
+    TranslocoPipe,
+    AboutPuzzleArt,
+    AboutPuzzleMobile,
+    PageLoading,
+    RetryNotice,
+  ],
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })

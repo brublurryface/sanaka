@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
+import { ExperimentIntro } from './experiment-intro/experiment-intro';
 
 import { MatrixCodeCarousel } from './code-carousel/code-carousel';
 import { MatrixFlowGuide } from './flow-guide/flow-guide';
@@ -13,7 +14,14 @@ interface MatrixStep {
 
 @Component({
   selector: 'app-matrix',
-  imports: [RouterLink, TranslocoPipe, MatrixCodeCarousel, MatrixFlowGuide, MatrixMessageNode],
+  imports: [
+    EditorialHero,
+    ExperimentIntro,
+    TranslocoPipe,
+    MatrixCodeCarousel,
+    MatrixFlowGuide,
+    MatrixMessageNode,
+  ],
   templateUrl: './matrix.html',
   styleUrl: './matrix.scss',
 })
