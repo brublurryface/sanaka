@@ -184,6 +184,26 @@ html {
   padding-bottom: clamp(4rem, 7vw, 6rem);
 }
 
+// A constelação ocupa uma linha própria para manter todos os personagens visíveis.
+.sanaka-atmosphere-hero--default,
+.sanaka-atmosphere-hero--compact {
+  min-height: auto;
+}
+
+.sanaka-atmosphere-hero--default .sanaka-atmosphere-hero__image {
+  position: static;
+  width: min(100%, 2168px);
+  height: auto;
+  justify-self: center;
+  object-fit: contain;
+  mask-image: linear-gradient(transparent, black 6%, black 95%, transparent);
+}
+
+.sanaka-atmosphere-hero--default .sanaka-atmosphere-shell,
+.sanaka-atmosphere-hero--compact .sanaka-atmosphere-shell {
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+}
+
 .sanaka-title-accent {
   color: var(--sanaka-gold-soft);
 }
@@ -241,10 +261,6 @@ html {
     --sanaka-atmosphere-image-opacity: 0.58;
     --sanaka-atmosphere-image-position: 68% center;
     --sanaka-atmosphere-min-height: 28rem;
-  }
-
-  .sanaka-atmosphere-hero--compact {
-    --sanaka-atmosphere-min-height: 22rem;
   }
 
   .sanaka-atmosphere-hero--cinematic {

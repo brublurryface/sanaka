@@ -1,12 +1,15 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 13/12/2026, horário de São Paulo.
+Última conferência técnica: 15/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
 ## Última entrega integrada
+
+A [PR #140](https://github.com/brublurryface/sanaka/pull/140) foi integrada em
+`dc498a8`. O cabeçalho editorial atende onze rotas.
 
 A [PR #139](https://github.com/brublurryface/sanaka/pull/139) foi integrada em
 `4a0d07a`. Os avisos de retentativa usam o mesmo componente e dois alinhamentos.
@@ -44,13 +47,22 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 ## Entrega ativa
 
+A branch `feat/editorial-hero-fallback` parte de `dc498a8`. O cabeçalho usa
+a constelação aprovada quando falta arte própria. A versão compacta é explícita.
+Confira os três estados em **Editorial > Cabeçalho**, inclusive a documentação
+com um exemplo de cada. Os estudos delegam a escolha ao componente compartilhado.
+
+## Histórico do cabeçalho
+
 A branch `refactor/editorial-hero` parte de `4a0d07a`. O cabeçalho editorial
 compartilha arte, prioridade e véu em sete páginas e no quadro de quatro
 estudos. Componentes e REST compartilham a introdução e a navegação.
-Confira os dois estados em **Editorial > Cabeçalho** no Storybook.
+Na entrega inicial havia dois estados em **Editorial > Cabeçalho** no Storybook.
 O teste `e2e/editorial-hero.spec.ts` percorre as onze rotas.
 
-Após a integração, revisar em entregas separadas, nesta ordem:
+## Próximas entregas
+
+Revisar em entregas separadas, nesta ordem:
 
 1. Contadores, estados vazios e tipografia secundária.
 2. Contratos de formulário, incluindo o limite de 254 caracteres do e-mail.

@@ -12,20 +12,25 @@ let nextExampleId = 0;
   template: `
     <section
       sanakaEditorialHero
-      [image]="illustrated() ? artwork : null"
+      [image]="variant() === 'default' ? null : artwork"
+      [compact]="variant() === 'compact'"
       [attr.aria-labelledby]="titleId"
     >
       <div class="sanaka-atmosphere-shell">
         <p class="sanaka-editorial-label">Matrix</p>
         <h1 [id]="titleId">{{ heading() }}</h1>
+        <p class="intro">{{ intro() }}</p>
+        <a href="https://sanaka.com.br/matrix">Explorar a Matrix</a>
       </div>
     </section>
   `,
+  styleUrl: './editorial-hero.scss',
 })
 class EditorialHeroExample {
   protected readonly titleId = 'editorial-title-' + ++nextExampleId;
   readonly heading = input.required<string>();
-  readonly illustrated = input.required<boolean>();
+  readonly intro = input.required<string>();
+  readonly variant = input.required<'default' | 'illustrated' | 'compact'>();
   protected readonly artwork = {
     src: '/images/matrix/components/components-atmosphere-desktop.webp',
     width: 1942,
@@ -38,18 +43,15 @@ const meta: Meta<EditorialHeroExample> = {
   id: 'editorial-cabecalho',
   title: 'Editorial/Cabeçalho',
   component: EditorialHeroExample,
-  tags: ['autodocs'],
-  args: { heading: 'Estudos de componentes', illustrated: true },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'Use sanakaEditorialHero em header ou section. A página associa o título por aria-labelledby e fornece a arte com dimensões e alternativa textual. A arte deste exemplo é decorativa. mobileSrc permite outra composição até 700 px. Passe null para omitir a arte.',
-      },
-    },
+  parameters: { layout: 'fullscreen' },
+  args: {
+    heading: 'Estudos de componentes',
+    intro: 'Explore como os componentes de Sanaka compartilham dados e respondem às suas ações.',
+    variant: 'default',
   },
 };
 export default meta;
 type Story = StoryObj<EditorialHeroExample>;
-export const Illustrated: Story = { name: 'Com arte' };
-export const Neutral: Story = { name: 'Sem arte', args: { illustrated: false } };
+export const Default: Story = { name: 'Arte padrão' };
+export const Illustrated: Story = { name: 'Arte personalizada', args: { variant: 'illustrated' } };
+export const Compact: Story = { name: 'Compacto', args: { variant: 'compact' } };

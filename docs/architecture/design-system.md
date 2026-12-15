@@ -117,8 +117,11 @@ Outros padrões com consumidores identificados:
 Use `sanakaEditorialHero` no próprio `header` ou `section`. A página associa
 `aria-labelledby` ao título projetado e fornece `image` com URL, dimensões e
 alternativa traduzida. O componente define o carregamento prioritário, o véu e a
-fonte opcional para telas até 700 px. Passe `null` quando o estudo não tiver arte.
-O Storybook apresenta as duas composições em **Editorial > Cabeçalho**.
+fonte opcional para telas até 700 px. Quando `image` é omitido ou recebe `null`,
+a constelação decorativa ocupa uma linha própria acima do conteúdo para exibir
+os 13 personagens em qualquer largura. A opção `[compact]="true"` tem prioridade
+sobre a imagem e exibe apenas o conteúdo. O Storybook demonstra cada composição
+uma vez em **Editorial > Cabeçalho**.
 
 Só Componentes e REST usam [ExperimentIntro](../../src/app/pages/matrix/experiment-intro/experiment-intro.ts).
 As páginas definem o prefixo de tradução, o identificador do título, a rota e o

@@ -14,12 +14,6 @@
   --matrix-node-glow-position: 100% 0%;
   --matrix-node-glow: rgba(47, 77, 168, 0.12);
 
-  .study-hero--neutral {
-    background:
-      radial-gradient(ellipse at 80% 35%, rgba(47, 77, 168, 0.16), transparent 55%),
-      var(--sanaka-bg);
-  }
-
   h1 {
     max-width: 42rem;
     margin: 1.2rem 0 0;
