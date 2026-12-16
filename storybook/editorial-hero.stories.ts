@@ -1,5 +1,11 @@
+import { provideLocationMocks } from '@angular/common/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { provideRouter } from '@angular/router';
+import { provideTransloco } from '@jsverse/transloco';
+import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular-vite';
+import { translocoConfig } from '../src/app/core/i18n/transloco.config';
+import { ExperimentIntro } from '../src/app/pages/matrix/experiment-intro/experiment-intro';
 
 import { EditorialHero } from '../src/app/shared/editorial-hero/editorial-hero';
 
@@ -7,7 +13,7 @@ let nextExampleId = 0;
 
 @Component({
   selector: 'app-editorial-hero-example',
-  imports: [EditorialHero],
+  imports: [EditorialHero, ExperimentIntro],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -16,20 +22,18 @@ let nextExampleId = 0;
       [compact]="variant() === 'compact'"
       [attr.aria-labelledby]="titleId"
     >
-      <div class="sanaka-atmosphere-shell">
-        <p class="sanaka-editorial-label">Matrix</p>
-        <h1 [id]="titleId">{{ heading() }}</h1>
-        <p class="intro">{{ intro() }}</p>
-        <a href="https://sanaka.com.br/matrix">Explorar a Matrix</a>
-      </div>
+      <div
+        sanakaExperimentIntro
+        prefix="matrix.header"
+        [titleId]="titleId"
+        route="/matrix/components"
+        fragment="component-exhibit"
+      ></div>
     </section>
   `,
-  styleUrl: './editorial-hero.scss',
 })
 class EditorialHeroExample {
   protected readonly titleId = 'editorial-title-' + ++nextExampleId;
-  readonly heading = input.required<string>();
-  readonly intro = input.required<string>();
   readonly variant = input.required<'default' | 'illustrated' | 'compact'>();
   protected readonly artwork = {
     src: '/images/matrix/components/components-atmosphere-desktop.webp',
@@ -43,10 +47,19 @@ const meta: Meta<EditorialHeroExample> = {
   id: 'editorial-cabecalho',
   title: 'Editorial/Cabeçalho',
   component: EditorialHeroExample,
-  parameters: { layout: 'fullscreen' },
+  decorators: [
+    applicationConfig({
+      providers: [
+        provideHttpClient(),
+        provideTransloco(translocoConfig),
+        provideRouter([{ path: '**', children: [] }]),
+        provideLocationMocks(),
+      ],
+    }),
+  ],
+  parameters: { layout: 'fullscreen', controls: { include: ['variant'] } },
+  argTypes: { variant: { control: 'select', options: ['default', 'illustrated', 'compact'] } },
   args: {
-    heading: 'Estudos de componentes',
-    intro: 'Explore como os componentes de Sanaka compartilham dados e respondem às suas ações.',
     variant: 'default',
   },
 };

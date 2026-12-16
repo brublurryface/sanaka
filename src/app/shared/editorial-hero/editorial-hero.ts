@@ -20,8 +20,7 @@ const defaultArtwork: EditorialArtwork = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'sanaka-atmosphere-hero',
-    '[class.sanaka-atmosphere-hero--cinematic]': "variant() === 'cinematic'",
-    '[class.sanaka-atmosphere-hero--default]': "variant() === 'default'",
+    '[class.sanaka-atmosphere-hero--cinematic]': '!compact()',
     '[class.sanaka-atmosphere-hero--compact]': 'compact()',
   },
   templateUrl: './editorial-hero.html',
@@ -30,10 +29,6 @@ const defaultArtwork: EditorialArtwork = {
 export class EditorialHero {
   readonly image = input<EditorialArtwork | null>(null);
   readonly compact = input(false);
-  protected readonly variant = computed(() => {
-    if (this.compact()) return 'compact';
-    return this.image() ? 'cinematic' : 'default';
-  });
   protected readonly artwork = computed(() =>
     this.compact() ? null : (this.image() ?? defaultArtwork),
   );

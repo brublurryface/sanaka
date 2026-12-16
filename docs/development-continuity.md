@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 15/12/2026, horário de São Paulo.
+Última conferência técnica: 16/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -48,7 +48,9 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 ## Entrega ativa
 
 A branch `feat/editorial-hero-fallback` parte de `dc498a8`. O cabeçalho usa
-a constelação aprovada quando falta arte própria. A versão compacta é explícita.
+a constelação aprovada quando falta arte própria. As duas artes
+compartilham o mesmo fundo com véu e texto sobreposto. O Storybook reutiliza
+a introdução de Componentes. A versão compacta é explícita.
 Confira os três estados em **Editorial > Cabeçalho**, inclusive a documentação
 com um exemplo de cada. Os estudos delegam a escolha ao componente compartilhado.
 

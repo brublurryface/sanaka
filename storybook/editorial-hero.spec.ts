@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 for (const state of ['default', 'illustrated', 'compact']) {
   test('renders the ' + state + ' editorial hero', async ({ page }) => {
     await page.goto('/iframe.html?viewMode=story&id=editorial-cabecalho--' + state);
-    const hero = page.getByRole('region', { name: 'Estudos de componentes' });
+    const hero = page.getByRole('region', { name: 'Componentes em conversa' });
     await expect(hero).toBeVisible();
     const image = hero.locator('img');
     if (state === 'compact') {
@@ -14,26 +14,38 @@ for (const state of ['default', 'illustrated', 'compact']) {
     await expect
       .poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
-    if (state === 'default') {
-      await expect(image).toHaveAttribute('src', '/images/editorial/constellation.webp');
-      await expect(image).toHaveAttribute('alt', '');
-      await expect(image).toHaveCSS('object-fit', 'contain');
-      const art = await image.boundingBox();
-      const title = await hero.getByRole('heading').boundingBox();
-      expect(art!.y + art!.height).toBeLessThanOrEqual(title!.y);
-    } else {
-      await expect(image).toHaveCSS('object-fit', 'cover');
-      await expect(hero.locator('.sanaka-atmosphere-hero__veil')).toHaveCount(1);
-    }
+    await expect(image).toHaveAttribute(
+      'src',
+      state === 'default'
+        ? '/images/editorial/constellation.webp'
+        : '/images/matrix/components/components-atmosphere-desktop.webp',
+    );
+    await expect(image).toHaveCSS('object-fit', 'cover');
+    await expect(hero.locator('.sanaka-atmosphere-hero__veil')).toHaveCount(1);
+    expect(await image.boundingBox()).toEqual(await hero.boundingBox());
   });
 }
+
+test('keeps the Matrix introduction in place when artwork changes', async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 1605, height: 570 });
+  async function positions(state: string) {
+    await page.goto('/iframe.html?viewMode=story&id=editorial-cabecalho--' + state);
+    const hero = page.getByRole('region', { name: 'Componentes em conversa' });
+    await expect(hero.getByText('Iniciar circuito', { exact: false })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const items = hero.locator('a,p,h1');
+    await expect(items).toHaveCount(5);
+    return items.evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().toJSON()));
+  }
+  expect(await positions('default')).toEqual(await positions('illustrated'));
+});
+
 test('documents each hero once with distinct heading associations', async ({ page }) => {
   await page.goto('/iframe.html?viewMode=docs&id=editorial-cabecalho--docs');
   const heroes = page.locator('.sanaka-atmosphere-hero');
   await expect(heroes).toHaveCount(3);
-  for (const variant of ['default', 'cinematic', 'compact']) {
-    await expect(page.locator('.sanaka-atmosphere-hero--' + variant)).toHaveCount(1);
-  }
+  await expect(page.locator('.sanaka-atmosphere-hero--cinematic')).toHaveCount(2);
+  await expect(page.locator('.sanaka-atmosphere-hero--compact')).toHaveCount(1);
   const ids = await heroes.evaluateAll((items) =>
     items.map((el) => el.getAttribute('aria-labelledby')),
   );

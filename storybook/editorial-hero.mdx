@@ -9,10 +9,10 @@ Aplique `sanakaEditorialHero` a um `header` ou `section` e associe o título por
 
 ## Arte padrão
 
-Quando a página omite `image` ou passa `null`, a constelação decorativa aparece inteira acima do texto.
+Quando a página omite `image` ou passa `null`, a constelação decorativa fica ao fundo. O enquadramento varia com a tela. A posição do texto e o degradê são os mesmos da arte personalizada.
 
 <Canvas of={Hero.Default} />
-<Controls of={Hero.Default} />
+<Controls of={Hero.Default} include={['variant']} />
 
 ## Arte personalizada
 

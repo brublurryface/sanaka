@@ -101,7 +101,9 @@ describe('Matrix guided journeys in the Angular DOM', () => {
       expect(
         existsSync(join(process.cwd(), `public/images/matrix/${id}/${id}-atmosphere-desktop.webp`)),
       ).toBe(true);
-      expect(root.querySelector('.sanaka-atmosphere-hero--default')).toBeNull();
+      expect(
+        root.querySelector('.sanaka-atmosphere-hero--cinematic .sanaka-atmosphere-hero__veil'),
+      ).not.toBeNull();
 
       // A biblioteca continua disponível, mas não ocupa o primeiro contato.
       open(root, '#study-code .study-reference');
@@ -175,7 +177,9 @@ describe('Matrix guided journeys in the Angular DOM', () => {
       '/images/editorial/constellation.webp',
     );
     expect(root.querySelector('img')?.alt).toBe('');
-    expect(root.querySelector('.sanaka-atmosphere-hero--default')).not.toBeNull();
+    expect(
+      root.querySelector('.sanaka-atmosphere-hero--cinematic .sanaka-atmosphere-hero__veil'),
+    ).not.toBeNull();
   });
 
   it('keeps source examples containing HTML as literal, selectable text', () => {

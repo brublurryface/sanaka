@@ -118,8 +118,8 @@ Use `sanakaEditorialHero` no próprio `header` ou `section`. A página associa
 `aria-labelledby` ao título projetado e fornece `image` com URL, dimensões e
 alternativa traduzida. O componente define o carregamento prioritário, o véu e a
 fonte opcional para telas até 700 px. Quando `image` é omitido ou recebe `null`,
-a constelação decorativa ocupa uma linha própria acima do conteúdo para exibir
-os 13 personagens em qualquer largura. A opção `[compact]="true"` tem prioridade
+a constelação decorativa usa o mesmo enquadramento responsivo, véu e posição
+do texto da arte personalizada. A opção `[compact]="true"` tem prioridade
 sobre a imagem e exibe apenas o conteúdo. O Storybook demonstra cada composição
 uma vez em **Editorial > Cabeçalho**.
 
