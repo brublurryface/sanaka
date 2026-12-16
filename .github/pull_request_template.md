@@ -18,3 +18,8 @@ Explique como a regressão caracteriza a falha relatada e quais contratos as fix
 representam. Diferencie autorrevisão de revisão independente, warnings esperados de
 regressões e falta de evidência de ausência de falhas. Pendências fora do escopo devem
 ter destino e critério de conclusão na issue ou no plano existente.
+
+Quando a mudança afetar CI/CD, siga a seção “Revisão de CI/CD” do `AGENTS.md`.
+Justifique os gatilhos e o custo. Identifique a fonte das configurações compartilhadas
+e mostre como uma falha externa afeta cada job e o resultado obrigatório. Em caso de
+reexecução, registre a hipótese, o SHA e o resultado.

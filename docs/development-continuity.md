@@ -6,6 +6,14 @@ As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da 
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
+## Revisão de CI/CD de 16/12/2026
+
+A branch `docs/ci-review-guidelines` parte de `dc498a8` e altera apenas as orientações
+e o modelo de PR. Na [execução da PR #141](https://github.com/brublurryface/sanaka/actions/runs/49896322375),
+a obtenção da imagem do Node bloqueou capacidade e hidratação. A correção operacional
+continua pendente. Verificar em uma entrega própria que a hidratação roda mesmo com
+o registro indisponível e que a falta da medição obrigatória bloqueia a integração.
+
 ## Última entrega integrada
 
 A [PR #139](https://github.com/brublurryface/sanaka/pull/139) foi integrada em
