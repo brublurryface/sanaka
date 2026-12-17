@@ -192,3 +192,28 @@ O botão Consultar posição leva a página e o foco até “O que aconteceu?”
 inclusive quando o índice já está atualizado. Repetir a mesma consulta
 mantém uma única entrada no histórico. A digitação e as setas atualizam o
 resultado enquanto o foco permanece no campo.
+
+## Validação de artigos em 17/12/2026
+
+A branch `fix/isolate-ssr-validation` parte de `dc498a8`. Após o bloqueio
+do Docker Hub na [execução da PR #141](https://github.com/brublurryface/sanaka/actions/runs/49896322375),
+o [workflow de artigos](../.github/workflows/article-ssr.yml) separa contratos,
+hidratação e capacidade. As três verificações continuam obrigatórias. Os builds
+repetidos permitem que cada uma termine mesmo se as outras falharem.
+
+Em Linux, execute `npm run build` e `npm run build:ssr:experiment`. Rode os
+comandos abaixo em sequência, pois usam as mesmas portas locais.
+
+```sh
+node experiments/ssr/benchmark.mjs /tmp/article-contracts.json --contracts-only
+npm run test:ssr:hydration
+node --test experiments/ssr/runtime.test.mjs
+node experiments/ssr/benchmark.mjs /tmp/article-capacity.json --constrained
+```
+
+A hidratação requer Chromium do Playwright. Só o último comando exige Docker.
+O teste importa o Node do executor e suas bibliotecas locais em uma imagem
+temporária. O relatório registra o ID local em `capacityImage` em vez de
+digests do registro. Considere a mudança do ambiente ao comparar com medições
+históricas. Confira no CI a execução com 0,5 CPU, 512 MiB, swap desabilitado
+e a publicação do relatório. A configuração de produção continua inalterada.

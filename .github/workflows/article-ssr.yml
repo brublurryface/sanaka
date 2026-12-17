@@ -13,7 +13,11 @@ concurrency:
 
 jobs:
   experiment:
-    name: Article HTML, hydration and constrained capacity
+    name: Article SSR / ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [contracts, hydration, capacity]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -31,22 +35,30 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Build unchanged production rendering
+        if: matrix.check != 'hydration'
         run: npm run build
       - name: Build fixture-backed article SSR
         run: npm run build:ssr:experiment
-      - name: Fetch isolated capacity runtime
-        run: docker pull node:24.22.1-bookworm-slim
-      - name: Verify HTML and measure 0.5 CPU with 512 MiB, without swap
-        run: node experiments/ssr/benchmark.mjs "$RUNNER_TEMP/sanaka-article-ssr-capacity.json" --constrained
+      - name: Verify article HTML without Docker
+        if: matrix.check == 'contracts'
+        run: node experiments/ssr/benchmark.mjs "$RUNNER_TEMP/article-contracts.json" --contracts-only
       - name: Install Chromium
+        if: matrix.check == 'hydration'
         run: npx playwright install --with-deps chromium
       - name: Verify hydration and recovery in desktop and mobile
+        if: matrix.check == 'hydration'
         run: npm run test:ssr:hydration
+      - name: Verify capacity guardrails
+        if: matrix.check == 'capacity'
+        run: node --test experiments/ssr/runtime.test.mjs
+      - name: Verify constrained rendering and measure capacity
+        if: matrix.check == 'capacity'
+        run: node experiments/ssr/benchmark.mjs "$RUNNER_TEMP/sanaka-article-ssr-capacity.json" --constrained
       - name: Keep capacity evidence
-        if: ${{ always() }}
+        if: matrix.check == 'capacity'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: article-ssr-capacity
           path: ${{ runner.temp }}/sanaka-article-ssr-capacity.json
           retention-days: 14
-          if-no-files-found: ignore
+          if-no-files-found: error
