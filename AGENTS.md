@@ -197,6 +197,30 @@ Registre verificações bloqueadas, a causa concreta e a revisão examinada. A a
 de execução permanece pendente. A aprovação do navegador e do SSR no CI é necessária
 antes da integração.
 
+## Revisão de CI/CD
+
+Ao alterar workflows, scripts de validação, dependências de execução ou deploy,
+revise o fluxo completo, dos gatilhos ao resultado exigido para integrar ou publicar.
+
+- Identifique o risco coberto por cada job, suas entradas e quem consome o resultado.
+  Separe verificações independentes. Por exemplo, uma falha ao obter a imagem do
+  teste de capacidade não deve impedir a hidratação quando o build já está disponível.
+- Centralize versões e parâmetros compartilhados. Para cada serviço externo, verifique
+  origem, permissões mínimas, disponibilidade e efeito de uma falha. Uma alternativa
+  precisa preservar as condições medidas, inclusive limites de recursos e isolamento.
+- Justifique a frequência pelo risco, tempo e custo. Considere arquivos compartilhados
+  e dependências indiretas antes de propor filtros. Preserve os checks obrigatórios.
+- Valide sucesso, falha e indisponibilidade. Confira se os jobs independentes continuam
+  e se o resultado agregado bloqueia a integração quando faltar uma evidência obrigatória.
+  Registre o que só pode ser confirmado no CI.
+
+Antes de reexecutar um job, confira o SHA, a etapa que falhou e os logs. Distinga
+falha da aplicação, problema de infraestrutura e teste que não chegou a rodar.
+Informe a autora sobre o motivo e os possíveis e-mails antes de uma reexecução
+manual. Repita apenas o necessário quando houver evidência de recuperação ou uma
+hipótese verificável. Se a falha persistir, interrompa as repetições e registre o
+bloqueio e a condição para retomar.
+
 ## Publicação e revisão
 
 Use o conector GitHub autenticado ou o Git com hooks. Aproveite os recursos disponíveis
