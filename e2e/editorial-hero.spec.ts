@@ -1,4 +1,4 @@
-import { expectEditorialIntro } from './support/editorial-intro';
+import { expectEditorialCopy, expectEditorialIntro } from './support/editorial-intro';
 import { expectReady } from './support/assertions';
 import { expect, test } from './support/site';
 
@@ -38,6 +38,7 @@ for (const path of [
       'aria-hidden',
       'true',
     );
+    await expectEditorialCopy(hero);
     if (path === '/sobre' || path === '/sanaka-loka') await expectEditorialIntro(hero);
     const fragment = exhibits.get(path);
     if (fragment) {

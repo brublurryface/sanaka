@@ -1,4 +1,4 @@
-import { expectEditorialIntro } from '../e2e/support/editorial-intro';
+import { expectEditorialCopy, expectEditorialIntro } from '../e2e/support/editorial-intro';
 import { expect, test } from '@playwright/test';
 
 for (const state of ['default', 'illustrated', 'compact']) {
@@ -21,6 +21,7 @@ for (const state of ['default', 'illustrated', 'compact']) {
         ? '/images/editorial/constellation.webp'
         : '/images/about/about-atmosphere-desktop.webp',
     );
+    await expectEditorialCopy(hero);
     await expectEditorialIntro(hero);
     await expect(image).toHaveAttribute('alt', state === 'default' ? '' : /dragões de sombra/);
     await expect(image).toHaveCSS('object-fit', 'cover');
@@ -50,6 +51,7 @@ test('documents each hero once with distinct heading associations', async ({ pag
   await expect(page.locator('.sanaka-atmosphere-hero--cinematic')).toHaveCount(2);
   await expect(page.locator('.sanaka-atmosphere-hero--compact')).toHaveCount(1);
   for (const hero of await page.locator('.sanaka-atmosphere-hero--cinematic').all()) {
+    await expectEditorialCopy(hero);
     await expectEditorialIntro(hero);
   }
   const ids = await heroes.evaluateAll((items) =>

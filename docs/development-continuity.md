@@ -60,6 +60,8 @@ A branch `feat/editorial-hero-fallback` parte de `dc498a8`. O cabeçalho usa
 a constelação aprovada quando falta arte própria. As duas artes
 compartilham o mesmo fundo com véu e texto sobreposto. O Storybook reutiliza
 a introdução de Sobre, compartilhada com Sanaka-loka. A versão compacta é explícita.
+A sombra compartilhada cobre as palavras e links dos onze cabeçalhos com arte,
+os textos sobre a cena da Home e os controles sobre a capa de leitura.
 Confira os três estados em **Editorial > Cabeçalho**, inclusive a documentação
 com um exemplo de cada. Os estudos delegam a escolha ao componente compartilhado.
 

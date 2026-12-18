@@ -1,4 +1,5 @@
 @use 'focus-indicator' as focus;
+@use 'editorial-typography' as typography;
 
 /*
  * Única folha da família didática. O escopo evita alterar os experimentos antigos.
@@ -17,11 +18,7 @@
   h1 {
     max-width: 42rem;
     margin: 1.2rem 0 0;
-    font-family: var(--sanaka-font-display);
-    font-size: var(--sanaka-type-page-title-size);
-    font-weight: var(--sanaka-type-page-title-weight);
-    line-height: var(--sanaka-type-page-title-line-height);
-    letter-spacing: var(--sanaka-type-page-title-spacing);
+    @include typography.page-title;
     text-wrap: balance;
   }
 
@@ -40,14 +37,13 @@
     font-size: clamp(1.65rem, 3vw, 2.3rem);
   }
 
-  p {
+  :where(p) {
     line-height: 1.8;
   }
 
   .study-intro {
     max-width: var(--sanaka-measure-hero-intro);
-    font-size: var(--sanaka-type-hero-intro-size);
-    line-height: var(--sanaka-type-hero-intro-line-height);
+    @include typography.hero-intro;
   }
 
   .study-shell {

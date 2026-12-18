@@ -126,7 +126,11 @@ uma vez em **Editorial > Cabeçalho**.
 Sobre, Sanaka-loka e o Storybook usam [EditorialIntro](../../src/app/shared/editorial-hero/editorial-intro.ts).
 O componente recebe o prefixo de tradução e o identificador do título. Ele
 compartilha rótulo, título em marfim com destaque dourado e introdução projetada.
-O sombreado vem de `sanaka-atmosphere-shell` sobre a arte. O título permite
+O texto sobre a arte herda as quatro camadas de `--sanaka-shadow-on-artwork`
+de `sanaka-atmosphere-shell`, inclusive links e palavras com contorno. Não
+substitua a sombra nos filhos. A Home usa `sanaka-atmosphere-copy-shadow` nos
+textos sobre a cena. No artigo, os controles usam o mesmo token enquanto
+estiverem sobre a capa. O título permite
 quebras adicionais quando a largura disponível é insuficiente.
 
 Só Componentes e REST usam [ExperimentIntro](../../src/app/pages/matrix/experiment-intro/experiment-intro.ts).

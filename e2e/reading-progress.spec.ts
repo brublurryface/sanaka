@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import { article } from './fixtures/wordpress';
+import { expectArtworkShadow } from './support/editorial-intro';
 import { expectReady } from './support/assertions';
 import { deferred, expect, test, type Site } from './support/site';
 
@@ -44,6 +45,7 @@ test('keeps reading progress visible below the header from the middle to the end
   await expect(progress).toHaveAttribute('aria-valuenow', '0');
   const controls = page.locator('.post-detail__threshold');
   await expect(controls).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expectArtworkShadow(controls);
   const paragraphs = page.locator('.post-reader__content p');
   await paragraphs
     .nth(30)
@@ -51,6 +53,7 @@ test('keeps reading progress visible below the header from the middle to the end
   await expect.poll(() => percentage(page)).toBeGreaterThan(0);
   expect(await percentage(page)).toBeLessThan(100);
   await expectReadableControls(page);
+  await expect(controls).toHaveCSS('text-shadow', 'none');
   await expect(controls).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
   await paragraphs

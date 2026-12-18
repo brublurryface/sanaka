@@ -9,7 +9,6 @@
     radial-gradient(circle at 82% 75%, rgba(90, 52, 127, 0.11), transparent 32rem), var(--sanaka-bg);
 }
 
-.contact-hero h1,
 .contact-content h2 {
   margin: 0;
 
@@ -21,11 +20,10 @@
 
 .contact-hero h1 {
   max-width: 13ch;
-  margin-top: 1rem;
+  margin: 1rem 0 0;
+  color: var(--sanaka-ivory);
 
-  font-size: var(--sanaka-type-page-title-size);
-  line-height: var(--sanaka-type-page-title-line-height);
-  letter-spacing: var(--sanaka-type-page-title-spacing);
+  @include typography.page-title;
 }
 
 .contact-hero h1 > span {
