@@ -6,6 +6,15 @@ As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da 
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
+## Revisão de CI/CD de 18/12/2026
+
+A [PR #142](https://github.com/brublurryface/sanaka/pull/142) entrou em `main`
+em `3b383db`. Contratos, hidratação e capacidade agora têm execuções independentes.
+A [validação da PR #141](https://github.com/brublurryface/sanaka/actions/runs/50200350025)
+passou em `c8caa75` após a atualização da branch. A entrega de documentação
+`docs/ci-review-guidelines` registra os critérios de revisão no AGENTS.md e no
+modelo de PR. Consulte as PRs antes de retomar as entregas.
+
 ## Última entrega integrada
 
 A [PR #139](https://github.com/brublurryface/sanaka/pull/139) foi integrada em
