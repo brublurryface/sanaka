@@ -9,7 +9,11 @@ function readLimit(name) {
     return 'unavailable';
   }
 }
-const limits = { cpuMax: readLimit('cpu.max'), memoryMax: readLimit('memory.max') };
+const limits = {
+  cpuMax: readLimit('cpu.max'),
+  memoryMax: readLimit('memory.max'),
+  swapMax: readLimit('memory.swap.max'),
+};
 function sample(sampleId) {
   const cpu = process.cpuUsage();
   const value = {
