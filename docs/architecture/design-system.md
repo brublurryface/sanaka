@@ -123,6 +123,12 @@ do texto da arte personalizada. A opção `[compact]="true"` tem prioridade
 sobre a imagem e exibe apenas o conteúdo. O Storybook demonstra cada composição
 uma vez em **Editorial > Cabeçalho**.
 
+Sobre, Sanaka-loka e o Storybook usam [EditorialIntro](../../src/app/shared/editorial-hero/editorial-intro.ts).
+O componente recebe o prefixo de tradução e o identificador do título. Ele
+compartilha rótulo, título em marfim com destaque dourado e introdução projetada.
+O sombreado vem de `sanaka-atmosphere-shell` sobre a arte. O título permite
+quebras adicionais quando a largura disponível é insuficiente.
+
 Só Componentes e REST usam [ExperimentIntro](../../src/app/pages/matrix/experiment-intro/experiment-intro.ts).
 As páginas definem o prefixo de tradução, o identificador do título, a rota e o
 fragmento. A introdução mantém os links nativos e as setas decorativas.

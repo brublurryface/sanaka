@@ -1,3 +1,4 @@
+import { expectEditorialIntro } from './support/editorial-intro';
 import { expectReady } from './support/assertions';
 import { expect, test } from './support/site';
 
@@ -37,6 +38,7 @@ for (const path of [
       'aria-hidden',
       'true',
     );
+    if (path === '/sobre' || path === '/sanaka-loka') await expectEditorialIntro(hero);
     const fragment = exhibits.get(path);
     if (fragment) {
       await expect(hero.getByRole('link').first()).toHaveAttribute('href', '/matrix');

@@ -5,7 +5,7 @@ const config: StorybookConfig = {
   staticDirs: [
     { from: '../public/i18n', to: '/i18n' },
     { from: '../public/images/editorial', to: '/images/editorial' },
-    { from: '../public/images/matrix/components', to: '/images/matrix/components' },
+    { from: '../public/images/about', to: '/images/about' },
     { from: '../public/fonts/licenses', to: '/fonts/licenses' },
   ],
   addons: ['@storybook/addon-docs'],

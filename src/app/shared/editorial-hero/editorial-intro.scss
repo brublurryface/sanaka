@@ -1,0 +1,31 @@
+@use '../../../styles/editorial-typography' as typography;
+
+h1 {
+  margin: 1.1rem 0 0;
+
+  color: var(--sanaka-ivory);
+  @include typography.page-title;
+}
+
+h1 span {
+  display: block;
+
+  overflow-wrap: anywhere;
+}
+
+.sanaka-editorial-intro {
+  max-width: var(--sanaka-measure-hero-intro);
+  margin: 1.25rem 0 0;
+
+  color: var(--sanaka-ivory);
+
+  @include typography.hero-intro;
+
+  white-space: pre-line;
+}
+
+@media (min-width: 1100px) {
+  .sanaka-editorial-intro {
+    max-width: var(--sanaka-hero-intro-wide-width, 48rem);
+  }
+}

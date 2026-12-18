@@ -1,11 +1,9 @@
-import { provideLocationMocks } from '@angular/common/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { provideTransloco } from '@jsverse/transloco';
+import { provideTransloco, TranslocoPipe } from '@jsverse/transloco';
 import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular-vite';
 import { translocoConfig } from '../src/app/core/i18n/transloco.config';
-import { ExperimentIntro } from '../src/app/pages/matrix/experiment-intro/experiment-intro';
+import { EditorialIntro } from '../src/app/shared/editorial-hero/editorial-intro';
 
 import { EditorialHero } from '../src/app/shared/editorial-hero/editorial-hero';
 
@@ -13,34 +11,33 @@ let nextExampleId = 0;
 
 @Component({
   selector: 'app-editorial-hero-example',
-  imports: [EditorialHero, ExperimentIntro],
+  imports: [EditorialHero, EditorialIntro, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
       sanakaEditorialHero
-      [image]="variant() === 'default' ? null : artwork"
+      [image]="
+        variant() === 'illustrated'
+          ? {
+              src: '/images/about/about-atmosphere-desktop.webp',
+              width: 1942,
+              height: 809,
+              alt: 'about.hero.imageAlt' | transloco,
+            }
+          : null
+      "
       [compact]="variant() === 'compact'"
       [attr.aria-labelledby]="titleId"
     >
-      <div
-        sanakaExperimentIntro
-        prefix="matrix.header"
-        [titleId]="titleId"
-        route="/matrix/components"
-        fragment="component-exhibit"
-      ></div>
+      <div sanakaEditorialIntro prefix="about.hero" [titleId]="titleId">
+        {{ 'about.hero.intro' | transloco }}
+      </div>
     </section>
   `,
 })
 class EditorialHeroExample {
   protected readonly titleId = 'editorial-title-' + ++nextExampleId;
   readonly variant = input.required<'default' | 'illustrated' | 'compact'>();
-  protected readonly artwork = {
-    src: '/images/matrix/components/components-atmosphere-desktop.webp',
-    width: 1942,
-    height: 809,
-    alt: '',
-  };
 }
 
 const meta: Meta<EditorialHeroExample> = {
@@ -49,12 +46,7 @@ const meta: Meta<EditorialHeroExample> = {
   component: EditorialHeroExample,
   decorators: [
     applicationConfig({
-      providers: [
-        provideHttpClient(),
-        provideTransloco(translocoConfig),
-        provideRouter([{ path: '**', children: [] }]),
-        provideLocationMocks(),
-      ],
+      providers: [provideHttpClient(), provideTransloco(translocoConfig)],
     }),
   ],
   parameters: { layout: 'fullscreen', controls: { include: ['variant'] } },
