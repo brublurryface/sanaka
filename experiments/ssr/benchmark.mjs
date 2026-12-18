@@ -5,7 +5,16 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { createWordPressFixture } from '../wordpress-fixture.mjs';
-import { CAPACITY_IMAGE, sampleResources, startApplication } from './runtime.mjs';
+import { sampleResources, startApplication, verifyCapacityLimits } from './runtime.mjs';
+
+const contractsOnly = process.argv.includes('--contracts-only');
+const constrained = process.argv.includes('--constrained');
+assert(!(contractsOnly && constrained), 'Capacity requires the full benchmark');
+const image = constrained
+  ? execFileSync('bash', ['experiments/ssr/capacity-image.sh', process.execPath], {
+      encoding: 'utf8',
+    }).trim()
+  : null;
 
 // Exclusivamente loopback. Nunca aponta o benchmark ao site ou ao CMS publicado.
 const fixture = createWordPressFixture();
@@ -16,19 +25,12 @@ const output = {
   date: new Date().toISOString(),
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   sourceDirty: Boolean(execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim()),
-  capacityImageDigests: process.argv.includes('--constrained')
-    ? JSON.parse(
-        execFileSync(
-          'docker',
-          ['image', 'inspect', CAPACITY_IMAGE, '--format', '{{json .RepoDigests}}'],
-          { encoding: 'utf8' },
-        ),
-      )
-    : [],
-  profile: process.argv.includes('--constrained')
+  capacityImage: image,
+  profile: constrained
     ? 'container-0.5cpu-512mib'
-    : 'local-unconstrained',
-  capacityImage: process.argv.includes('--constrained') ? CAPACITY_IMAGE : null,
+    : contractsOnly
+      ? 'contracts-only'
+      : 'local-unconstrained',
   node: process.version,
   fixtureDelayMs: 20,
   heapLimitMiB: 384,
@@ -53,15 +55,12 @@ try {
     ['ssr', 'dist/ssr-spike/server/server.mjs', 45933],
   ]) {
     const application = await startApplication(entry, port, {
-      constrained: process.argv.includes('--constrained'),
+      image,
     });
     const { child, origin } = application;
     try {
       const baseline = await resources(child);
-      if (process.argv.includes('--constrained')) {
-        assert.equal(baseline.limits.cpuMax, '50000 100000');
-        assert.equal(baseline.limits.memoryMax, String(512 * 1024 * 1024));
-      }
+      if (constrained) verifyCapacityLimits(baseline.limits);
       const variant = { name, entry, limits: baseline.limits, scenarios: [], load: [] };
       for (const slug of [
         'audit-article',
@@ -138,50 +137,52 @@ try {
         variant.scenarios.push(row);
         dom.window.close();
       }
-      fixture.state.enrichmentFailure = false;
-      fixture.state.policyFailure = false;
-      fixture.state.enrichmentDelayMs = 0;
-      await fetch(`${origin}/posts/audit-article`).then((r) => r.arrayBuffer());
-      for (const concurrency of [1, 5, 20]) {
-        const durations = [],
-          before = await resources(child),
-          callsBefore = fixture.calls.length;
-        let peakRssKiB = before.rssKiB;
-        const collectSample = (message) => {
-          peakRssKiB = Math.max(peakRssKiB, message.rssKiB);
-        };
-        child.on('message', collectSample);
-        const started = performance.now();
-        try {
-          for (let batch = 0; batch < Math.ceil(100 / concurrency); batch++)
-            await Promise.all(
-              Array.from({ length: concurrency }, async () => {
-                const start = performance.now(),
-                  response = await fetch(`${origin}/posts/audit-article`);
-                await response.arrayBuffer();
-                assert.equal(response.status, 200);
-                durations.push(performance.now() - start);
-              }),
-            );
-        } finally {
-          child.off('message', collectSample);
+      if (!contractsOnly) {
+        fixture.state.enrichmentFailure = false;
+        fixture.state.policyFailure = false;
+        fixture.state.enrichmentDelayMs = 0;
+        await fetch(`${origin}/posts/audit-article`).then((r) => r.arrayBuffer());
+        for (const concurrency of [1, 5, 20]) {
+          const durations = [],
+            before = await resources(child),
+            callsBefore = fixture.calls.length;
+          let peakRssKiB = before.rssKiB;
+          const collectSample = (message) => {
+            peakRssKiB = Math.max(peakRssKiB, message.rssKiB);
+          };
+          child.on('message', collectSample);
+          const started = performance.now();
+          try {
+            for (let batch = 0; batch < Math.ceil(100 / concurrency); batch++)
+              await Promise.all(
+                Array.from({ length: concurrency }, async () => {
+                  const start = performance.now(),
+                    response = await fetch(`${origin}/posts/audit-article`);
+                  await response.arrayBuffer();
+                  assert.equal(response.status, 200);
+                  durations.push(performance.now() - start);
+                }),
+              );
+          } finally {
+            child.off('message', collectSample);
+          }
+          const elapsedMs = performance.now() - started,
+            after = await resources(child);
+          variant.load.push({
+            concurrency,
+            requests: durations.length,
+            p50Ms: percentile(durations, 0.5),
+            p95Ms: percentile(durations, 0.95),
+            elapsedMs,
+            cpuSeconds: after.cpuSeconds - before.cpuSeconds,
+            peakRssMiB: Math.max(peakRssKiB, after.rssKiB) / 1024,
+            cgroupPeakMiB:
+              after.cgroupMemoryPeak === 'unavailable'
+                ? null
+                : Number(after.cgroupMemoryPeak) / 1024 / 1024,
+            fixtureRequests: fixture.calls.length - callsBefore,
+          });
         }
-        const elapsedMs = performance.now() - started,
-          after = await resources(child);
-        variant.load.push({
-          concurrency,
-          requests: durations.length,
-          p50Ms: percentile(durations, 0.5),
-          p95Ms: percentile(durations, 0.95),
-          elapsedMs,
-          cpuSeconds: after.cpuSeconds - before.cpuSeconds,
-          peakRssMiB: Math.max(peakRssKiB, after.rssKiB) / 1024,
-          cgroupPeakMiB:
-            after.cgroupMemoryPeak === 'unavailable'
-              ? null
-              : Number(after.cgroupMemoryPeak) / 1024 / 1024,
-          fixtureRequests: fixture.calls.length - callsBefore,
-        });
       }
       variant.stderrWarnings = application.warnings();
       output.variants.push(variant);
@@ -201,4 +202,5 @@ try {
 } finally {
   fixture.server.closeAllConnections();
   await new Promise((resolveClose) => fixture.server.close(resolveClose));
+  if (image && /^sha256:[a-f0-9]{64}$/.test(image)) execFileSync('docker', ['image', 'rm', image]);
 }

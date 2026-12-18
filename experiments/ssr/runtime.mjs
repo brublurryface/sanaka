@@ -5,9 +5,19 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const METRIC_PREFIX = 'SANAKA_BENCHMARK_METRIC ';
-export const CAPACITY_IMAGE = 'node:24.22.1-bookworm-slim';
+const cpuPeriod = 100000;
+const cpuQuota = 50000;
+const memoryMiB = 512;
 
-export async function startApplication(entry, port, { constrained = false } = {}) {
+export function verifyCapacityLimits(limits) {
+  assert.equal(limits.cpuMax, `${cpuQuota} ${cpuPeriod}`);
+  assert.equal(limits.memoryMax, String(memoryMiB * 1024 * 1024));
+  assert.equal(limits.swapMax, '0');
+}
+
+export async function startApplication(entry, port, { image = null } = {}) {
+  const constrained = image !== null;
+  if (constrained) assert.match(image, /^sha256:[a-f0-9]{64}$/);
   const absoluteEntry = resolve(entry);
   assert(
     absoluteEntry.startsWith(`${process.cwd()}/dist/`),
@@ -23,6 +33,7 @@ export async function startApplication(entry, port, { constrained = false } = {}
   ];
   const dockerArguments = [
     'run',
+    '--pull=never',
     '--rm',
     '--interactive',
     '--name',
@@ -30,11 +41,11 @@ export async function startApplication(entry, port, { constrained = false } = {}
     '--network',
     'host',
     '--cpus',
-    '0.5',
+    String(cpuQuota / cpuPeriod),
     '--memory',
-    '512m',
+    `${memoryMiB}m`,
     '--memory-swap',
-    '512m',
+    `${memoryMiB}m`,
     '--read-only',
     '--cap-drop',
     'ALL',
@@ -54,8 +65,8 @@ export async function startApplication(entry, port, { constrained = false } = {}
     'TRUST_PROXY_HOPS=0',
     '--env',
     'SITE_NOINDEX=false',
-    CAPACITY_IMAGE,
-    'node',
+    image,
+    '/usr/local/bin/node',
     ...nodeArguments,
   ];
   const child = spawn(
