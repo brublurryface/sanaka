@@ -53,6 +53,12 @@
   position: relative;
 }
 
+// Reserva espaço para o foco mesmo quando a rolagem arredonda a posição do campo.
+.posts-search__input,
+.posts-search__clear {
+  scroll-margin-block: calc(var(--sanaka-header-height, 64px) + 0.5rem) 0.5rem;
+}
+
 .posts-search__input {
   box-sizing: border-box;
 

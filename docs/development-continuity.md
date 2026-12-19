@@ -65,6 +65,9 @@ os textos sobre a cena da Home e os controles sobre a capa de leitura.
 A revisão após `1972c92` centraliza a largura, a quebra de linha e as margens
 dos onze cabeçalhos, além dos links de retorno e ação. A arte e os tratamentos
 próprios dos títulos permanecem nas páginas.
+Após a alteração de altura do cabeçalho em `02c9f5e`, a busca de Posts ficou
+parcialmente fora da tela ao voltar da categoria pelo teclado. O campo e a
+ação de limpar reservam margem de rolagem para a indicação de foco.
 Confira os três estados em **Editorial > Cabeçalho**, inclusive a documentação
 com um exemplo de cada. Os estudos delegam a escolha ao componente compartilhado.
 
