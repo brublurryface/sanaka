@@ -7,7 +7,7 @@ export interface MatrixStudyDefinition {
   readonly topics: readonly string[];
   readonly investigations: readonly string[];
   readonly relatedRoute?: string;
-  // Sem arte disponível, undefined significa fallback neutro: nenhuma URL quebrada.
+  // A ausência de arte própria ativa a ilustração padrão do cabeçalho.
   readonly desktopImage?: string;
   readonly mobileImage?: string;
 }

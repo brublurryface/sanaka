@@ -153,10 +153,12 @@ describe('ReadingProgress', () => {
     fixture?.detectChanges();
     expect(percentage(view)).toBe(33);
     expect(view.querySelector('.post-detail__threshold--past-cover')).toBeNull();
+    expect(view.querySelector('.controls.sanaka-atmosphere-copy-shadow')).not.toBeNull();
     coverBounds = new DOMRect(0, 0, 600, 60);
     observers[0].notify();
     fixture?.detectChanges();
     expect(view.querySelector('.post-detail__threshold--past-cover')).not.toBeNull();
+    expect(view.querySelector('.controls.sanaka-atmosphere-copy-shadow')).toBeNull();
     expect(percentage(view)).toBe(33);
   });
 

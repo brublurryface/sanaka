@@ -35,11 +35,6 @@
   z-index: 1;
 }
 
-.sanakaverse-hero__content {
-  width: var(--sanaka-page-shell-width);
-}
-
-.sanakaverse-hero h1,
 .sanakaverse-heading h2 {
   margin: 0;
 
@@ -47,30 +42,6 @@
 
   font-family: var(--sanaka-font-display);
   font-weight: 500;
-}
-
-.sanakaverse-hero h1 {
-  max-width: 12ch;
-  margin: 1.1rem 0 0;
-
-  @include typography.page-title-scale;
-}
-
-.sanakaverse-hero h1 span {
-  display: block;
-
-  white-space: nowrap;
-}
-
-.sanakaverse-hero__intro {
-  max-width: var(--sanaka-measure-hero-intro);
-  margin: 1.25rem 0 0;
-
-  color: var(--sanaka-ivory);
-
-  @include typography.hero-intro;
-
-  white-space: pre-line;
 }
 
 .sanakaverse-collection {

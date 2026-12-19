@@ -8,7 +8,6 @@
     radial-gradient(circle at 82% 10%, rgba(90, 52, 127, 0.1), transparent 25rem), var(--sanaka-bg);
 }
 
-.about-hero__content,
 .about-puzzle,
 .about-story,
 .about-destinations {
@@ -16,7 +15,6 @@
   margin-inline: auto;
 }
 
-.about-hero h1,
 .about-section-heading h2,
 .about-story h2,
 .about-destination h2 {
@@ -26,36 +24,6 @@
 
   font-family: var(--sanaka-font-display);
   font-weight: 500;
-}
-
-.about-hero h1 {
-  max-width: 14ch;
-  margin: 1.1rem 0 0;
-
-  @include typography.page-title-scale;
-}
-
-.about-hero h1 span {
-  display: block;
-
-  white-space: nowrap;
-}
-
-.about-hero__intro {
-  max-width: var(--sanaka-measure-hero-intro);
-  margin: 1.25rem 0 0;
-
-  color: var(--sanaka-ivory);
-
-  @include typography.hero-intro;
-
-  white-space: pre-line;
-}
-
-@media (min-width: 1100px) {
-  .about-hero__intro {
-    max-width: 48rem;
-  }
 }
 
 .about-puzzle {

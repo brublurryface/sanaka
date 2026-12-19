@@ -292,7 +292,9 @@ describe('Posts', () => {
     createComponent();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const link = compiled.querySelector<HTMLAnchorElement>('.posts-header__sanakaverse');
+    const link = compiled.querySelector<HTMLAnchorElement>(
+      '.posts-header .sanaka-editorial-action',
+    );
 
     expect(link?.getAttribute('href')).toBe('/sanaka-loka');
     expect(link?.getAttribute('target')).toBe('_blank');

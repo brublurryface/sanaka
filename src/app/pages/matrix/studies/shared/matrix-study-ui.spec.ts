@@ -101,7 +101,9 @@ describe('Matrix guided journeys in the Angular DOM', () => {
       expect(
         existsSync(join(process.cwd(), `public/images/matrix/${id}/${id}-atmosphere-desktop.webp`)),
       ).toBe(true);
-      expect(root.querySelector('.study-hero--neutral')).toBeNull();
+      expect(
+        root.querySelector('.sanaka-atmosphere-hero--cinematic .sanaka-atmosphere-hero__veil'),
+      ).not.toBeNull();
 
       // A biblioteca continua disponível, mas não ocupa o primeiro contato.
       open(root, '#study-code .study-reference');
@@ -170,8 +172,14 @@ describe('Matrix guided journeys in the Angular DOM', () => {
     expect(root.querySelector('picture source')!.getAttribute('media')).toBe('(max-width: 700px)');
     fixture.componentRef.setInput('study', { id: 'obolos', topics: [], investigations: [] });
     fixture.detectChanges();
-    expect(root.querySelector('img')).toBeNull();
-    expect(root.querySelector('.study-hero--neutral')).not.toBeNull();
+    expect(root.querySelector('picture source')).toBeNull();
+    expect(root.querySelector('img')?.getAttribute('src')).toBe(
+      '/images/editorial/constellation.webp',
+    );
+    expect(root.querySelector('img')?.alt).toBe('');
+    expect(
+      root.querySelector('.sanaka-atmosphere-hero--cinematic .sanaka-atmosphere-hero__veil'),
+    ).not.toBeNull();
   });
 
   it('keeps source examples containing HTML as literal, selectable text', () => {

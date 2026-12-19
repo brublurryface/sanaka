@@ -1,5 +1,6 @@
 import type { Page, Route } from '@playwright/test';
 
+import { expectArtworkShadow } from './support/editorial-intro';
 import { expectReady, expectShell, fullPageLoading } from './support/assertions';
 import { deferred, expect, test } from './support/site';
 
@@ -171,6 +172,9 @@ for (const motion of ['no-preference', 'reduce'] as const) {
     await expect(section).toHaveAttribute('data-scene', 'ready');
     await expectReady(page);
     await expect(page.locator('.samvit-stage')).toBeVisible();
+    for (const selector of ['.sanctuary-hero__eyebrow', 'h1', '.hero-intro', '.scroll-label']) {
+      await expectArtworkShadow(section.locator(selector));
+    }
     const after = await layout();
     after.forEach((value, index) => expect(Math.abs(value - before[index])).toBeLessThanOrEqual(1));
     expect(await page.evaluate(() => window.sanakaBrowserProbe.exposedShell)).toEqual([]);

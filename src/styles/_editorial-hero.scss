@@ -1,0 +1,56 @@
+@use 'editorial-typography' as typography;
+@use 'focus-indicator' as focus;
+
+.sanaka-atmosphere-shell > h1 {
+  margin: 1.1rem 0 0;
+  color: var(--sanaka-ivory);
+  @include typography.page-title;
+}
+
+.sanaka-editorial-intro {
+  max-width: var(--sanaka-measure-hero-intro);
+  margin: 1.25rem 0 0;
+  color: var(--sanaka-hero-intro-color, var(--sanaka-ivory));
+  font-family: var(--sanaka-font-body);
+  @include typography.hero-intro;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.sanaka-editorial-back,
+.sanaka-editorial-action {
+  display: inline-flex;
+  align-items: center;
+  @include typography.editorial-label;
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus.ring(2px, 5px);
+  }
+}
+
+.sanaka-editorial-back {
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--sanaka-ivory-muted);
+  letter-spacing: 0.1em;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--sanaka-gold-soft);
+  }
+}
+
+.sanaka-editorial-action {
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid currentColor;
+  color: var(--sanaka-gold-soft);
+  letter-spacing: 0.12em;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--sanaka-ivory);
+  }
+}

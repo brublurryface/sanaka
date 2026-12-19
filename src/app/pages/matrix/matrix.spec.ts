@@ -47,7 +47,9 @@ describe('Matrix', () => {
     const fixture = TestBed.createComponent(Matrix);
     fixture.detectChanges();
 
-    const action = fixture.nativeElement.querySelector('.matrix-hero__action') as HTMLAnchorElement;
+    const action = fixture.nativeElement.querySelector(
+      '.matrix-hero .sanaka-editorial-action',
+    ) as HTMLAnchorElement;
 
     expect(action.getAttribute('href')).toBe('/matrix/components#component-exhibit');
   });

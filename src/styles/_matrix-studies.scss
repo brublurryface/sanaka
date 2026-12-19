@@ -14,20 +14,8 @@
   --matrix-node-glow-position: 100% 0%;
   --matrix-node-glow: rgba(47, 77, 168, 0.12);
 
-  .study-hero--neutral {
-    background:
-      radial-gradient(ellipse at 80% 35%, rgba(47, 77, 168, 0.16), transparent 55%),
-      var(--sanaka-bg);
-  }
-
   h1 {
     max-width: 42rem;
-    margin: 1.2rem 0 0;
-    font-family: var(--sanaka-font-display);
-    font-size: var(--sanaka-type-page-title-size);
-    font-weight: var(--sanaka-type-page-title-weight);
-    line-height: var(--sanaka-type-page-title-line-height);
-    letter-spacing: var(--sanaka-type-page-title-spacing);
     text-wrap: balance;
   }
 
@@ -46,14 +34,8 @@
     font-size: clamp(1.65rem, 3vw, 2.3rem);
   }
 
-  p {
+  :where(p) {
     line-height: 1.8;
-  }
-
-  .study-intro {
-    max-width: var(--sanaka-measure-hero-intro);
-    font-size: var(--sanaka-type-hero-intro-size);
-    line-height: var(--sanaka-type-hero-intro-line-height);
   }
 
   .study-shell {
@@ -63,7 +45,7 @@
     min-width: 0;
   }
 
-  .study-back,
+  .study-related,
   .study-navigation a,
   .study-files a {
     color: var(--sanaka-gold-soft);
@@ -71,7 +53,7 @@
     text-underline-offset: 0.25em;
   }
 
-  .study-back {
+  .study-related {
     display: inline-block;
     margin-bottom: 1.5rem;
   }
@@ -140,7 +122,7 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
-  a:focus-visible,
+  .study-shell a:focus-visible,
   button:focus-visible,
   input[type='checkbox']:focus-visible,
   summary:focus-visible,
