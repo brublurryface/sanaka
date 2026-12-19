@@ -1,5 +1,4 @@
 @use 'focus-indicator' as focus;
-@use 'editorial-typography' as typography;
 
 /*
  * Única folha da família didática. O escopo evita alterar os experimentos antigos.
@@ -17,8 +16,6 @@
 
   h1 {
     max-width: 42rem;
-    margin: 1.2rem 0 0;
-    @include typography.page-title;
     text-wrap: balance;
   }
 
@@ -41,11 +38,6 @@
     line-height: 1.8;
   }
 
-  .study-intro {
-    max-width: var(--sanaka-measure-hero-intro);
-    @include typography.hero-intro;
-  }
-
   .study-shell {
     width: var(--sanaka-page-shell-width);
     margin-inline: auto;
@@ -53,7 +45,7 @@
     min-width: 0;
   }
 
-  .study-back,
+  .study-related,
   .study-navigation a,
   .study-files a {
     color: var(--sanaka-gold-soft);
@@ -61,7 +53,7 @@
     text-underline-offset: 0.25em;
   }
 
-  .study-back {
+  .study-related {
     display: inline-block;
     margin-bottom: 1.5rem;
   }
@@ -130,7 +122,7 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
-  a:focus-visible,
+  .study-shell a:focus-visible,
   button:focus-visible,
   input[type='checkbox']:focus-visible,
   summary:focus-visible,

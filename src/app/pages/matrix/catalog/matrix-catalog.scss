@@ -36,12 +36,7 @@
 
   width: fit-content;
   max-width: 38rem;
-  margin: 1.2rem 0 0;
   padding: 0.08em 0.34em 0.36em 0.04em;
-
-  color: var(--sanaka-ivory);
-
-  @include typography.page-title;
 
   text-wrap: balance;
 }
@@ -69,13 +64,6 @@
   color: var(--sanaka-ivory);
 
   transform: translate(0.32em, 0.3em);
-}
-
-.catalog-hero__intro {
-  max-width: var(--sanaka-measure-hero-intro);
-  margin: 2rem 0 0;
-  color: var(--sanaka-ivory);
-  @include typography.hero-intro;
 }
 
 .catalog-list {

@@ -1,5 +1,4 @@
 @use '../../../styles/focus-indicator' as focus;
-@use '../../../styles/editorial-typography' as typography;
 
 :host {
   display: block;
@@ -20,25 +19,12 @@
 
 .contact-hero h1 {
   max-width: 13ch;
-  margin: 1rem 0 0;
-  color: var(--sanaka-ivory);
-
-  @include typography.page-title;
 }
 
 .contact-hero h1 > span {
   display: block;
 
   white-space: nowrap;
-}
-
-.contact-hero__content > p:last-child {
-  max-width: 39rem;
-  margin: 1.4rem 0 0;
-
-  color: var(--sanaka-ivory);
-
-  @include typography.hero-intro;
 }
 
 .contact-content {

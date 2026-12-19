@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 18/12/2026, horário de São Paulo.
+Última conferência técnica: 19/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -62,6 +62,9 @@ compartilham o mesmo fundo com véu e texto sobreposto. O Storybook reutiliza
 a introdução de Sobre, compartilhada com Sanaka-loka. A versão compacta é explícita.
 A sombra compartilhada cobre as palavras e links dos onze cabeçalhos com arte,
 os textos sobre a cena da Home e os controles sobre a capa de leitura.
+A revisão após `1972c92` centraliza a largura, a quebra de linha e as margens
+dos onze cabeçalhos, além dos links de retorno e ação. A arte e os tratamentos
+próprios dos títulos permanecem nas páginas.
 Confira os três estados em **Editorial > Cabeçalho**, inclusive a documentação
 com um exemplo de cada. Os estudos delegam a escolha ao componente compartilhado.
 

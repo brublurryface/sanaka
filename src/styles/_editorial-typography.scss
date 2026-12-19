@@ -29,6 +29,14 @@
   font-weight: 500;
 }
 
+@mixin editorial-label {
+  font-family: var(--sanaka-font-body);
+  font-size: var(--sanaka-type-editorial-label-size);
+  font-weight: var(--sanaka-type-editorial-label-weight);
+  line-height: var(--sanaka-type-editorial-label-line-height);
+  text-transform: uppercase;
+}
+
 @mixin gold-label($spacing) {
   color: var(--sanaka-gold-soft);
   font-size: var(--sanaka-type-editorial-label-size);

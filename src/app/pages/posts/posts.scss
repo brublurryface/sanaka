@@ -25,69 +25,10 @@
   margin: 0 0 var(--sanaka-space-page-content-start);
 }
 
-.posts-header__content {
-  width: var(--posts-content-width);
-}
-
-.posts-header__eyebrow {
-  margin-bottom: 0.9rem;
-}
-
 .posts-header__title {
   max-width: 38rem;
-  margin: 0;
-
-  color: var(--sanaka-ivory);
-
-  @include typography.page-title;
 
   text-wrap: balance;
-}
-
-.posts-header__intro {
-  max-width: var(--sanaka-measure-hero-intro);
-  margin: 1.25rem 0 0;
-
-  color: var(--sanaka-ivory);
-
-  font-family: var(--sanaka-font-body);
-  @include typography.hero-intro;
-
-  white-space: pre-line;
-}
-
-.posts-header__sanakaverse {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-
-  margin-top: 1.35rem;
-  padding-bottom: 0.3rem;
-
-  border-bottom: 1px solid rgba(237, 201, 120, 0.46);
-
-  color: var(--sanaka-ivory-muted);
-
-  font-size: var(--sanaka-type-editorial-label-size);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  text-transform: uppercase;
-
-  transition:
-    border-color 180ms ease,
-    color 180ms ease;
-}
-
-.posts-header__sanakaverse:hover,
-.posts-header__sanakaverse:focus-visible {
-  border-color: var(--sanaka-gold-soft);
-
-  color: var(--sanaka-gold-soft);
-}
-
-.posts-header__sanakaverse:focus-visible {
-  @include focus.ring(2px, 5px);
 }
 
 /* -----------------------
@@ -504,10 +445,6 @@ app-loading-indicator.posts-feedback {
     grid-template-columns: 1fr;
   }
 
-  .posts-header__eyebrow {
-    margin-bottom: 0.8rem;
-  }
-
   .posts-toolbar {
     justify-content: flex-start;
   }
@@ -530,10 +467,6 @@ app-loading-indicator.posts-feedback {
 ------------------------ */
 
 @media (max-width: 400px) {
-  .posts-header__eyebrow {
-    margin-bottom: 0.75rem;
-  }
-
   .posts-view__options {
     width: 100%;
   }

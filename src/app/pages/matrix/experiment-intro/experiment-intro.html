@@ -1,4 +1,4 @@
-<a class="matrix-hero__back" routerLink="/matrix">
+<a class="sanaka-editorial-back" routerLink="/matrix">
   <span aria-hidden="true">←</span>
   {{ 'common.matrix.backToCatalog' | transloco }}
 </a>
@@ -12,11 +12,11 @@
   {{ prefix() + '.title.line2' | transloco }}
 </h1>
 
-<p class="matrix-hero__intro">
+<p class="sanaka-editorial-intro">
   {{ prefix() + '.intro' | transloco }}
 </p>
 
-<a class="matrix-hero__action" [routerLink]="route()" [fragment]="fragment()">
+<a class="sanaka-editorial-action" [routerLink]="route()" [fragment]="fragment()">
   {{ prefix() + '.action' | transloco }}
   <span aria-hidden="true">↓</span>
 </a>

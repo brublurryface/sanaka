@@ -26,12 +26,11 @@ como jogada e Padaria como produto do pedido. As regras de dependência ficam em
 | -------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Padrão público de interface do Angular | `sanaka-<papel>` para classes. Uma implementação identificável reúne a regra compartilhada.        | `sanaka-select`, `sanaka-select-panel`, `sanaka-editorial-label`                      |
 | Família de funcionalidades             | O nome identifica o domínio e o papel. Para novos padrões dos estudos, use `matrix-study-<papel>`. | `matrix-study-tile-grid`, `matrix-study-host` e o componente `app-study-number-field` |
-| Tela ou componente local               | O nome identifica o bloco. Use `__element` para partes e `--modifier` para variantes.              | `posts-header__eyebrow`, `contact-message__footer`, `newsletter__fields`              |
+| Tela ou componente local               | O nome identifica o bloco. Use `__element` para partes e `--modifier` para variantes.              | `posts-header__title`, `contact-message__footer`, `newsletter__fields`                |
 
-O template de Posts combina `posts-header__eyebrow`, que dá espaçamento local,
-com `sanaka-editorial-label`, que aplica a tipografia comum. O cabeçalho e a
-seção de caminhos da Home seguem a mesma composição. A classe compartilhada
-usa os tokens `--sanaka-type-editorial-label-*` em
+O cabeçalho de Posts usa `sanaka-editorial-label` sem espaçamento próprio.
+A classe local `posts-header__title` limita a largura e equilibra as linhas
+do título. O rótulo compartilhado usa os tokens `--sanaka-type-editorial-label-*` em
 [`styles.scss`](../../src/styles.scss).
 
 O site e o Storybook usam as mesmas fontes WOFF2. As famílias, os pesos e os
@@ -123,6 +122,19 @@ do texto da arte personalizada. A opção `[compact]="true"` tem prioridade
 sobre a imagem e exibe apenas o conteúdo. O Storybook demonstra cada composição
 uma vez em **Editorial > Cabeçalho**.
 
+O [estilo comum dos cabeçalhos](../../src/styles/_editorial-hero.scss) define a
+tipografia e a margem do `h1` diretamente em `sanaka-atmosphere-shell`. O rótulo
+usa `sanaka-editorial-label`. Em `sanaka-editorial-intro`, o texto começa a
+1,25 rem do título, preserva as quebras da tradução e se adapta à tela.
+O token `--sanaka-measure-hero-intro` limita a largura a 42 rem ou 48 rem
+a partir de 1100 px. Componentes preserva a cor de introdução mais suave
+com `--sanaka-hero-intro-color`.
+
+Use `sanaka-editorial-back` para voltar ao catálogo da Matrix e
+`sanaka-editorial-action` para a ação do cabeçalho de Posts, Componentes e REST.
+A página define o destino, o fragmento e a abertura em nova aba. O link para
+outro estudo no fim da página mantém sua apresentação local.
+
 Sobre, Sanaka-loka e o Storybook usam [EditorialIntro](../../src/app/shared/editorial-hero/editorial-intro.ts).
 O componente recebe o prefixo de tradução e o identificador do título. Ele
 compartilha rótulo, título em marfim com destaque dourado e introdução projetada.
@@ -136,7 +148,7 @@ quebras adicionais quando a largura disponível é insuficiente.
 Só Componentes e REST usam [ExperimentIntro](../../src/app/pages/matrix/experiment-intro/experiment-intro.ts).
 As páginas definem o prefixo de tradução, o identificador do título, a rota e o
 fragmento. A introdução mantém os links nativos e as setas decorativas.
-A variante `matrix-hero--compact` preserva a composição de REST. O catálogo
+A variante `matrix-hero--compact` preserva apenas o contorno do título de REST. O catálogo
 e os estudos mantêm conteúdo próprio.
 
 ## Exemplo de referência do seletor

@@ -16,14 +16,15 @@
     "
   >
     <div class="sanaka-atmosphere-shell">
-      <a class="study-back" routerLink="/matrix"
-        >← {{ 'common.matrix.backToCatalog' | transloco }}</a
-      >
+      <a class="sanaka-editorial-back" routerLink="/matrix">
+        <span aria-hidden="true">←</span>
+        {{ 'common.matrix.backToCatalog' | transloco }}
+      </a>
       <p class="sanaka-editorial-label">
         {{ 'matrix.studies.common.eyebrow' | transloco: { number: number() } }}
       </p>
       <h1 id="study-title">{{ translationKey() + '.title' | transloco }}</h1>
-      <p class="study-intro">{{ translationKey() + '.description' | transloco }}</p>
+      <p class="sanaka-editorial-intro">{{ translationKey() + '.description' | transloco }}</p>
     </div>
   </section>
 
@@ -181,7 +182,7 @@
         </details>
       }
       @if (study().relatedRoute; as relatedRoute) {
-        <a class="study-back" [routerLink]="relatedRoute"
+        <a class="study-related" [routerLink]="relatedRoute"
           >{{ translationKey() + '.related' | transloco }} →</a
         >
       }
