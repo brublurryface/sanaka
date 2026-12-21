@@ -6,6 +6,10 @@
   display: block;
 }
 
+.matrix-hero {
+  --sanaka-hero-intro-color: var(--sanaka-ivory-muted);
+}
+
 .matrix-shell {
   width: var(--sanaka-page-shell-width);
   margin-inline: auto;

@@ -2,6 +2,7 @@ import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialIntro } from '../../shared/editorial-hero/editorial-intro';
 import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { finalize } from 'rxjs';
 
@@ -16,6 +17,7 @@ import { AboutCyclePost, AboutCyclesService } from './data-access/about-cycles.s
   selector: 'app-about',
   imports: [
     EditorialHero,
+    EditorialIntro,
     RouterLink,
     TranslocoPipe,
     AboutPuzzleArt,

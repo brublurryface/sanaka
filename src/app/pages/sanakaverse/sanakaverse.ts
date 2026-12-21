@@ -2,6 +2,7 @@ import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EditorialIntro } from '../../shared/editorial-hero/editorial-intro';
 import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { finalize } from 'rxjs';
 
@@ -13,7 +14,15 @@ import { SanakaverseBook } from './sanakaverse-book';
 
 @Component({
   selector: 'app-sanakaverse',
-  imports: [EditorialHero, RouterLink, TranslocoPipe, LoadingIndicator, PageLoading, RetryNotice],
+  imports: [
+    EditorialHero,
+    EditorialIntro,
+    RouterLink,
+    TranslocoPipe,
+    LoadingIndicator,
+    PageLoading,
+    RetryNotice,
+  ],
   templateUrl: './sanakaverse.html',
   styleUrl: './sanakaverse.scss',
 })

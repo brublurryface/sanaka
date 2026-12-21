@@ -16,6 +16,7 @@ import {
     '(window:scroll)': 'measure()',
     '(window:resize)': 'measure()',
     '[class.post-detail__threshold--past-cover]': 'pastCover()',
+    '[class.sanaka-atmosphere-copy-shadow]': '!pastCover()',
   },
 })
 export class ReadingProgress {

@@ -1,0 +1,36 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Hero from './editorial-hero.stories';
+
+<Meta of={Hero} />
+
+# Cabeçalho editorial
+
+Aplique `sanakaEditorialHero` a um `header` ou `section` e associe o título por `aria-labelledby`.
+
+Os exemplos usam `sanakaEditorialIntro`, o mesmo componente de Sobre e Sanaka-loka.
+O texto é de Sobre. Alterne entre as artes para comparar o enquadramento mantendo
+a tipografia, o destaque dourado e a sombra sobre a imagem.
+
+Use `sanaka-editorial-label` acima do título e `sanaka-editorial-intro` abaixo.
+A introdução preserva as quebras do texto e ocupa até 42 rem, ou 48 rem a partir
+de 1100 px. Nos cabeçalhos com navegação, use `sanaka-editorial-back` para o
+retorno e `sanaka-editorial-action` para a ação principal.
+
+## Arte padrão
+
+Quando a página omite `image` ou passa `null`, a constelação decorativa fica ao fundo. O enquadramento varia com a tela. A posição do texto e o degradê são os mesmos da arte personalizada.
+
+<Canvas of={Hero.Default} />
+<Controls of={Hero.Default} include={['variant']} />
+
+## Arte personalizada
+
+Passe `image` com endereço, dimensões e texto alternativo. O campo opcional `mobileSrc` seleciona outra arte até 700 px.
+
+<Canvas of={Hero.Illustrated} />
+
+## Compacto
+
+Use `[compact]="true"` para mostrar apenas o conteúdo, mesmo quando houver imagem configurada.
+
+<Canvas of={Hero.Compact} />

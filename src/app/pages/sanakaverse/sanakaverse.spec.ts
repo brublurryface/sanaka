@@ -184,7 +184,7 @@ describe('Sanakaverse', () => {
         .querySelector<HTMLImageElement>('.sanakaverse-hero .sanaka-atmosphere-hero__image')
         ?.getAttribute('src'),
     ).toBe('/images/sanakaverse/sanakaverse-atmosphere-desktop.webp');
-    expect(compiled.querySelector('.sanakaverse-hero__content')).not.toBeNull();
+    expect(compiled.querySelector('.sanakaverse-hero .sanaka-editorial-intro')).not.toBeNull();
     expect(compiled.querySelectorAll('.sanakaverse-hero h1 span')).toHaveLength(2);
     expect(renderedBooks).toHaveLength(4);
     expect(images).toHaveLength(3);

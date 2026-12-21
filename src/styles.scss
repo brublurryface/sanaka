@@ -3,6 +3,7 @@
 @use 'styles/matrix-code-explorer';
 @use 'styles/matrix-experiment-node';
 @use 'styles/matrix-studies';
+@use 'styles/editorial-hero';
 @use 'styles/select';
 @use 'styles/form-field';
 @use 'styles/editorial-actions';
@@ -73,6 +74,9 @@ html {
   --sanaka-type-hero-intro-line-height: 1.8;
   --sanaka-measure-hero-intro: 42rem;
 
+  --sanaka-shadow-on-artwork:
+    0 1px 2px #000, 0 0 0.25rem #000, 0 0 0.85rem rgba(0, 0, 0, 0.96),
+    0 0 1.25rem rgba(0, 0, 0, 0.72);
   --sanaka-page-shell-width: min(76rem, calc(100% - 3rem));
   --sanaka-space-page-hero-block: clamp(4rem, 8vw, 7rem);
   --sanaka-space-page-content-start: 1.75rem;
@@ -89,6 +93,12 @@ html {
   background-color: currentColor;
   -webkit-mask: url('/icons/arrow-up-right.svg') no-repeat center / contain;
   mask: url('/icons/arrow-up-right.svg') no-repeat center / contain;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --sanaka-measure-hero-intro: 48rem;
+  }
 }
 
 .sanaka-atmosphere-hero {
@@ -171,10 +181,7 @@ html {
 /* Mantém todo o conteúdo editorial legível sobre a arte sem criar uma superfície atrás dele. */
 .sanaka-atmosphere-hero--cinematic .sanaka-atmosphere-shell,
 .sanaka-atmosphere-copy-shadow {
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 1),
-    0 0 0.85rem rgba(0, 0, 0, 0.96),
-    0 0 1.25rem rgba(0, 0, 0, 0.72);
+  text-shadow: var(--sanaka-shadow-on-artwork);
 }
 
 .sanaka-atmosphere-hero--cinematic .sanaka-atmosphere-shell {
@@ -182,6 +189,14 @@ html {
 
   padding-top: clamp(9rem, 20vw, 16rem);
   padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.sanaka-atmosphere-hero--compact {
+  min-height: auto;
+}
+
+.sanaka-atmosphere-hero--compact .sanaka-atmosphere-shell {
+  padding-block: clamp(1.5rem, 3vw, 3rem);
 }
 
 .sanaka-title-accent {
@@ -192,12 +207,8 @@ html {
   margin: 0;
   color: var(--sanaka-gold-soft);
 
-  font-family: var(--sanaka-font-body);
-  font-size: var(--sanaka-type-editorial-label-size);
-  font-weight: var(--sanaka-type-editorial-label-weight);
-  line-height: var(--sanaka-type-editorial-label-line-height);
+  @include typography.editorial-label;
   letter-spacing: var(--sanaka-type-editorial-label-spacing);
-  text-transform: uppercase;
 }
 
 .sanaka-section-heading {
@@ -241,10 +252,6 @@ html {
     --sanaka-atmosphere-image-opacity: 0.58;
     --sanaka-atmosphere-image-position: 68% center;
     --sanaka-atmosphere-min-height: 28rem;
-  }
-
-  .sanaka-atmosphere-hero--compact {
-    --sanaka-atmosphere-min-height: 22rem;
   }
 
   .sanaka-atmosphere-hero--cinematic {

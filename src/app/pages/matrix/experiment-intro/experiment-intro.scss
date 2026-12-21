@@ -1,35 +1,5 @@
-@use '../../../../styles/focus-indicator' as focus;
-@use '../../../../styles/editorial-typography' as typography;
-
-.matrix-hero__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  color: var(--sanaka-ivory-muted);
-  font-size: var(--sanaka-type-editorial-label-size);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.matrix-hero__back:hover {
-  color: var(--sanaka-gold-soft);
-}
-
-.matrix-hero__action:focus-visible,
-.matrix-hero__back:focus-visible {
-  @include focus.ring(2px, 5px);
-}
-
 h1 {
   max-width: 38rem;
-  margin: 1.1rem 0 0;
-
-  color: var(--sanaka-ivory);
-
-  @include typography.page-title;
 
   text-wrap: balance;
 }
@@ -41,56 +11,6 @@ h1 span {
   -webkit-text-stroke: 1px rgba(237, 201, 120, 0.74);
 }
 
-.matrix-hero__intro {
-  max-width: var(--sanaka-measure-hero-intro);
-  margin: 1.25rem 0 0;
-
-  color: var(--sanaka-ivory-muted);
-
-  @include typography.hero-intro;
-}
-
-.matrix-hero__action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-
-  margin-top: 1.8rem;
-  padding: 0.85rem 0;
-
-  border-bottom: 1px solid var(--sanaka-gold-soft);
-
-  color: var(--sanaka-gold-soft);
-
-  font-size: var(--sanaka-type-editorial-label-size);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-// A composição compacta preserva o contraste e o ritmo do portal REST.
-:host(.matrix-hero--compact) {
-  .matrix-hero__back {
-    gap: 0.65rem;
-    font-weight: inherit;
-    letter-spacing: 0.08em;
-  }
-  .matrix-hero__back:focus-visible {
-    color: var(--sanaka-gold-soft);
-  }
-  a:focus-visible {
-    outline-offset: 4px;
-  }
-  h1 span {
-    -webkit-text-stroke-color: rgba(237, 201, 120, 0.76);
-  }
-  .matrix-hero__intro {
-    color: var(--sanaka-ivory);
-  }
-  .matrix-hero__action {
-    margin-top: 2rem;
-    padding: 0 0 0.35rem;
-    border-bottom-color: rgba(237, 201, 120, 0.7);
-  }
+:host(.matrix-hero--compact) h1 span {
+  -webkit-text-stroke-color: rgba(237, 201, 120, 0.76);
 }

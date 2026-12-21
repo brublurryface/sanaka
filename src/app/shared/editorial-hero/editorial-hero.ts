@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 interface EditorialArtwork {
   readonly src: string;
@@ -8,13 +8,28 @@ interface EditorialArtwork {
   readonly alt: string;
 }
 
+const defaultArtwork: EditorialArtwork = {
+  src: '/images/editorial/constellation.webp',
+  width: 2168,
+  height: 725,
+  alt: '',
+};
+
 @Component({
   selector: 'section[sanakaEditorialHero], header[sanakaEditorialHero]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'sanaka-atmosphere-hero sanaka-atmosphere-hero--cinematic' },
+  host: {
+    class: 'sanaka-atmosphere-hero',
+    '[class.sanaka-atmosphere-hero--cinematic]': '!compact()',
+    '[class.sanaka-atmosphere-hero--compact]': 'compact()',
+  },
   templateUrl: './editorial-hero.html',
   styles: 'picture { display: contents; }',
 })
 export class EditorialHero {
-  readonly image = input.required<EditorialArtwork | null>();
+  readonly image = input<EditorialArtwork | null>(null);
+  readonly compact = input(false);
+  protected readonly artwork = computed(() =>
+    this.compact() ? null : (this.image() ?? defaultArtwork),
+  );
 }

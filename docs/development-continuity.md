@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 13/12/2026, horário de São Paulo.
+Última conferência técnica: 19/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -16,6 +16,9 @@ passou em `c8caa75` após a atualização da branch. A entrega de documentação
 modelo de PR. Consulte as PRs antes de retomar as entregas.
 
 ## Última entrega integrada
+
+A [PR #140](https://github.com/brublurryface/sanaka/pull/140) foi integrada em
+`dc498a8`. O cabeçalho editorial atende onze rotas.
 
 A [PR #139](https://github.com/brublurryface/sanaka/pull/139) foi integrada em
 `4a0d07a`. Os avisos de retentativa usam o mesmo componente e dois alinhamentos.
@@ -53,13 +56,32 @@ ter realizado o deploy. A descrição da PR vincula os testes ao commit `52e7531
 
 ## Entrega ativa
 
+A branch `feat/editorial-hero-fallback` parte de `dc498a8`. O cabeçalho usa
+a constelação aprovada quando falta arte própria. As duas artes
+compartilham o mesmo fundo com véu e texto sobreposto. O Storybook reutiliza
+a introdução de Sobre, compartilhada com Sanaka-loka. A versão compacta é explícita.
+A sombra compartilhada cobre as palavras e links dos onze cabeçalhos com arte,
+os textos sobre a cena da Home e os controles sobre a capa de leitura.
+A revisão após `1972c92` centraliza a largura, a quebra de linha e as margens
+dos onze cabeçalhos, além dos links de retorno e ação. A arte e os tratamentos
+próprios dos títulos permanecem nas páginas.
+Após a alteração de altura do cabeçalho em `02c9f5e`, a busca de Posts ficou
+parcialmente fora da tela ao voltar da categoria pelo teclado. O campo e a
+ação de limpar reservam margem de rolagem para a indicação de foco.
+Confira os três estados em **Editorial > Cabeçalho**, inclusive a documentação
+com um exemplo de cada. Os estudos delegam a escolha ao componente compartilhado.
+
+## Histórico do cabeçalho
+
 A branch `refactor/editorial-hero` parte de `4a0d07a`. O cabeçalho editorial
 compartilha arte, prioridade e véu em sete páginas e no quadro de quatro
 estudos. Componentes e REST compartilham a introdução e a navegação.
-Confira os dois estados em **Editorial > Cabeçalho** no Storybook.
+Na entrega inicial havia dois estados em **Editorial > Cabeçalho** no Storybook.
 O teste `e2e/editorial-hero.spec.ts` percorre as onze rotas.
 
-Após a integração, revisar em entregas separadas, nesta ordem:
+## Próximas entregas
+
+Revisar em entregas separadas, nesta ordem:
 
 1. Contadores, estados vazios e tipografia secundária.
 2. Contratos de formulário, incluindo o limite de 254 caracteres do e-mail.
