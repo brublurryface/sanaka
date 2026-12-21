@@ -199,10 +199,7 @@
   .matrix-study-tile-grid__empty {
     grid-column: 1 / -1;
   }
-  .matrix-study-tile-grid__meta {
-    font-size: var(--sanaka-type-editorial-label-size);
-    color: var(--sanaka-ivory-muted);
-  }
+
   .matrix-study-tile-grid .matrix-study-tile-grid__tile--highlighted {
     border-color: var(--sanaka-gold-soft);
     background: var(--sanaka-surface-soft);
@@ -303,13 +300,12 @@
   .study-control-help,
   .study-feedback {
     max-width: 52rem;
-    font-size: 1rem;
   }
   .study-control-help {
     margin-block: 0.6rem 1.2rem;
-    color: var(--sanaka-ivory-muted);
   }
   .study-feedback {
+    font-size: 1rem;
     margin-block: 0.75rem 1.25rem;
   }
   .study-feedback:focus {

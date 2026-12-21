@@ -2,19 +2,21 @@
   <div class="newsletter__intro">
     <p class="sanaka-editorial-label">{{ 'newsletter.eyebrow' | transloco }}</p>
     <h2 id="newsletter" tabindex="-1">{{ 'newsletter.title' | transloco }}</h2>
-    <p>{{ 'newsletter.intro' | transloco }}</p>
+    <p class="sanaka-supporting-text">{{ 'newsletter.intro' | transloco }}</p>
   </div>
 
   <div class="newsletter__registration" [attr.aria-busy]="status() === 'checking'">
     @if (status() === 'checking') {
-      <p class="newsletter__feedback" role="status">{{ 'newsletter.checking' | transloco }}</p>
+      <p class="sanaka-feedback newsletter__feedback" role="status">
+        {{ 'newsletter.checking' | transloco }}
+      </p>
     } @else if (status() === 'unavailable') {
       <p class="sanaka-retry-message" role="status">{{ 'newsletter.unavailable' | transloco }}</p>
       <button class="sanaka-outlined-button" type="button" (click)="checkAvailability()">
         {{ 'common.actions.retry' | transloco }}
       </button>
     } @else if (status() === 'pending-confirmation') {
-      <p class="newsletter__feedback newsletter__feedback--success" role="status">
+      <p class="sanaka-feedback newsletter__feedback sanaka-feedback--success" role="status">
         {{ 'newsletter.pendingConfirmation' | transloco }}
       </p>
     } @else {
@@ -65,7 +67,7 @@
             [error]="'newsletter.errors.consent' | transloco"
             [invalid]="form.controls.consent.invalid && form.controls.consent.touched"
           >
-            <label class="newsletter__consent">
+            <label class="newsletter__consent sanaka-metadata">
               <input
                 type="checkbox"
                 required
@@ -82,18 +84,24 @@
             <input type="text" formControlName="website" autocomplete="off" tabindex="-1" />
           </label>
 
-          <p id="newsletter-privacy" class="newsletter__privacy">
+          <p id="newsletter-privacy" class="newsletter__privacy sanaka-metadata">
             {{ 'newsletter.privacy' | transloco }}
           </p>
         </fieldset>
 
         <div class="newsletter__feedback" aria-live="polite">
           @if (status() === 'rate-limited') {
-            <p class="newsletter__error">{{ 'newsletter.rateLimited' | transloco }}</p>
+            <p class="sanaka-feedback sanaka-feedback--error">
+              {{ 'newsletter.rateLimited' | transloco }}
+            </p>
           } @else if (status() === 'unconfirmed') {
-            <p class="newsletter__error">{{ 'newsletter.unconfirmed' | transloco }}</p>
+            <p class="sanaka-feedback sanaka-feedback--error">
+              {{ 'newsletter.unconfirmed' | transloco }}
+            </p>
           } @else if (status() === 'error') {
-            <p class="newsletter__error">{{ 'newsletter.error' | transloco }}</p>
+            <p class="sanaka-feedback sanaka-feedback--error">
+              {{ 'newsletter.error' | transloco }}
+            </p>
           }
         </div>
       </form>

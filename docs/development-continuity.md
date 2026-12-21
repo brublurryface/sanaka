@@ -1,10 +1,20 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 19/12/2026, horário de São Paulo.
+Última conferência técnica: 21/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
+
+## Tipografia secundária em revisão
+
+A [PR #141](https://github.com/brublurryface/sanaka/pull/141) entrou em
+`main` em `cc7e7ed`. A branch `refactor/shared-secondary-typography` parte
+desse commit. O [mapa](architecture/design-system.md#textos-secundários-e-estados)
+registra os consumidores e a comparação no Storybook. A revisão local inclui
+listas vazias, cartões, artigos, estudos e formulários. O lockfile atualiza
+somente parse5 para 8.1.1 após o alerta de auditoria. A PR registra a árvore
+validada e os checks remotos. A revisão visual da autora precede o merge.
 
 ## Revisão de CI/CD de 18/12/2026
 
@@ -83,7 +93,7 @@ O teste `e2e/editorial-hero.spec.ts` percorre as onze rotas.
 
 Revisar em entregas separadas, nesta ordem:
 
-1. Contadores, estados vazios e tipografia secundária.
+1. Concluir a revisão visual dos contadores, estados vazios e textos secundários.
 2. Contratos de formulário, incluindo o limite de 254 caracteres do e-mail.
 3. Validação da paginação do WordPress.
 4. Sete estilos candidatos a remoção, confirmando usos dinâmicos e responsivos.

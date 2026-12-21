@@ -46,7 +46,9 @@
     <div class="request-inspector__response-heading">
       <h3>{{ 'matrix.rest.inspector.mappedResponse' | transloco }}</h3>
       @if (total !== null) {
-        <span>{{ 'matrix.rest.inspector.total' | transloco: { total } }}</span>
+        <span class="sanaka-metadata sanaka-metadata--compact">{{
+          'matrix.rest.inspector.total' | transloco: { total }
+        }}</span>
       }
     </div>
     <pre tabindex="0"><code>{{ mappedResponse }}</code></pre>

@@ -46,7 +46,7 @@
       <button type="button" class="study-button" (click)="play()" aria-describedby="game-play-help">
         {{ 'matrix.studies.jogo.controls.play' | transloco }}
       </button>
-      <p id="game-play-help" class="study-control-help">
+      <p id="game-play-help" class="study-control-help sanaka-supporting-text">
         {{ 'matrix.studies.jogo.help.' + lessons[lessonIndex()] | transloco }}
       </p>
       @if (history.state().result; as result) {
@@ -83,7 +83,7 @@
       }
       <details class="study-options">
         <summary>{{ 'matrix.studies.jogo.controls.scenarios' | transloco }}</summary>
-        <p>{{ 'matrix.studies.jogo.help.scenarios' | transloco }}</p>
+        <p class="sanaka-supporting-text">{{ 'matrix.studies.jogo.help.scenarios' | transloco }}</p>
         <div class="study-controls">
           @for (kind of scenarios; track kind) {
             <button type="button" class="study-button" (click)="scenario(kind)">
@@ -99,7 +99,9 @@
             {{ 'matrix.studies.common.showResult' | transloco }}
           </button>
         </div>
-        <p class="study-control-help">{{ 'matrix.studies.common.skipStepsHelp' | transloco }}</p>
+        <p class="study-control-help sanaka-supporting-text">
+          {{ 'matrix.studies.common.skipStepsHelp' | transloco }}
+        </p>
       </details>
     </article>
   </app-study-walkthrough>

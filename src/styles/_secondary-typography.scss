@@ -1,0 +1,44 @@
+// O contêiner define o alinhamento e a distância para os elementos vizinhos.
+.sanaka-empty-state,
+.sanaka-supporting-text,
+.sanaka-description,
+.sanaka-counter,
+.sanaka-metadata,
+.sanaka-feedback {
+  font-family: var(--sanaka-font-body);
+  font-size: var(--sanaka-type-interface-meta-size);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--sanaka-ivory-muted);
+}
+
+.sanaka-empty-state,
+.sanaka-supporting-text,
+.sanaka-description {
+  font-size: 1rem;
+}
+
+.sanaka-empty-state,
+.sanaka-metadata--compact {
+  line-height: 1.5;
+}
+
+.sanaka-supporting-text {
+  line-height: 1.8;
+}
+
+.sanaka-description {
+  line-height: 1.7;
+}
+
+.sanaka-metadata--compact {
+  font-size: var(--sanaka-type-interface-compact-size);
+}
+
+.sanaka-feedback--success {
+  color: var(--sanaka-gold-soft);
+}
+
+.sanaka-feedback--error {
+  color: var(--sanaka-error);
+}
