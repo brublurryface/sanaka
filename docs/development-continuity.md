@@ -1,12 +1,17 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 21/12/2026, horário de São Paulo.
+Última conferência técnica: 25/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
 ## Tipografia secundária em revisão
+
+Na [PR #144](https://github.com/brublurryface/sanaka/pull/144), a revisão após
+`6682164` substitui a arte de `/matrix/components` pela v4 aprovada pela autora.
+O WebP preserva os pixels do PNG de 1942 × 809, o endereço e o enquadramento.
+A descrição da PR registra as verificações da revisão publicada.
 
 A [PR #141](https://github.com/brublurryface/sanaka/pull/141) entrou em
 `main` em `cc7e7ed`. A branch `refactor/shared-secondary-typography` parte
