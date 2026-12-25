@@ -40,6 +40,7 @@ for (const { locale, newsletter } of [
             height,
           }));
         });
+    await expect(form.locator('#newsletter-privacy')).toHaveCSS('font-size', '14.4px');
     await expect(email).toHaveAccessibleDescription(newsletter.privacy);
     const before = await geometry();
 
@@ -83,6 +84,7 @@ for (const { locale, newsletter } of [
     await consent.check();
     await expect(emailError).toBeHidden();
     await expect(consentError).toBeHidden();
+    await expect(form.locator('#newsletter-privacy')).toHaveCSS('font-size', '14.4px');
     await expect(email).toHaveAccessibleDescription(newsletter.privacy);
     await expect(consent).toHaveAccessibleDescription('');
     await expect.poll(geometry).toEqual(before);

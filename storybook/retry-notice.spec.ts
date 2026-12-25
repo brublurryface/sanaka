@@ -25,6 +25,7 @@ for (const example of [
     await expectRetryNotice(notice, example.alignment);
     const button = notice.getByRole('button', { name: example.action });
     const attempts = page.getByRole('status');
+    await expect(attempts).toHaveCSS('font-size', '14.4px');
     await expect(attempts).toHaveText('Tentativas solicitadas: 0');
     await page.keyboard.press('Tab');
     await expectRetryFocus(button);

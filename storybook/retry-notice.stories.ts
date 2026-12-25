@@ -14,7 +14,7 @@ import { RetryNotice } from '../src/app/shared/retry-notice/retry-notice';
       [actionLabel]="actionLabel()"
       (retryRequested)="attempts.update(increment)"
     ></div>
-    <p role="status">Tentativas solicitadas: {{ attempts() }}</p>
+    <p class="sanaka-counter" role="status">Tentativas solicitadas: {{ attempts() }}</p>
   `,
   styles: `
     :host {
@@ -23,8 +23,6 @@ import { RetryNotice } from '../src/app/shared/retry-notice/retry-notice';
 
     [role='status'] {
       margin: 2rem 0 0;
-      color: var(--sanaka-ivory-muted);
-      font-size: var(--sanaka-type-interface-meta-size);
     }
 
     .sanaka-retry-notice--centered + [role='status'] {

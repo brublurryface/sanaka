@@ -151,6 +151,32 @@ fragmento. A introdução mantém os links nativos e as setas decorativas.
 A variante `matrix-hero--compact` preserva apenas o contorno do título de REST. O catálogo
 e os estudos mantêm conteúdo próprio.
 
+### Textos secundários e estados
+
+O [Sass compartilhado](../../src/styles/_secondary-typography.scss) define a
+tipografia. A página mantém o alinhamento, a distância entre blocos, a tradução
+e os anúncios. Aplique a classe ao texto que recebe o estilo. Evite selecionar
+todo elemento com `role="status"`, pois os estudos também anunciam explicações.
+
+| Papel                         | Classe                                           | Consumidores                                                                   |
+| ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Ausência de conteúdo          | `sanaka-empty-state`                             | Posts, artigo ausente, Sanaka-loka, Óbolos e Entregas                          |
+| Contagem informativa          | `sanaka-counter`                                 | Livros, pagamentos, passagens e demonstração de retentativa                    |
+| Instrução                     | `sanaka-supporting-text`                         | Contato, Newsletter, Jogo, Óbolos, Entregas e Padaria                          |
+| Resumo de card                | `sanaka-description`                             | Posts e catálogo da Matrix                                                     |
+| Retorno de envio              | `sanaka-feedback` com `--success` ou `--error`   | Contato e Newsletter                                                           |
+| Informação complementar       | `sanaka-metadata`                                | Data e tempo do artigo, privacidade e consentimento                            |
+| Informação em espaço reduzido | `sanaka-metadata` com `sanaka-metadata--compact` | Data do card, percentual de leitura, legenda dos Óbolos, caixas e total da API |
+
+Preserve a hierarquia do número editorial de Óbolos e do indicador dourado
+de trecho do explorador. Para a validação por campo, use `sanakaFormField`,
+que reserva o espaço da mensagem mesmo enquanto ela está oculta.
+
+Em **Tipografia e estados > Textos secundários**, a
+[comparação](../../storybook/secondary-typography.stories.ts) usa as classes
+da aplicação. Edite os textos em Controls. As duas variantes de metadados
+recebem o mesmo conteúdo para facilitar a comparação.
+
 ## Exemplo de referência do seletor
 
 O trecho a seguir vem do [filtro Categoria em Posts](../../src/app/pages/posts/posts.html).

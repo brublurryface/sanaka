@@ -14,7 +14,7 @@
     }
     @case ('not-found') {
       <div class="post-detail__feedback" role="status">
-        <p>{{ 'posts.detail.notFound' | transloco }}</p>
+        <p class="sanaka-empty-state">{{ 'posts.detail.notFound' | transloco }}</p>
         <a routerLink="/posts">{{ 'posts.detail.back' | transloco }}</a>
       </div>
     }
@@ -51,7 +51,9 @@
             <span [style.width.%]="reading.percent()"></span>
           </div>
 
-          <span class="post-detail__progress-value">{{ reading.percent() }}%</span>
+          <span class="post-detail__progress-value sanaka-metadata sanaka-metadata--compact"
+            >{{ reading.percent() }}%</span
+          >
         </div>
 
         <section id="post-reading-nave" class="post-reader" aria-labelledby="post-title">
@@ -74,7 +76,7 @@
 
               <h1 id="post-title" [attr.lang]="contentLanguage">{{ currentPost.title }}</h1>
 
-              <div class="post-reader__meta">
+              <div class="post-reader__meta sanaka-metadata">
                 <time [appPostDate]="currentPost.publishedAt" month="long"></time>
                 <span aria-hidden="true">·</span>
                 <span>

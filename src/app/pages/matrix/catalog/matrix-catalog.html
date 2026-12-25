@@ -65,7 +65,9 @@
                 'matrix.catalog.available.status' | transloco
               }}</span>
               <h3>{{ experiment.translationKey + '.title' | transloco }}</h3>
-              <p>{{ experiment.translationKey + '.description' | transloco }}</p>
+              <p class="sanaka-description">
+                {{ experiment.translationKey + '.description' | transloco }}
+              </p>
               <strong>
                 {{
                   (experiment.id === 'rest-api'

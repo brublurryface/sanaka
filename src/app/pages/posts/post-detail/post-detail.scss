@@ -22,8 +22,6 @@
 }
 
 .post-detail__feedback[role='status'] {
-  color: var(--sanaka-ivory-muted);
-
   text-align: center;
 }
 
@@ -151,9 +149,6 @@
 }
 
 .post-detail__progress-value {
-  color: var(--sanaka-ivory-muted);
-
-  font-size: 0.82rem;
   text-align: right;
 }
 
@@ -230,11 +225,6 @@
   gap: 0.65rem;
 
   margin-top: 1.55rem;
-
-  color: var(--sanaka-ivory-muted);
-
-  font-size: clamp(0.9rem, 1.2vw, 0.98rem);
-  line-height: 1.6;
 }
 
 .post-reader__obolo--mobile {
