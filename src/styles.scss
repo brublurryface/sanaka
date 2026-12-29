@@ -5,6 +5,7 @@
 @use 'styles/matrix-studies';
 @use 'styles/editorial-hero';
 @use 'styles/select';
+@use 'styles/search';
 @use 'styles/form-field';
 @use 'styles/secondary-typography';
 @use 'styles/editorial-actions';
@@ -83,6 +84,16 @@ html {
   --sanaka-page-shell-width: min(76rem, calc(100% - 3rem));
   --sanaka-space-page-hero-block: clamp(4rem, 8vw, 7rem);
   --sanaka-space-page-content-start: 1.75rem;
+
+  --sanaka-form-gap: 0.55rem;
+  --sanaka-form-height: 3.25rem;
+  --sanaka-form-padding: 0.8rem 0.9rem;
+  --sanaka-form-border: rgba(237, 201, 120, 0.22);
+  --sanaka-form-surface: rgba(8, 11, 16, 0.72);
+  --sanaka-form-hover-border: rgba(237, 201, 120, 0.42);
+  --sanaka-form-submit-border: rgba(237, 201, 120, 0.56);
+  --sanaka-form-submit-surface: rgba(211, 166, 79, 0.08);
+  --sanaka-form-submit-hover: rgba(211, 166, 79, 0.14);
 }
 
 .sanaka-arrow {

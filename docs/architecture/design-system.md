@@ -76,7 +76,7 @@ apontam para os arquivos que passam a manter os padrões.
 | Paleta, tipografia e espaçamento | [Tokens em `styles.scss`](../../src/styles.scss) e [mixins editoriais](../../src/styles/_editorial-typography.scss)    | A aplicação consome `--sanaka-*`. Rótulos, títulos e introduções podem combinar o papel compartilhado com espaçamento próprio da tela.                                                                                                                                                                                                                                                                                                                                                                                               |
 | Cabeçalho editorial              | [EditorialHero](../../src/app/shared/editorial-hero/editorial-hero.ts)                                                 | Posts, Sobre, Contato, Sanaka-loka, catálogo Matrix, Componentes, REST e quadro dos estudos.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Títulos e seção editorial        | [Classes públicas em `styles.scss`](../../src/styles.scss)                                                             | [Posts](../../src/app/pages/posts/posts.html), [Sobre](../../src/app/pages/about/about.html), [Contato](../../src/app/pages/contact/contact.html), [Matrix](../../src/app/pages/matrix/catalog/matrix-catalog.html) e [Sanaka-loka](../../src/app/pages/sanakaverse/sanakaverse.html) usam a família `sanaka-atmosphere-*` e rótulos editoriais. Sobre, Matrix e Sanaka-loka também usam a composição `sanaka-section-heading`.                                                                                                      |
-| Foco de campo                    | [`focus.field-ring`](../../src/styles/_focus-indicator.scss)                                                           | [Busca de Posts](../../src/app/pages/posts/posts.scss), [Newsletter](../../src/app/pages/posts/newsletter-signup/newsletter-signup.scss), [Contato](../../src/app/pages/contact/contact.scss), [Matrix Componentes](../../src/app/pages/matrix/matrix.scss), [Portal REST](../../src/app/pages/matrix/rest-api/rest-api-portal.scss), [estudos](../../src/styles/_matrix-studies.scss) e [seletor](../../src/styles/_select.scss). O contorno sobrepõe a borda. Fundo, dimensões e validação seguem os contratos de cada consumidor. |
+| Foco de campo                    | [`focus.field-ring`](../../src/styles/_focus-indicator.scss)                                                           | [Busca de Posts e REST](../../src/styles/_search.scss), [Newsletter](../../src/app/pages/posts/newsletter-signup/newsletter-signup.scss), [Contato](../../src/app/pages/contact/contact.scss), [Matrix Componentes](../../src/app/pages/matrix/matrix.scss), [Portal REST](../../src/app/pages/matrix/rest-api/rest-api-portal.scss), [estudos](../../src/styles/_matrix-studies.scss) e [seletor](../../src/styles/_select.scss). O contorno sobrepõe a borda. Fundo, dimensões e validação seguem os contratos de cada consumidor. |
 | Seletor de opções                | [Campo e painel em `_select.scss`](../../src/styles/_select.scss)                                                      | [Categoria e Subcategoria de Posts](../../src/app/pages/posts/posts.html), [dois gestos de Jogo](../../src/app/pages/matrix/studies/jogo/jogo-lab.html) e [Produto de Padaria](../../src/app/pages/matrix/studies/padaria/padaria-lab.html).                                                                                                                                                                                                                                                                                         |
 | Campo numérico dos estudos       | [`StudyNumberField`](../../src/app/pages/matrix/studies/shared/study-number-field.ts)                                  | [Índice em Óbolos](../../src/app/pages/matrix/studies/obolos/obolos-lab.html) e [Quantidade em Padaria](../../src/app/pages/matrix/studies/padaria/padaria-lab.html). O componente fornece digitação e setas e emite o valor. A página decide quando consultar ou enviar.                                                                                                                                                                                                                                                            |
 | Grade de itens dos estudos       | [`matrix-study-tile-grid` em `_matrix-studies.scss`](../../src/styles/_matrix-studies.scss)                            | [Inventário de Óbolos](../../src/app/pages/matrix/studies/obolos/obolos-lab.html) e [fila de Entregas](../../src/app/pages/matrix/studies/entregas/entregas-lab.html) compartilham a grade, a tipografia de apoio e o destaque visual. Óbolos anuncia a seleção com `aria-pressed`. Entregas identifica a próxima encomenda pelo texto.                                                                                                                                                                                              |
@@ -332,11 +332,42 @@ build próprio em `dist/design-system`, gerado por `npm run build:storybook`.
 WebKit com perfil móvel. Para instalar os navegadores localmente, use
 `npx playwright install chromium webkit`.
 
-## Adoção planejada
+## Inventário e revisão
 
-Demonstrar a portabilidade em um exemplo com outro tema e dados fictícios.
-O contrato público de uma biblioteca pode ser validado por um aplicativo
-consumidor quando houver esse uso.
+Execute `npm run design-system:inventory` antes de editar. Ele lista os componentes
+compartilhados, seus exemplos ou testes de integração e os usos diretos encontrados nos
+templates. Para conferir um padrão, procure também pelo elemento, papel e comportamento.
+Bindings dinâmicos, aliases, seletores genéricos e efeitos da cascata exigem revisão no
+navegador. Serviços, stores e contratos de dados continuam nos testes da aplicação.
 
-Ao concluir uma adoção, atualize o mapa e registre o caminho da implementação,
-as telas verificadas e a evidência dos estados afetados na PR.
+| Exemplo no catálogo      | Implementação e consumidores                                                                                                       | O que comparar                                                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Controles / Busca        | [SearchField](../../src/app/shared/search-field/search-field.ts) e [estilos](../../src/styles/_search.scss) em Posts e Portal REST | O campo recebe o foco após limpar. Posts controla a pesquisa pela rota. O portal mantém o botão unido com `sanaka-search--joined` e decide quando consultar. |
+| Matrix / Portal REST     | [Portal](../../storybook/portal.stories.ts) com a introdução do experimento                                                        | Campo, botão e retorno vazio com serviço simulado, sem consultar a NASA.                                                                                     |
+| Matrix / Estudos         | [Óbolos](../../storybook/studies.stories.ts) com os componentes dos estudos                                                        | Quadro, grade, número, seleção, explicação, etapas, histórico e código devem acompanhar a interação.                                                         |
+| Avisos / Cookies         | [Consentimento](../../storybook/consent.stories.ts) da aplicação                                                                   | A decisão fica em memória no catálogo. Persistência pertence ao fluxo real.                                                                                  |
+| Avisos / Carregamento    | [Indicador](../../storybook/loading.stories.ts) da aplicação                                                                       | Compare as variantes e a preferência por movimento reduzido.                                                                                                 |
+| Fundamentos / Identidade | [Referências visuais](../../storybook/foundations.stories.ts)                                                                      | Confira as cores, a tipografia e as medidas a partir das propriedades de [estilos globais](../../src/styles.scss).                                           |
+
+O [registro](../../storybook/patterns.json) liga cada ID de exemplo aos seletores
+esperados. O [teste do catálogo](../../storybook/patterns.spec.ts) abre o build e
+confere esses elementos. Acrescente uma interação ou medida para cada risco.
+A presença de um seletor sozinha não demonstra equivalência visual.
+
+`npm run design-system:check` integra `check:quick`. A [política](../../scripts/design-system/policy.mjs)
+inspeciona componentes em diretórios `shared` de `src/app` ou com seletor de atributo
+iniciado por `sanaka`. O registro de carregamento e o campo antispam têm exceções
+com testes de integração. A verificação procura contratos ausentes em seletores,
+buscas, e-mails e números dos estudos. Também sinaliza redefinições visuais locais
+de classes `sanaka-*` e da grade de estudos nos estilos de componentes.
+Corrija a origem compartilhada ou documente uma variante com seus consumidores.
+Confira o catálogo compilado e as páginas nos mesmos estados antes de publicar.
+
+## Portabilidade
+
+Em [Fundamentos / Portabilidade](../../storybook/portability.stories.ts), alterne
+entre Sanaka e Jardim das Águas. Valide um e-mail inválido e um válido. O tema
+local redefine propriedades CSS e mantém os mesmos componentes, dimensões e
+validação. Não há envio. A demonstração usa o ambiente Angular do projeto.
+A extração para uma biblioteca depende de validar a API pública, fontes,
+estilos e dependências em um consumidor externo.

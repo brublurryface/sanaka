@@ -8,6 +8,7 @@ Indique o critério de aceite observável e os riscos relevantes da mudança.
 - Implementações equivalentes examinadas, com caminhos dos arquivos.
 - Fonte compartilhada dos estados e regras, incluindo desktop e mobile quando afetados.
 - Responsabilidades adicionadas ou movidas e cópias substituídas. Se a relação entre componentes mudou, indique quem fornece os dados e quem trata a ação da pessoa.
+- Para interface, indique o exemplo do Storybook, os consumidores do inventário e os estados comparados. Justifique exceções e identifique os testes que as cobrem.
 - Comentários e contratos revisados conforme o padrão Sanaka.
 
 ## Validação

@@ -218,7 +218,7 @@ describe('RestApiPortal', () => {
   it('should render a named non-submit clear button while the query contains text', () => {
     const fixture = TestBed.createComponent(RestApiPortal);
     fixture.detectChanges();
-    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('.portal-controls__clear');
+    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('.sanaka-search__clear');
 
     expect(clear).not.toBeNull();
     expect(clear.type).toBe('button');
@@ -231,7 +231,7 @@ describe('RestApiPortal', () => {
     const fixture = TestBed.createComponent(RestApiPortal);
     fixture.detectChanges();
     const input: HTMLInputElement = fixture.nativeElement.querySelector('#image-query');
-    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('.portal-controls__clear');
+    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('.sanaka-search__clear');
 
     clear.focus();
     clear.click();
@@ -241,7 +241,7 @@ describe('RestApiPortal', () => {
     expect(input.value).toBe('');
     expect(document.activeElement).toBe(input);
     expect(fixture.componentInstance.canSearch()).toBe(false);
-    expect(fixture.nativeElement.querySelector('.portal-controls__clear')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.sanaka-search__clear')).toBeNull();
     expect(fixture.nativeElement.querySelector('.portal-controls__submit').disabled).toBe(true);
     expect(fixture.componentInstance.phase()).toBe('idle');
     expect(api.searchImages).not.toHaveBeenCalled();
@@ -251,7 +251,7 @@ describe('RestApiPortal', () => {
     const fixture = TestBed.createComponent(RestApiPortal);
     fixture.detectChanges();
     const input: HTMLInputElement = fixture.nativeElement.querySelector('#image-query');
-    fixture.componentInstance.clearQuery(input);
+    fixture.nativeElement.querySelector('.sanaka-search__clear').click();
     fixture.detectChanges();
 
     input.value = 'mars';
@@ -259,7 +259,7 @@ describe('RestApiPortal', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.query()).toBe('mars');
-    expect(fixture.nativeElement.querySelector('.portal-controls__clear')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.sanaka-search__clear')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.portal-controls__submit').disabled).toBe(false);
     expect(api.searchImages).not.toHaveBeenCalled();
 
@@ -279,7 +279,7 @@ describe('RestApiPortal', () => {
     const result = component.result();
     const request = component.requestDetails();
 
-    fixture.nativeElement.querySelector('.portal-controls__clear').click();
+    fixture.nativeElement.querySelector('.sanaka-search__clear').click();
     fixture.detectChanges();
 
     expect(component.result()).toBe(result);
@@ -298,7 +298,7 @@ describe('RestApiPortal', () => {
     component.search();
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('.portal-controls__clear').click();
+    fixture.nativeElement.querySelector('.sanaka-search__clear').click();
     fixture.detectChanges();
     expect(component.phase()).toBe('loading');
 
@@ -317,7 +317,7 @@ describe('RestApiPortal', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('.portal-controls__clear');
+    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('.sanaka-search__clear');
     expect(clear.getAttribute('aria-label')).toBe('Limpar busca');
 
     TestBed.inject(TranslocoService).setActiveLang('en');

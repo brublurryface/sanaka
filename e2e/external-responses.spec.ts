@@ -1,3 +1,4 @@
+import { expectSearchAppearance } from '../testing/search-appearance';
 import { expectRetryAppearance, expectRetryNotice } from '../testing/retry-appearance';
 import { article, books } from './fixtures/wordpress';
 import { expectReady, fullPageLoading } from './support/assertions';
@@ -129,6 +130,10 @@ test('retries a malformed NASA search instead of presenting a false empty result
   });
   await page.goto('/matrix/rest-api');
   await expectReady(page);
+  await expectSearchAppearance(
+    page.locator('#image-query'),
+    page.getByRole('button', { name: 'Limpar busca' }),
+  );
   await page.locator('#image-query').fill('browser test query');
   await page.locator('.portal-controls__submit').click();
   const portal = page.locator('app-arcane-portal');

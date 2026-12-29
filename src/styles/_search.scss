@@ -1,0 +1,159 @@
+@use 'focus-indicator' as focus;
+.sanaka-search {
+  position: relative;
+  min-width: 0;
+}
+
+// Reserva espaço para o foco mesmo quando a rolagem arredonda a posição do campo.
+.sanaka-search__input,
+.sanaka-search__clear {
+  scroll-margin-block: calc(var(--sanaka-header-height, 64px) + 0.5rem) 0.5rem;
+}
+
+.sanaka-search__input {
+  box-sizing: border-box;
+
+  width: 100%;
+  padding: 0.95rem 3rem 0.95rem 1rem;
+
+  appearance: none;
+
+  border: 1px solid rgba(237, 201, 120, 0.28);
+  border-radius: 0;
+
+  background: rgba(22, 27, 34, 0.92);
+
+  color: var(--sanaka-ivory);
+
+  font-family: var(--sanaka-font-body);
+  font-size: 0.95rem;
+
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.sanaka-search__input::placeholder {
+  color: var(--sanaka-ivory-muted);
+
+  opacity: 0.72;
+}
+
+.sanaka-search__clear {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+
+  width: 3rem;
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--sanaka-gold-soft);
+
+  cursor: pointer;
+
+  opacity: 0.82;
+
+  transition: opacity 180ms ease;
+}
+
+.sanaka-search__clear::before,
+.sanaka-search__clear::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 1rem;
+  height: 1px;
+
+  background: currentColor;
+
+  content: '';
+}
+
+.sanaka-search__clear::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.sanaka-search__clear::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.sanaka-search__clear:hover,
+.sanaka-search__clear:focus-visible {
+  opacity: 1;
+}
+
+.sanaka-search__clear:focus-visible {
+  @include focus.ring(2px, -0.45rem);
+}
+
+.sanaka-search__input:hover {
+  border-color: rgba(237, 201, 120, 0.46);
+}
+
+.sanaka-search__input:focus {
+  border-color: rgba(237, 201, 120, 0.62);
+
+  background: rgba(29, 36, 48, 0.96);
+
+  box-shadow: 0 0 1.2rem rgba(237, 201, 120, 0.04);
+}
+
+.sanaka-search__input:focus-visible {
+  @include focus.field-ring;
+}
+
+// O portal da Matrix encosta o campo no botão de consulta.
+.sanaka-search--joined .sanaka-search__input {
+  display: block;
+  min-height: 3.2rem;
+  padding: 0.85rem 3.25rem 0.85rem 1rem;
+  border-color: rgba(237, 201, 120, 0.35);
+  border-right: 0;
+  background: #111720;
+  font: inherit;
+  box-shadow: none;
+  @media (max-width: 560px) {
+    border-right: 1px solid rgba(237, 201, 120, 0.35);
+    border-bottom: 0;
+  }
+}
+.sanaka-search--joined .sanaka-search__clear {
+  opacity: 1;
+  &:hover,
+  &:focus-visible {
+    background: var(--sanaka-gold-soft);
+    color: #111318;
+  }
+  &:focus-visible {
+    @include focus.ring(2px, -0.4rem, var(--sanaka-ivory));
+  }
+  &::before,
+  &::after {
+    height: 2px;
+  }
+}
+@media (forced-colors: active) {
+  .sanaka-search .sanaka-search__clear:is(:enabled, :hover, :focus-visible) {
+    background: ButtonFace;
+    color: ButtonText;
+    outline-color: Highlight;
+  }
+  .sanaka-search__clear::before,
+  .sanaka-search__clear::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
+
+// Posts também restaura o valor sem emitir eventos do FormControl.
+.sanaka-search__input:placeholder-shown + .sanaka-search__clear {
+  visibility: hidden;
+}
