@@ -2,7 +2,7 @@ import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular-
 import { of } from 'rxjs';
 import { NasaImagesService } from '../src/app/pages/matrix/rest-api/data-access/nasa-images.service';
 import { RestApiPortal } from '../src/app/pages/matrix/rest-api/rest-api-portal';
-import { translated, isolatedNavigation } from './catalog-providers';
+import { matrixPage } from './matrix-page';
 
 class CatalogImages extends NasaImagesService {
   override searchImages(query: string) {
@@ -15,13 +15,12 @@ export default {
   title: 'Matrix/Portal REST',
   component: RestApiPortal,
   decorators: [
-    translated,
-    isolatedNavigation,
+    ...matrixPage.decorators,
     applicationConfig({
       providers: [{ provide: NasaImagesService, useClass: CatalogImages }],
     }),
   ],
-  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  parameters: matrixPage.parameters,
 } satisfies Meta<RestApiPortal>;
 export const Default: StoryObj<RestApiPortal> = {
   name: 'Busca com botão e resposta vazia simulada',

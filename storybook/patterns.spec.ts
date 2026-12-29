@@ -1,3 +1,9 @@
+import { MATRIX_EXPERIMENTS } from '../src/app/pages/matrix/matrix-experiments';
+import {
+  checkBakeryOrder,
+  checkDeliveryQueue,
+  checkGameRound,
+} from '../testing/matrix-interactions';
 import { expectSearchAppearance } from '../testing/search-appearance';
 import { expect, test, type Page } from '@playwright/test';
 import patterns from './patterns.json';
@@ -6,9 +12,30 @@ async function openExample(page: Page, id: string) {
   await page.goto('/iframe.html?viewMode=story&id=' + id);
   await expect(page.locator('#storybook-root')).not.toBeEmpty();
 }
+// Óbolos e Portal REST mantêm os endereços originais do Storybook.
+const matrixStories = new Map(
+  MATRIX_EXPERIMENTS.filter((item) => item.status === 'available').map((item) => {
+    const slug = item.id === 'obolos' ? 'estudos' : item.id === 'rest-api' ? 'portal' : item.id;
+    return ['matrix-' + slug + '--default', item] as const;
+  }),
+);
+
 for (const [id, selectors] of Object.entries(patterns)) {
   test('renders the registered design system patterns in ' + id, async ({ page }) => {
     await openExample(page, id);
+    if (id.startsWith('matrix-')) {
+      const experiment = matrixStories.get(id);
+      const artwork = page.locator('.sanaka-atmosphere-hero__image');
+      await expect(artwork).toBeVisible();
+      if (experiment)
+        await expect(artwork).toHaveAttribute(
+          'src',
+          new RegExp('/images/matrix/' + experiment.id + '/'),
+        );
+      await expect
+        .poll(() => artwork.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBeGreaterThan(0);
+    }
     for (const selector of selectors)
       await expect(page.locator('#storybook-root').locator(selector).first()).toBeAttached();
   });
@@ -118,3 +145,41 @@ test('changes the theme while preserving form validation and geometry', async ({
   }
   expect(colors[0]).not.toBe(colors[1]);
 });
+
+test('covers every published Matrix route and keeps planned cards out of navigation', async ({
+  page,
+}) => {
+  await openExample(page, 'matrix-catalogo--default');
+  const links = page.locator('a.featured-experiment');
+  await expect(links).toHaveCount(matrixStories.size);
+  for (const [index, [id, experiment]] of [...matrixStories].entries()) {
+    expect(patterns).toHaveProperty(id);
+    const card = links.nth(index);
+    await expect(card).toBeVisible();
+    await expect(card).toHaveJSProperty('href', new URL(String(experiment.route), page.url()).href);
+  }
+  await expect(page.locator('.upcoming-list li')).toHaveCount(
+    MATRIX_EXPERIMENTS.filter((item) => item.status === 'planned').length,
+  );
+  await expect(page.locator('.upcoming-list a')).toHaveCount(0);
+});
+
+test('sends a message and receives a reply in the component example', async ({ page }) => {
+  await openExample(page, 'matrix-components--default');
+  await page.locator('#parent-message').fill('Olá, Matrix');
+  await page.locator('.message-control button').click();
+  await expect(page.locator('.received-value strong')).toContainText('Olá, Matrix');
+  await page.locator('.reply-options button').first().click();
+  await expect(page.locator('.return-panel--active strong')).toBeVisible();
+});
+
+for (const [id, check] of Object.entries({
+  jogo: checkGameRound,
+  entregas: checkDeliveryQueue,
+  padaria: checkBakeryOrder,
+})) {
+  test('shares the production interaction contract for ' + id, async ({ page }) => {
+    await openExample(page, 'matrix-' + id + '--default');
+    await check(page);
+  });
+}

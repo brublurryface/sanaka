@@ -1,3 +1,4 @@
+import { checkDeliveryQueue } from '../testing/matrix-interactions';
 import { expectReady } from './support/assertions';
 import { expect, test } from './support/site';
 
@@ -132,32 +133,5 @@ test('keeps delivery tiles uniform and highlights the next parcel as the queue a
 }) => {
   await page.goto('/matrix/entregas');
   await expectReady(page);
-  const queue = page.locator('.matrix-study-tile-grid');
-  const parcels = queue.locator('.matrix-study-tile-grid__tile');
-  await expect(parcels).toHaveCount(3);
-  await expect(parcels.first()).toContainText('Próxima a sair');
-  await expect(parcels.first()).toHaveCSS('background-color', 'rgb(29, 36, 48)');
-  await expect(parcels.nth(1)).toHaveCSS('background-color', 'rgb(22, 27, 34)');
-  const sizes = await parcels.evaluateAll((tiles) =>
-    tiles.map((tile) => {
-      const { width, height } = tile.getBoundingClientRect();
-      return `${width},${height}`;
-    }),
-  );
-  expect(new Set(sizes).size).toBe(1);
-
-  const nextName = await parcels.nth(1).locator('strong').innerText();
-  const remove = page.getByRole('button', { name: 'Retirar próxima encomenda', exact: true });
-  await remove.click();
-  await expect(parcels).toHaveCount(2);
-  await expect(parcels.first().locator('strong')).toHaveText(nextName);
-  await expect(parcels.first()).toContainText('Próxima a sair');
-  await expect(parcels.first()).toHaveCSS('background-color', 'rgb(29, 36, 48)');
-
-  await remove.click();
-  await remove.click();
-  const empty = queue.getByText('Nenhuma encomenda aguarda na fila.');
-  await expect(empty).toBeVisible();
-  await expect(empty).toHaveCSS('grid-column', '1 / -1');
-  await expect(remove).toBeDisabled();
+  await checkDeliveryQueue(page);
 });

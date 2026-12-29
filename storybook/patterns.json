@@ -25,5 +25,15 @@
   ],
   "matrix-portal--default": ["div[sanakaExperimentIntro]", ".sanaka-search--joined"],
   "fundamentos-identidade--default": [".sanaka-editorial-label"],
-  "fundamentos-portabilidade--default": ["div[sanakaFormField]", "button[sanakaFormSubmit]"]
+  "fundamentos-portabilidade--default": ["div[sanakaFormField]", "button[sanakaFormSubmit]"],
+  "matrix-catalogo--default": ["app-matrix-catalog", ".featured-experiment"],
+  "matrix-components--default": [
+    "app-matrix-flow-guide",
+    "app-matrix-message-node",
+    "app-matrix-code-carousel",
+    "section[appMatrixCodeExplorerFrame]"
+  ],
+  "matrix-jogo--default": ["app-jogo-lab", "mat-select.sanaka-select"],
+  "matrix-entregas--default": ["app-entregas-lab", ".matrix-study-tile-grid"],
+  "matrix-padaria--default": ["app-padaria-lab", "button[aria-describedby=\"bakery-menu-help\"]"]
 }

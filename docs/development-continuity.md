@@ -17,6 +17,12 @@ as duas composições no Chromium. **Fundamentos > Portabilidade** demonstra o t
 fictício com o formulário compartilhado. As pendências de paginação e estilos
 continuam separadas.
 
+Na [PR #146](https://github.com/brublurryface/sanaka/pull/146), a revisão após
+`f1e8a0c` completa a seção Matrix com o catálogo e os seis estudos disponíveis.
+Use o menu do Storybook para alternar entre as páginas. Jogo, Padaria e Entregas
+executam as mesmas verificações de interação no catálogo e na aplicação.
+Signals, Observables e Lifecycle permanecem planejados.
+
 ## Contratos de formulário em revisão
 
 Na [PR #145](https://github.com/brublurryface/sanaka/pull/145), a revisão após
