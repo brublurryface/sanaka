@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler, type RequestHandler } from 'express';
 
-import { NEWSLETTER_EMAIL_MAX_LENGTH, type NewsletterSignupRequest } from '../shared/newsletter';
+import { parseFormEmail, HONEYPOT_MAX_LENGTH } from '../shared/form-email';
+import type { NewsletterSignupRequest } from '../shared/newsletter';
 import { logProviderFailure } from './request-log-context';
 import { createRateLimiter } from './request-rate-limit';
 
@@ -60,24 +61,13 @@ function parseSignup(body: unknown): NewsletterSignupRequest | null {
   }
 
   const candidate = body as Record<string, unknown>;
-  const rawEmail = candidate['email'];
+  const email = parseFormEmail(candidate['email']);
   const website = candidate['website'] ?? '';
-
-  if (
-    typeof rawEmail !== 'string' ||
-    typeof website !== 'string' ||
-    candidate['consent'] !== true
-  ) {
-    return null;
-  }
-
-  const email = rawEmail.trim();
-
   if (
     !email ||
-    email.length > NEWSLETTER_EMAIL_MAX_LENGTH ||
-    website.length > NEWSLETTER_EMAIL_MAX_LENGTH ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)
+    typeof website !== 'string' ||
+    website.length > HONEYPOT_MAX_LENGTH ||
+    candidate['consent'] !== true
   ) {
     return null;
   }

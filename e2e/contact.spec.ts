@@ -50,6 +50,7 @@ for (const language of [
     const initial = await fieldGeometry();
 
     await name.focus();
+    await name.fill('   ');
     await page.keyboard.press('Tab');
     await expect(nameError).toBeVisible();
     await expect(emailError).toBeHidden();
@@ -62,6 +63,7 @@ for (const language of [
 
     await name.fill('Reader');
     await page.keyboard.press('Tab');
+    await email.fill('reader@localhost');
     await page.keyboard.press('Tab');
     await expect(emailError).toBeVisible();
     await expect(email).toHaveAccessibleDescription(language.emailErrorText);

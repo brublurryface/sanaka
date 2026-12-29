@@ -33,7 +33,7 @@
               #emailField="sanakaFormField"
               errorId="newsletter-email-error"
               descriptionId="newsletter-privacy"
-              [error]="'newsletter.errors.email' | transloco"
+              [error]="'newsletter.errors.email' | transloco: { limit: emailMaxLength }"
               [invalid]="form.controls.email.invalid && form.controls.email.touched"
             >
               <label class="sanaka-form-field__label">
@@ -45,7 +45,7 @@
                   formControlName="email"
                   autocomplete="email"
                   inputmode="email"
-                  [maxlength]="emailMaxLength"
+                  [attr.maxlength]="emailMaxLength"
                   [attr.aria-invalid]="emailField.invalid()"
                   [attr.aria-describedby]="emailField.describedBy()"
                 />

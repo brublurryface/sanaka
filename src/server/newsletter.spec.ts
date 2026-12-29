@@ -1,3 +1,4 @@
+import { boundaryEmail, invalidEmails } from '../../testing/form-email';
 import express from 'express';
 import { once } from 'node:events';
 import type { Server } from 'node:http';
@@ -127,6 +128,12 @@ describe('newsletter HTTP endpoints', () => {
     expect(response.status).toBe(202);
   });
 
+  it('accepts a normalized 254-character address', async () => {
+    const email = boundaryEmail(254);
+    expect((await submit({ ...validSignup, email: ' ' + email + ' ' })).status).toBe(202);
+    expect(JSON.parse(fetcher.mock.calls[0][1]?.body as string).email).toBe(email);
+  });
+
   it.each([
     null,
     [],
@@ -134,7 +141,7 @@ describe('newsletter HTTP endpoints', () => {
     { ...validSignup, email: '' },
     { ...validSignup, email: 10 },
     { ...validSignup, email: 'not-an-email' },
-    { ...validSignup, email: `${'a'.repeat(250)}@example.com` },
+    ...invalidEmails.map((email) => ({ ...validSignup, email })),
     { ...validSignup, consent: false },
     { ...validSignup, consent: 'true' },
     { ...validSignup, website: {} },

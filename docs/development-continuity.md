@@ -1,12 +1,21 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 25/12/2026, horário de São Paulo.
+Última conferência técnica: 28/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
-## Tipografia secundária em revisão
+## Contratos de formulário em revisão
+
+A [PR #144](https://github.com/brublurryface/sanaka/pull/144) entrou em `main` em
+`9afd33b`. A branch `fix/shared-form-validation` parte dessa revisão. Contato e
+Newsletter aplicam [o contrato de e-mail](architecture/shared-contracts.md#e-mail-de-contato-e-newsletter)
+no Angular e no servidor. Nome e Mensagem rejeitam espaços em branco antes do envio.
+Os testes locais cobrem os limites de 254 e 255 caracteres e o comportamento dos
+avisos nos dois idiomas. Confira a PR da branch para a revisão publicada e o CI.
+
+## Histórico da tipografia secundária
 
 Na [PR #144](https://github.com/brublurryface/sanaka/pull/144), a revisão após
 `6682164` substitui a arte de `/matrix/components` pela v4 aprovada pela autora.
@@ -98,11 +107,9 @@ O teste `e2e/editorial-hero.spec.ts` percorre as onze rotas.
 
 Revisar em entregas separadas, nesta ordem:
 
-1. Concluir a revisão visual dos contadores, estados vazios e textos secundários.
-2. Contratos de formulário, incluindo o limite de 254 caracteres do e-mail.
-3. Validação da paginação do WordPress.
-4. Sete estilos candidatos a remoção, confirmando usos dinâmicos e responsivos.
-5. Portabilidade do sistema visual com um tema fictício.
+1. Validação da paginação do WordPress.
+2. Sete estilos candidatos a remoção, confirmando usos dinâmicos e responsivos.
+3. Portabilidade do sistema visual com um tema fictício.
 
 ## Histórico dos avisos
 

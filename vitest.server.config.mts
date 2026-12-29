@@ -10,6 +10,7 @@ export default defineConfig({
       include: [
         'src/server/analytics-config.ts',
         'src/shared/analytics.ts',
+        'src/shared/form-email.ts',
         'src/server/newsletter.ts',
         'src/server/contact.ts',
         'src/server/contact-router.ts',

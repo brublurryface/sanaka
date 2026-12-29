@@ -96,6 +96,9 @@ Outros padrões com consumidores identificados:
   O componente reserva a altura do aviso traduzido e fornece a descrição do
   controle. A Newsletter reaproveita o aviso no checkbox de consentimento e
   mantém a informação de privacidade na descrição do e-mail.
+  A validação de e-mail usa [o contrato de entrada](shared-contracts.md#e-mail-de-contato-e-newsletter)
+  em ambos os formulários e nos respectivos endpoints. O componente visual recebe
+  a mensagem traduzida e o estado de erro de cada formulário.
 - [Layout e símbolo editorial](../../src/styles/_editorial-layout.scss).
   Saṃvit e 404 usam `layout.encounter-shell`. O Hamsa do artigo e o cookie do
   rodapé usam `layout.editorial-symbol` em seus próprios componentes.
