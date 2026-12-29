@@ -113,8 +113,7 @@
 }
 
 .contact-social:focus-visible,
-.contact-email:focus-visible,
-.contact-message button:focus-visible {
+.contact-email:focus-visible {
   @include focus.ring(1px, 4px);
 }
 
@@ -212,16 +211,6 @@
   margin-top: 2.25rem;
 }
 
-.contact-message__honeypot {
-  position: absolute;
-  left: -10000px;
-
-  width: 1px;
-  height: 1px;
-
-  overflow: hidden;
-}
-
 .contact-message__footer {
   display: flex;
   align-items: center;
@@ -234,40 +223,6 @@
 .contact-message__footer p {
   max-width: 22rem;
   margin: 0;
-}
-
-.contact-message button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-
-  flex-shrink: 0;
-
-  padding: 0.85rem 1.1rem;
-
-  border: 1px solid rgba(237, 201, 120, 0.56);
-  background: rgba(211, 166, 79, 0.08);
-
-  color: var(--sanaka-gold-soft);
-
-  cursor: pointer;
-
-  font-family: var(--sanaka-font-body);
-  font-size: var(--sanaka-type-editorial-label-size);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.contact-message button:hover:not(:disabled) {
-  border-color: var(--sanaka-gold-soft);
-  background: rgba(211, 166, 79, 0.14);
-}
-
-.contact-message button:disabled {
-  cursor: wait;
-
-  opacity: 0.58;
 }
 
 .contact-message__status {
@@ -301,10 +256,6 @@
   .contact-message__footer {
     align-items: stretch;
     flex-direction: column;
-  }
-
-  .contact-message button {
-    justify-content: center;
   }
 }
 

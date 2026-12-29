@@ -12,8 +12,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { NEWSLETTER_EMAIL_MAX_LENGTH } from '../../../../shared/newsletter';
+import { EMAIL_MAX_LENGTH } from '../../../../shared/form-email';
+import { requiredEmail } from '../../../shared/form-field/form-validators';
 import { isUnconfirmedFormError } from '../../../core/http/form-response';
+import { FormSubmit } from '../../../shared/form-field/form-submit';
+import { FormHoneypot } from '../../../shared/form-field/form-honeypot';
 import { FormField } from '../../../shared/form-field/form-field';
 import { NewsletterService } from './data-access/newsletter.service';
 
@@ -29,7 +32,7 @@ type NewsletterStatus =
 
 @Component({
   selector: 'app-newsletter-signup',
-  imports: [ReactiveFormsModule, TranslocoPipe, FormField],
+  imports: [ReactiveFormsModule, TranslocoPipe, FormField, FormSubmit, FormHoneypot],
   templateUrl: './newsletter-signup.html',
   styleUrl: './newsletter-signup.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,7 +42,7 @@ export class NewsletterSignup {
   private readonly destroyRef = inject(DestroyRef);
   private readonly formBuilder = inject(FormBuilder);
 
-  protected readonly emailMaxLength = NEWSLETTER_EMAIL_MAX_LENGTH;
+  protected readonly emailMaxLength = EMAIL_MAX_LENGTH;
   protected readonly status = signal<NewsletterStatus>('checking');
   protected readonly canSubmit = computed(() =>
     ['idle', 'rate-limited', 'unconfirmed', 'error'].includes(this.status()),
@@ -47,7 +50,7 @@ export class NewsletterSignup {
 
   // O consentimento começa desmarcado. Enviar o formulário de contato não cadastra ninguém aqui.
   protected readonly form = this.formBuilder.nonNullable.group({
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(this.emailMaxLength)]],
+    email: ['', requiredEmail],
     consent: [false, Validators.requiredTrue],
     website: [''],
   });

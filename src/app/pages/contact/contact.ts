@@ -5,6 +5,9 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { isUnconfirmedFormError } from '../../core/http/form-response';
+import { requiredEmail, requiredText } from '../../shared/form-field/form-validators';
+import { FormSubmit } from '../../shared/form-field/form-submit';
+import { FormHoneypot } from '../../shared/form-field/form-honeypot';
 import { FormField } from '../../shared/form-field/form-field';
 
 import { CONTACT_SOCIAL_LINKS } from './contact-social-links';
@@ -15,7 +18,7 @@ type ContactStatus = 'idle' | 'sending' | 'success' | 'rate-limited' | 'unconfir
 
 @Component({
   selector: 'app-contact',
-  imports: [EditorialHero, ReactiveFormsModule, TranslocoPipe, FormField],
+  imports: [EditorialHero, ReactiveFormsModule, TranslocoPipe, FormField, FormSubmit, FormHoneypot],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,13 +33,10 @@ export class Contact {
   protected readonly limits = CONTACT_LIMITS;
 
   protected readonly form = this.formBuilder.nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(CONTACT_LIMITS.name)]],
-    email: [
-      '',
-      [Validators.required, Validators.email, Validators.maxLength(CONTACT_LIMITS.email)],
-    ],
+    name: ['', [requiredText, Validators.maxLength(CONTACT_LIMITS.name)]],
+    email: ['', requiredEmail],
     subject: ['', [Validators.maxLength(CONTACT_LIMITS.subject)]],
-    message: ['', [Validators.required, Validators.maxLength(CONTACT_LIMITS.message)]],
+    message: ['', [requiredText, Validators.maxLength(CONTACT_LIMITS.message)]],
     website: [''],
   });
 
@@ -48,7 +48,7 @@ export class Contact {
 
     this.status.set('sending');
     this.contactService
-      .send(this.form.getRawValue())
+      .send({ ...this.form.getRawValue(), email: this.form.controls.email.value.trim() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ delivered, reason }) => {

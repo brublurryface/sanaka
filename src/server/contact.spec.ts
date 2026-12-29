@@ -1,3 +1,4 @@
+import { boundaryEmail, invalidEmails } from '../../testing/form-email';
 import type { Request, Response } from 'express';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONTACT_LIMITS, ContactMessage } from '../shared/contact';
@@ -97,14 +98,17 @@ describe('contact rate-limit regression', () => {
     }
   });
 
+  it.each(invalidEmails)('rejects malformed email %s before SMTP', async (email) => {
+    expect((await submit('', { email })).status).toHaveBeenCalledWith(400);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
   it.each(['name', 'email', 'subject', 'message'] as const)(
     'enforces the shared %s limit even when the browser is bypassed',
     async (field) => {
       const limit = CONTACT_LIMITS[field];
       const text = (length: number) =>
-        field === 'email'
-          ? `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(length - 193)}`
-          : 'x'.repeat(length);
+        field === 'email' ? boundaryEmail(length) : 'x'.repeat(length);
       expect((await submit('', { [field]: text(limit) })).status).toHaveBeenCalledWith(200);
       expect((await submit('', { [field]: text(limit + 1) })).status).toHaveBeenCalledWith(400);
       expect(sendMail).toHaveBeenCalledOnce();

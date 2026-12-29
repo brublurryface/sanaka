@@ -1,12 +1,13 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import nodemailer from 'nodemailer';
 import {
   CONTACT_LIMITS,
   CONTACT_SEND_TIMEOUT_MS,
-  ContactMessage,
-  ContactResponse,
+  type ContactMessage,
+  type ContactResponse,
 } from '../shared/contact';
 
+import { parseFormEmail, HONEYPOT_MAX_LENGTH } from '../shared/form-email';
 import { logProviderFailure } from './request-log-context';
 import { createRateLimiter } from './request-rate-limit';
 
@@ -41,19 +42,12 @@ function parseContactPayload(body: unknown): ContactMessage | null {
 
   const candidate = body as Record<string, unknown>;
   const name = readText(candidate['name'], CONTACT_LIMITS.name);
-  const email = readText(candidate['email'], CONTACT_LIMITS.email);
+  const email = parseFormEmail(candidate['email']);
   const subject = readText(candidate['subject'] ?? '', CONTACT_LIMITS.subject);
   const message = readText(candidate['message'], CONTACT_LIMITS.message);
-  const website = readText(candidate['website'] ?? '', CONTACT_LIMITS.email);
+  const website = readText(candidate['website'] ?? '', HONEYPOT_MAX_LENGTH);
 
-  if (
-    !name ||
-    !email ||
-    !message ||
-    subject === null ||
-    website === null ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)
-  ) {
+  if (!name || !email || !message || subject === null || website === null) {
     return null;
   }
 

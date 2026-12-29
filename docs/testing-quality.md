@@ -39,7 +39,7 @@ na revisão. Elevar um limite exige evidência de cobertura efetivamente atingid
 
 ## Auditoria do escopo do servidor
 
-O inventário de `src/server` e `src/shared` identificou 16 módulos incluídos no relatório
+O inventário de `src/server` e `src/shared` identificou 17 módulos incluídos no relatório
 unitário e três exclusões explícitas:
 
 - `src/server/legacy-wordpress-data.ts`: inventário declarativo de URLs e IDs. Os destinos

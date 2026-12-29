@@ -139,18 +139,14 @@
         </label>
       </div>
 
-      <label class="contact-message__honeypot" aria-hidden="true">
-        Website
-        <input type="text" formControlName="website" autocomplete="off" tabindex="-1" />
-      </label>
+      <div sanakaFormHoneypot [control]="form.controls.website">Website</div>
 
       <div class="contact-message__footer">
         <p class="sanaka-metadata">{{ 'contact.form.privacy' | transloco }}</p>
-        <button type="submit" [disabled]="status() === 'sending'">
+        <button sanakaFormSubmit [disabled]="status() === 'sending'">
           {{
             (status() === 'sending' ? 'contact.form.sending' : 'contact.form.submit') | transloco
           }}
-          <span aria-hidden="true">→</span>
         </button>
       </div>
 

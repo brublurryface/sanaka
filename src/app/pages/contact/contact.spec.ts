@@ -1,3 +1,4 @@
+import { boundaryEmail, invalidEmails } from '../../../../testing/form-email';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { provideTransloco, TranslocoLoader } from '@jsverse/transloco';
@@ -147,6 +148,27 @@ describe('Contact', () => {
     );
   });
 
+  it.each([...invalidEmails.map((email) => ({ email })), { name: '   ' }, { message: '   ' }])(
+    'blocks invalid contact data %j before sending',
+    (fields) => {
+      const compiled = fixture.nativeElement as HTMLElement;
+      for (const [name, value] of Object.entries({
+        name: 'Reader',
+        email: 'reader@example.test',
+        message: 'Hello',
+        ...fields,
+      })) {
+        setInputValue(compiled, `[formControlName="${name}"]`, value);
+      }
+      compiled.querySelector('form')?.dispatchEvent(new Event('submit'));
+      fixture.detectChanges();
+      expect(contactService.send).not.toHaveBeenCalled();
+      expect(compiled.querySelector('[aria-invalid="true"]')?.getAttribute('formControlName')).toBe(
+        Object.keys(fields)[0],
+      );
+    },
+  );
+
   it.each(['name', 'email', 'subject', 'message'] as const)(
     'should keep the %s control and validator aligned with the shared contract',
     (field) => {
@@ -164,9 +186,7 @@ describe('Contact', () => {
           setInputValue(compiled, `[formControlName="${name}"]`, value);
       };
       const text = (length: number) =>
-        field === 'email'
-          ? `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(length - 193)}`
-          : 'x'.repeat(length);
+        field === 'email' ? boundaryEmail(length) : 'x'.repeat(length);
       fillValid();
       setInputValue(compiled, selector, text(limit));
       compiled.querySelector('form')?.dispatchEvent(new Event('submit'));
@@ -177,6 +197,14 @@ describe('Contact', () => {
       expect(contactService.send).toHaveBeenCalledOnce();
     },
   );
+
+  it('keeps the hidden website control connected to the contact payload', () => {
+    setInputValue(fixture.nativeElement, 'input[name="website"]', 'example.test');
+    submitValidMessage();
+    expect(contactService.send).toHaveBeenCalledWith(
+      expect.objectContaining({ website: 'example.test' }),
+    );
+  });
 
   function submitValidMessage(): HTMLElement {
     const compiled = fixture.nativeElement as HTMLElement;

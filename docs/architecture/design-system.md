@@ -96,6 +96,19 @@ Outros padrões com consumidores identificados:
   O componente reserva a altura do aviso traduzido e fornece a descrição do
   controle. A Newsletter reaproveita o aviso no checkbox de consentimento e
   mantém a informação de privacidade na descrição do e-mail.
+  A validação de e-mail usa [o contrato de entrada](shared-contracts.md#e-mail-de-contato-e-newsletter)
+  em ambos os formulários e nos respectivos endpoints. O componente visual recebe
+  a mensagem traduzida e o estado de erro de cada formulário.
+- [Botão de envio](../../src/app/shared/form-field/form-submit.ts). Em Contato e Newsletter,
+  use `button[sanakaFormSubmit]` com o texto traduzido e a propriedade `disabled`.
+  O componente mantém o botão HTML, a seta decorativa e a classe `sanaka-form-submit`.
+  O [Sass dos formulários](../../src/styles/_form-field.scss) reúne as medidas, a tipografia
+  e os estados de interação de Contato. A grade da Newsletter posiciona o botão sem
+  redefinir a aparência do campo ou da ação.
+- [Campo antispam](../../src/app/shared/form-field/form-honeypot.ts). Use
+  `div[sanakaFormHoneypot]` com `[control]="form.controls.website"` e o rótulo interno.
+  O controle permanece no formulário, oculto e fora da ordem de foco. A decisão sobre
+  o envio permanece no servidor.
 - [Layout e símbolo editorial](../../src/styles/_editorial-layout.scss).
   Saṃvit e 404 usam `layout.encounter-shell`. O Hamsa do artigo e o cookie do
   rodapé usam `layout.editorial-symbol` em seus próprios componentes.
@@ -298,6 +311,10 @@ de exibição em `invalid`. Ligue `aria-invalid` a `invalid()` e
 `aria-describedby` a `describedBy()` da referência `sanakaFormField`.
 `descriptionId` pode indicar uma descrição que precisa continuar associada
 ao campo em ambos os estados. A tela mantém a validação e o envio.
+
+Em **Controles > Botão de envio**, o [exemplo](../../storybook/form-submit.stories.ts)
+mostra o botão disponível e durante o envio. Use Controls para variar o texto
+e Tab para inspecionar o foco. O catálogo não faz requisições de formulário.
 
 Em **Avisos > Retentativa**, os [dois exemplos](../../storybook/retry-notice.stories.ts)
 mostram os alinhamentos **Padrão** e **Centralizado**. Edite `message` e

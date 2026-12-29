@@ -60,7 +60,7 @@ for (const { locale, newsletter } of [
     await expect.poll(geometry).toEqual(before);
     await expect(email).toHaveAccessibleName(newsletter.email);
     await expect(email).toHaveAccessibleDescription(
-      `${newsletter.errors.email} ${newsletter.privacy}`,
+      `${newsletter.errors.email.replace('{{limit}}', '254')} ${newsletter.privacy}`,
     );
     await expect(consent).toHaveAccessibleDescription(newsletter.errors.consent);
     const [labelBox, labelText, emailBox, errorBox, submitBox] = await geometry();
@@ -80,6 +80,9 @@ for (const { locale, newsletter } of [
       expect(submitBox.top + submitBox.height).toBeCloseTo(emailBox.top + emailBox.height, 0);
     }
 
+    await email.fill('reader@localhost');
+    await expect(emailError).toBeVisible();
+    await expect.poll(geometry).toEqual(before);
     await email.fill('reader@example.test');
     await consent.check();
     await expect(emailError).toBeHidden();

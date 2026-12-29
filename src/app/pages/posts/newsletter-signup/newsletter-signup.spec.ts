@@ -1,3 +1,4 @@
+import { boundaryEmail, invalidEmails } from '../../../../../testing/form-email';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTransloco, TranslocoLoader, TranslocoService } from '@jsverse/transloco';
@@ -96,9 +97,7 @@ describe('NewsletterSignup', () => {
     expect(element.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked).toBe(false);
     expect(element.querySelector<HTMLInputElement>('input[type="email"]')?.maxLength).toBe(254);
     expect(element.querySelector('input[formControlName="name"]')).toBeNull();
-    expect(
-      element.querySelector('input[formControlName="website"]')?.getAttribute('tabindex'),
-    ).toBe('-1');
+    expect(element.querySelector('input[name="website"]')?.getAttribute('tabindex')).toBe('-1');
     expect(service.subscribe).not.toHaveBeenCalled();
   });
 
@@ -133,9 +132,9 @@ describe('NewsletterSignup', () => {
     );
   });
 
-  it('rejects an invalid email even when consent is checked', async () => {
+  it.each(['invalid', ...invalidEmails])('rejects %s even with consent', async (email) => {
     await render();
-    fillEmail('invalid');
+    fillEmail(email);
     giveConsent();
     submit();
 
@@ -143,6 +142,14 @@ describe('NewsletterSignup', () => {
     expect(element.querySelector('#newsletter-email-error')?.getAttribute('aria-hidden')).toBe(
       'false',
     );
+  });
+
+  it('accepts an address at the 254-character limit', async () => {
+    await render();
+    fillEmail(boundaryEmail(254));
+    giveConsent();
+    submit();
+    expect(service.subscribe).toHaveBeenCalledOnce();
   });
 
   it('normalizes the email and asks the reader to confirm, without announcing a confirmed subscription', async () => {
@@ -158,6 +165,19 @@ describe('NewsletterSignup', () => {
     });
     expect(element.querySelector('[role="status"]')?.textContent).toContain('Confira seu e-mail');
     expect(element.querySelector('form')).toBeNull();
+  });
+
+  it('keeps the hidden website control connected to the signup payload', async () => {
+    await render();
+    fillEmail();
+    giveConsent();
+    const website = element.querySelector<HTMLInputElement>('input[name="website"]')!;
+    website.value = 'example.test';
+    website.dispatchEvent(new Event('input'));
+    submit();
+    expect(service.subscribe).toHaveBeenCalledWith(
+      expect.objectContaining({ website: 'example.test' }),
+    );
   });
 
   it('disables interaction and ignores duplicate submits while a request is pending', async () => {

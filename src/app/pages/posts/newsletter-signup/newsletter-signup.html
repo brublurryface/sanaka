@@ -33,7 +33,7 @@
               #emailField="sanakaFormField"
               errorId="newsletter-email-error"
               descriptionId="newsletter-privacy"
-              [error]="'newsletter.errors.email' | transloco"
+              [error]="'newsletter.errors.email' | transloco: { limit: emailMaxLength }"
               [invalid]="form.controls.email.invalid && form.controls.email.touched"
             >
               <label class="sanaka-form-field__label">
@@ -45,18 +45,17 @@
                   formControlName="email"
                   autocomplete="email"
                   inputmode="email"
-                  [maxlength]="emailMaxLength"
+                  [attr.maxlength]="emailMaxLength"
                   [attr.aria-invalid]="emailField.invalid()"
                   [attr.aria-describedby]="emailField.describedBy()"
                 />
               </label>
             </div>
-            <button class="newsletter__submit" type="submit" [disabled]="!canSubmit()">
+            <button class="newsletter__submit" sanakaFormSubmit [disabled]="!canSubmit()">
               {{
                 (status() === 'submitting' ? 'newsletter.submitting' : 'newsletter.submit')
                   | transloco
               }}
-              <span aria-hidden="true">→</span>
             </button>
           </div>
 
@@ -79,10 +78,9 @@
             </label>
           </div>
 
-          <label class="newsletter__honeypot" aria-hidden="true">
+          <div sanakaFormHoneypot [control]="form.controls.website">
             {{ 'newsletter.website' | transloco }}
-            <input type="text" formControlName="website" autocomplete="off" tabindex="-1" />
-          </label>
+          </div>
 
           <p id="newsletter-privacy" class="newsletter__privacy sanaka-metadata">
             {{ 'newsletter.privacy' | transloco }}
