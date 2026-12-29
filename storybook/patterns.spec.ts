@@ -1,3 +1,4 @@
+import { AxeBuilder } from '@axe-core/playwright';
 import { MATRIX_EXPERIMENTS } from '../src/app/pages/matrix/matrix-experiments';
 import {
   checkBakeryOrder,
@@ -20,6 +21,26 @@ const matrixStories = new Map(
   }),
 );
 
+async function checkAccessibility(page: Page) {
+  // A troca do trecho de código usa uma transição de opacidade.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .map((animation) => animation.finished),
+    );
+  });
+  const { violations } = await new AxeBuilder({ page })
+    .include('#storybook-root')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
+  ).toEqual([]);
+}
+
 for (const [id, selectors] of Object.entries(patterns)) {
   test('renders the registered design system patterns in ' + id, async ({ page }) => {
     await openExample(page, id);
@@ -38,6 +59,7 @@ for (const [id, selectors] of Object.entries(patterns)) {
     }
     for (const selector of selectors)
       await expect(page.locator('#storybook-root').locator(selector).first()).toBeAttached();
+    await checkAccessibility(page);
   });
 }
 
@@ -183,3 +205,53 @@ for (const [id, check] of Object.entries({
     await check(page);
   });
 }
+
+for (const [story, state] of [
+  ['loading', 'loading'],
+  ['success', 'success'],
+  ['recovery', 'error'],
+]) {
+  test('previews the isolated portal in ' + state, async ({ page }) => {
+    const requests: string[] = [];
+    await page.route('https://**/*', (route) => {
+      requests.push(route.request().url());
+      return route.abort();
+    });
+    await openExample(page, 'matrix-portal--' + story);
+    await expect(page.locator('.portal--' + state)).toBeVisible();
+    if (state === 'loading')
+      await expect(page.locator('.portal')).toHaveAttribute('aria-busy', 'true');
+    if (state === 'error') {
+      const notice = page.getByRole('alert');
+      await expect(notice).toHaveCount(1);
+      await expect(page.locator('.portal-announcement')).toHaveText('');
+      await page.locator('#image-query').fill('consulta diferente');
+      await checkAccessibility(page);
+      await notice.getByRole('button').click();
+      await expect(notice).toHaveCount(0);
+      await expect(page.locator('#image-query')).toHaveValue('Orion nebula');
+    }
+    if (state !== 'loading') {
+      await expect(page.locator('.portal--success .portal__image--ready')).toBeVisible();
+      await expect(page.locator('.image-caption h3')).toHaveText('Constelação de Sanaka');
+    }
+    await checkAccessibility(page);
+    expect(requests).toEqual([]);
+  });
+}
+
+test('documents resolved control tokens without clipping their names', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await openExample(page, 'fundamentos-controles--default');
+  const tokens = page.locator('app-control-tokens dt');
+  for (const name of ['control-border', 'search-focus-shadow', 'select-height', 'form-height']) {
+    const term = tokens.filter({ hasText: '--sanaka-' + name });
+    await expect(term).toBeVisible();
+    const value = await term.evaluate((node) =>
+      getComputedStyle(document.documentElement).getPropertyValue(node.textContent!.trim()).trim(),
+    );
+    expect(value).not.toBe('');
+    await expect(term.locator('xpath=following-sibling::dd')).toHaveText(value);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

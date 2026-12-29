@@ -7,13 +7,13 @@ $outline-width: 2px;
   box-sizing: border-box;
   width: 100%;
 
-  @include focus.ring(1px, -1px, rgba(237, 201, 120, 0.28));
+  @include focus.ring(1px, -1px, var(--sanaka-control-border));
 
-  background: rgba(22, 27, 34, 0.92);
+  background: var(--sanaka-control-surface);
 
   color: var(--sanaka-ivory);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--sanaka-select-font-size);
 
   @include mat.select-overrides(
     (
@@ -22,14 +22,14 @@ $outline-width: 2px;
       enabled-arrow-color: var(--sanaka-gold-soft),
       disabled-arrow-color: var(--sanaka-ivory-muted),
       trigger-text-font: var(--sanaka-font-body),
-      trigger-text-size: 0.9rem,
+      trigger-text-size: var(--sanaka-select-font-size),
     )
   );
 
   .mat-mdc-select-trigger {
     box-sizing: border-box;
-    min-height: 2.9rem;
-    padding-inline: 0.75rem;
+    min-height: var(--sanaka-select-height);
+    padding-inline: var(--sanaka-select-padding);
   }
 }
 
@@ -53,7 +53,7 @@ div.mat-mdc-select-panel.sanaka-select-panel {
     (
       label-text-color: var(--sanaka-ivory),
       label-text-font: var(--sanaka-font-body),
-      label-text-size: 0.9rem,
+      label-text-size: var(--sanaka-select-font-size),
       selected-state-label-text-color: var(--sanaka-gold-soft),
       selected-state-layer-color: var(--sanaka-surface-soft),
       focus-state-layer-color: var(--sanaka-gold-soft),

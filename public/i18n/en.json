@@ -1431,8 +1431,7 @@
         "announcement": {
           "loading": "Request started. The portal is loading.",
           "success": "The image {{ title }} has loaded.",
-          "empty": "The request finished without a displayable image.",
-          "error": "The request finished with an error."
+          "empty": "The request finished without a displayable image."
         }
       },
       "inspector": {

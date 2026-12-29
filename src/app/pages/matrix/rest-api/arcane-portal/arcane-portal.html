@@ -91,12 +91,13 @@
 </div>
 
 @if (phase === 'error') {
-  <div class="portal-retry">
-    <p class="sanaka-retry-message">{{ 'matrix.rest.portal.error.text' | transloco }}</p>
-    <button class="sanaka-outlined-button" type="button" (click)="retryRequested.emit()">
-      {{ 'common.actions.retry' | transloco }}
-    </button>
-  </div>
+  <div
+    sanakaRetryNotice
+    class="portal-retry"
+    [message]="'matrix.rest.portal.error.text' | transloco"
+    [actionLabel]="'common.actions.retry' | transloco"
+    (retryRequested)="retryRequested.emit()"
+  ></div>
 }
 
 <p class="portal-announcement" aria-live="polite" aria-atomic="true">
@@ -116,9 +117,6 @@
     }
     @case ('empty') {
       {{ 'matrix.rest.portal.announcement.empty' | transloco }}
-    }
-    @case ('error') {
-      {{ 'matrix.rest.portal.announcement.error' | transloco }}
     }
   }
 </p>

@@ -85,6 +85,24 @@ html {
   --sanaka-space-page-hero-block: clamp(4rem, 8vw, 7rem);
   --sanaka-space-page-content-start: 1.75rem;
 
+  /* Busca e seletor compartilham superfície e contorno em repouso. */
+  --sanaka-control-border: rgba(237, 201, 120, 0.28);
+  --sanaka-control-surface: rgba(22, 27, 34, 0.92);
+  --sanaka-control-motion: 180ms ease;
+  --sanaka-select-height: 2.9rem;
+  --sanaka-select-padding: 0.75rem;
+  --sanaka-select-font-size: 0.9rem;
+  --sanaka-search-padding: 0.95rem 3rem 0.95rem 1rem;
+  --sanaka-search-clear-size: 3rem;
+  --sanaka-search-hover-border: rgba(237, 201, 120, 0.46);
+  --sanaka-search-focus-border: rgba(237, 201, 120, 0.62);
+  --sanaka-search-focus-surface: rgba(29, 36, 48, 0.96);
+  --sanaka-search-focus-shadow: 0 0 1.2rem rgba(237, 201, 120, 0.04);
+  --sanaka-search-joined-border: rgba(237, 201, 120, 0.35);
+  --sanaka-search-joined-surface: #111720;
+  --sanaka-search-joined-padding: 0.85rem 3.25rem 0.85rem 1rem;
+  --sanaka-search-joined-height: 3.2rem;
+
   --sanaka-form-gap: 0.55rem;
   --sanaka-form-height: 3.25rem;
   --sanaka-form-padding: 0.8rem 0.9rem;

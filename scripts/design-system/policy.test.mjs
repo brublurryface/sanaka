@@ -53,3 +53,18 @@ test('keeps numeric study controls scoped to Matrix studies', () => {
     [],
   );
 });
+
+test('flags the old portal retry markup and preserves standalone alerts', () => {
+  const message = '<p class="sanaka-retry-message">Falhou</p>';
+  assert.equal(
+    inspectTemplate(
+      message + '<button class="sanaka-outlined-button">Repetir</button>',
+      'portal.html',
+    ).issues.length,
+    1,
+  );
+  assert.deepEqual(
+    inspectTemplate(message.replace('<p ', '<p role="alert" '), 'more.html').issues,
+    [],
+  );
+});

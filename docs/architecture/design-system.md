@@ -85,7 +85,7 @@ apontam para os arquivos que passam a manter os padrões.
 Outros padrões com consumidores identificados:
 
 - [Aviso de retentativa](../../src/app/shared/retry-notice/retry-notice.ts).
-  Posts, artigo, Sobre e Sanaka-loka usam `sanakaRetryNotice`. A
+  Posts, artigo, Sobre, Sanaka-loka e Portal REST usam `sanakaRetryNotice`. A
   [folha de ações editoriais](../../src/styles/_editorial-actions.scss)
   define `sanaka-retry-message` e `sanaka-outlined-button`. A única variação
   do aviso é o alinhamento de texto e botão. Use o modificador
@@ -332,6 +332,43 @@ build próprio em `dist/design-system`, gerado por `npm run build:storybook`.
 WebKit com perfil móvel. Para instalar os navegadores localmente, use
 `npx playwright install chromium webkit`.
 
+## Tokens de controles
+
+Em **Fundamentos > Controles**, o [exemplo](../../storybook/control-tokens.stories.ts)
+consulta as propriedades computadas de `:root` ao montar a página. A fonte dos
+valores é [styles.scss](../../src/styles.scss). Ao mudar a identidade, preserve
+os papéis das cores e revise o contraste em cada estado.
+
+| Prefixo             | Responsabilidade                                                                             | Onde conferir                     |
+| ------------------- | -------------------------------------------------------------------------------------------- | --------------------------------- |
+| `--sanaka-control-` | Superfície e contorno comuns à busca e ao seletor em repouso, além da transição de controles | Posts, Jogo e Padaria             |
+| `--sanaka-search-`  | Espaço, ação de limpeza, foco e variante com botão                                           | Posts e Portal REST               |
+| `--sanaka-select-`  | Tipo e medidas do seletor, inclusive o texto das opções no painel                            | Posts, Jogo e Padaria             |
+| `--sanaka-form-`    | Campos, avisos e envio                                                                       | Contato, Newsletter e tema Jardim |
+
+O seletor recebe o contorno por dentro, enquanto a busca usa uma borda. A
+composição com botão da Matrix usa superfície própria para a junção. Mantenha
+a largura da área de limpeza dentro da reserva lateral do texto. Confira a
+navegação com teclado, a preferência de movimento reduzido e a largura do painel.
+
+## Evidências visuais e acessibilidade
+
+O [teste de formulário](../../storybook/form-field.spec.ts) compara o recorte do
+campo na mesma execução, com e sem aviso. A posição dos elementos vizinhos tem
+verificação separada. A comparação detecta deformações entre estados. Uma
+mudança comum a todos os estados ainda exige revisão contra a versão aprovada.
+
+O [teste de padrões](../../storybook/patterns.spec.ts) executa axe-core na raiz
+do exemplo após as transições. As regras automatizadas abrangem critérios de
+nível A e AA das WCAG 2.0 e 2.1 nos exemplos registrados e nos estados simulados
+do portal. Elementos fora da raiz, casos inconclusivos e a experiência de
+leitura precisam de revisão manual. O painel do seletor, montado fora da raiz,
+tem verificações próprias de teclado, contraste de estilos e alinhamento.
+
+Ao repetir uma consulta no portal, o aviso compartilhado anuncia o erro.
+A região de atualização do portal fica vazia nesse estado para evitar anúncio
+duplicado. A página recupera a consulta enviada mesmo após editar o campo.
+
 ## Inventário e revisão
 
 Execute `npm run design-system:inventory` antes de editar. Ele lista os componentes
@@ -343,7 +380,7 @@ navegador. Serviços, stores e contratos de dados continuam nos testes da aplica
 | Exemplo no catálogo      | Implementação e consumidores                                                                                                       | O que comparar                                                                                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Controles / Busca        | [SearchField](../../src/app/shared/search-field/search-field.ts) e [estilos](../../src/styles/_search.scss) em Posts e Portal REST | O campo recebe o foco após limpar. Posts controla a pesquisa pela rota. O portal mantém o botão unido com `sanaka-search--joined` e decide quando consultar. |
-| Matrix / Portal REST     | [Portal](../../storybook/portal.stories.ts) com a introdução do experimento                                                        | Campo, botão e retorno vazio com serviço simulado, sem consultar a NASA.                                                                                     |
+| Matrix / Portal REST     | [Portal](../../storybook/portal.stories.ts) com a introdução do experimento                                                        | Campo, botão, resposta vazia, espera, arte local e recuperação após 503. Veja o [contrato do Portal](../../storybook/portal.mdx).                            |
 | Matrix / Catálogo        | [Catálogo](../../storybook/catalog.stories.ts)                                                                                     | A ordem e os destinos correspondem aos estudos disponíveis. Os planejados ficam sem links.                                                                   |
 | Matrix / Componentes     | [Componentes](../../storybook/components.stories.ts)                                                                               | Envie uma mensagem e confira a resposta do filho, o guia e o código.                                                                                         |
 | Matrix / Jogo            | [Jogo](../../storybook/jogo.stories.ts)                                                                                            | Compare os dois seletores, o foco pelo teclado, a entrada inválida e o resultado da rodada.                                                                  |

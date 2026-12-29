@@ -6,6 +6,29 @@ As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da 
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
+## Primeira revisão do design system
+
+A branch `feat/design-system-foundations` parte de `05c7324` da PR #146.
+Verifique a base no GitHub antes de integrar. A revisão encontrou contraste de
+4,36 para 1 nas instruções inativas de Componentes em Chromium. A correção usa
+a cor secundária da paleta. O Portal REST agora compartilha o aviso de erro.
+O teste de Jogo recebeu texto vazio no Storybook antes da primeira interação.
+O catálogo agora carrega o dicionário ativo antes de montar componentes traduzidos.
+Site e catálogo verificam Pedra, Tesoura e Pão antes de alterar os seletores.
+Veja [tokens e evidências de revisão](architecture/design-system.md#tokens-de-controles).
+
+### Sequência de revisão com a autora
+
+1. Conferir Fundamentos, busca e seletor, contraste das etapas e estados do Portal REST em desktop e mobile. Registrar variações intencionais e ajustes.
+2. Completar o inventário de valores recorrentes de tipografia, sombra, movimento e espaço. Extrair somente papéis reutilizados. Revisar os sete candidatos da #113.
+3. Revisar a grade, a navegação por etapas e o histórico da Matrix. Separar controles genéricos dos que dependem das regras dos estudos.
+4. Documentar contratos, consumidores, estados e limites dos demais componentes. Usar Controls para diferenças de conteúdo.
+5. Definir com a autora as referências visuais estáveis. Comparar capturas em ambiente reproduzível e revisar mudanças antes de atualizar as referências.
+6. Ampliar a análise de acessibilidade para painéis externos, zoom, teclado e leitor de tela. Registrar o que a automação não cobre.
+7. Estender as regras de reutilização com exemplos reais de regressão e casos legítimos antes de bloquear novos padrões.
+8. Revisar a identidade do gerenciador do Storybook com a autora. O catálogo já inicia em Fundamentos.
+9. Validar a portabilidade com um consumidor Angular independente antes de decidir sobre publicação de biblioteca.
+
 ## Catálogo e reutilização
 
 A branch `feat/design-system-governance` parte de `d189c2d` da PR #145.
