@@ -198,6 +198,14 @@ describe('Contact', () => {
     },
   );
 
+  it('keeps the hidden website control connected to the contact payload', () => {
+    setInputValue(fixture.nativeElement, 'input[name="website"]', 'example.test');
+    submitValidMessage();
+    expect(contactService.send).toHaveBeenCalledWith(
+      expect.objectContaining({ website: 'example.test' }),
+    );
+  });
+
   function submitValidMessage(): HTMLElement {
     const compiled = fixture.nativeElement as HTMLElement;
     setInputValue(compiled, '[formControlName="name"]', 'Reader');

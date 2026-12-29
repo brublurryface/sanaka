@@ -6,6 +6,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { isUnconfirmedFormError } from '../../core/http/form-response';
 import { requiredEmail, requiredText } from '../../shared/form-field/form-validators';
+import { FormSubmit } from '../../shared/form-field/form-submit';
+import { FormHoneypot } from '../../shared/form-field/form-honeypot';
 import { FormField } from '../../shared/form-field/form-field';
 
 import { CONTACT_SOCIAL_LINKS } from './contact-social-links';
@@ -16,7 +18,7 @@ type ContactStatus = 'idle' | 'sending' | 'success' | 'rate-limited' | 'unconfir
 
 @Component({
   selector: 'app-contact',
-  imports: [EditorialHero, ReactiveFormsModule, TranslocoPipe, FormField],
+  imports: [EditorialHero, ReactiveFormsModule, TranslocoPipe, FormField, FormSubmit, FormHoneypot],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

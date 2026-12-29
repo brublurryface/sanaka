@@ -51,12 +51,11 @@
                 />
               </label>
             </div>
-            <button class="newsletter__submit" type="submit" [disabled]="!canSubmit()">
+            <button class="newsletter__submit" sanakaFormSubmit [disabled]="!canSubmit()">
               {{
                 (status() === 'submitting' ? 'newsletter.submitting' : 'newsletter.submit')
                   | transloco
               }}
-              <span aria-hidden="true">→</span>
             </button>
           </div>
 
@@ -79,10 +78,9 @@
             </label>
           </div>
 
-          <label class="newsletter__honeypot" aria-hidden="true">
+          <div sanakaFormHoneypot [control]="form.controls.website">
             {{ 'newsletter.website' | transloco }}
-            <input type="text" formControlName="website" autocomplete="off" tabindex="-1" />
-          </label>
+          </div>
 
           <p id="newsletter-privacy" class="newsletter__privacy sanaka-metadata">
             {{ 'newsletter.privacy' | transloco }}

@@ -8,6 +8,12 @@ publicado antes de retomar, pois este arquivo é um registro de validação loca
 
 ## Contratos de formulário em revisão
 
+Na [PR #145](https://github.com/brublurryface/sanaka/pull/145), a revisão após
+`6aac060` adota Contato como referência para os campos e botões da Newsletter.
+O [mapa do design system](architecture/design-system.md) registra o botão de envio
+e o campo antispam compartilhados. O teste `e2e/form-appearance.spec.ts` compara
+as duas páginas em desktop e mobile. Confira no Storybook **Controles > Botão de envio**.
+
 A [PR #144](https://github.com/brublurryface/sanaka/pull/144) entrou em `main` em
 `9afd33b`. A branch `fix/shared-form-validation` parte dessa revisão. Contato e
 Newsletter aplicam [o contrato de e-mail](architecture/shared-contracts.md#e-mail-de-contato-e-newsletter)

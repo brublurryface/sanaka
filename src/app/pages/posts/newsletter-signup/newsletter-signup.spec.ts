@@ -97,9 +97,7 @@ describe('NewsletterSignup', () => {
     expect(element.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked).toBe(false);
     expect(element.querySelector<HTMLInputElement>('input[type="email"]')?.maxLength).toBe(254);
     expect(element.querySelector('input[formControlName="name"]')).toBeNull();
-    expect(
-      element.querySelector('input[formControlName="website"]')?.getAttribute('tabindex'),
-    ).toBe('-1');
+    expect(element.querySelector('input[name="website"]')?.getAttribute('tabindex')).toBe('-1');
     expect(service.subscribe).not.toHaveBeenCalled();
   });
 
@@ -167,6 +165,19 @@ describe('NewsletterSignup', () => {
     });
     expect(element.querySelector('[role="status"]')?.textContent).toContain('Confira seu e-mail');
     expect(element.querySelector('form')).toBeNull();
+  });
+
+  it('keeps the hidden website control connected to the signup payload', async () => {
+    await render();
+    fillEmail();
+    giveConsent();
+    const website = element.querySelector<HTMLInputElement>('input[name="website"]')!;
+    website.value = 'example.test';
+    website.dispatchEvent(new Event('input'));
+    submit();
+    expect(service.subscribe).toHaveBeenCalledWith(
+      expect.objectContaining({ website: 'example.test' }),
+    );
   });
 
   it('disables interaction and ignores duplicate submits while a request is pending', async () => {

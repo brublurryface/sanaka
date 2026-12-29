@@ -15,6 +15,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { EMAIL_MAX_LENGTH } from '../../../../shared/form-email';
 import { requiredEmail } from '../../../shared/form-field/form-validators';
 import { isUnconfirmedFormError } from '../../../core/http/form-response';
+import { FormSubmit } from '../../../shared/form-field/form-submit';
+import { FormHoneypot } from '../../../shared/form-field/form-honeypot';
 import { FormField } from '../../../shared/form-field/form-field';
 import { NewsletterService } from './data-access/newsletter.service';
 
@@ -30,7 +32,7 @@ type NewsletterStatus =
 
 @Component({
   selector: 'app-newsletter-signup',
-  imports: [ReactiveFormsModule, TranslocoPipe, FormField],
+  imports: [ReactiveFormsModule, TranslocoPipe, FormField, FormSubmit, FormHoneypot],
   templateUrl: './newsletter-signup.html',
   styleUrl: './newsletter-signup.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
