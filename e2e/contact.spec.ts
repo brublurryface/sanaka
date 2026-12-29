@@ -124,6 +124,10 @@ test('blocks duplicate contact submissions and resets only after confirmation', 
     await expect(page.locator('.contact-message__status')).toContainText(
       'Sua mensagem foi enviada.',
     );
+    await expect(page.locator('.contact-message__status .sanaka-feedback--success')).toHaveCSS(
+      'font-size',
+      '14.4px',
+    );
     await expect(page.getByLabel('Nome', { exact: true })).toBeEmpty();
     await expect(page.getByLabel('Mensagem', { exact: true })).toBeEmpty();
     expect(requests).toBe(1);

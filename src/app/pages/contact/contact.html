@@ -28,7 +28,9 @@
   <article class="contact-socials" aria-labelledby="contact-socials-title">
     <p class="sanaka-editorial-label">{{ 'contact.social.eyebrow' | transloco }}</p>
     <h2 id="contact-socials-title">{{ 'contact.social.title' | transloco }}</h2>
-    <p class="contact-socials__intro">{{ 'contact.social.intro' | transloco }}</p>
+    <p class="contact-socials__intro sanaka-supporting-text">
+      {{ 'contact.social.intro' | transloco }}
+    </p>
 
     <div class="contact-socials__list">
       @for (social of socialLinks; track social.id) {
@@ -56,7 +58,9 @@
   <article class="contact-message" aria-labelledby="contact-message-title">
     <p class="sanaka-editorial-label">{{ 'contact.form.eyebrow' | transloco }}</p>
     <h2 id="contact-message-title">{{ 'contact.form.title' | transloco }}</h2>
-    <p class="contact-message__intro">{{ 'contact.form.intro' | transloco }}</p>
+    <p class="contact-message__intro sanaka-supporting-text">
+      {{ 'contact.form.intro' | transloco }}
+    </p>
 
     <form [formGroup]="form" (ngSubmit)="sendMessage()" novalidate>
       <div
@@ -141,7 +145,7 @@
       </label>
 
       <div class="contact-message__footer">
-        <p>{{ 'contact.form.privacy' | transloco }}</p>
+        <p class="sanaka-metadata">{{ 'contact.form.privacy' | transloco }}</p>
         <button type="submit" [disabled]="status() === 'sending'">
           {{
             (status() === 'sending' ? 'contact.form.sending' : 'contact.form.submit') | transloco
@@ -152,13 +156,21 @@
 
       <div class="contact-message__status" aria-live="polite">
         @if (status() === 'success') {
-          <p class="contact-message__status--success">{{ 'contact.form.success' | transloco }}</p>
+          <p class="sanaka-feedback sanaka-feedback--success">
+            {{ 'contact.form.success' | transloco }}
+          </p>
         } @else if (status() === 'rate-limited') {
-          <p class="contact-message__status--error">{{ 'contact.form.rateLimited' | transloco }}</p>
+          <p class="sanaka-feedback sanaka-feedback--error">
+            {{ 'contact.form.rateLimited' | transloco }}
+          </p>
         } @else if (status() === 'unconfirmed') {
-          <p class="contact-message__status--error">{{ 'contact.form.unconfirmed' | transloco }}</p>
+          <p class="sanaka-feedback sanaka-feedback--error">
+            {{ 'contact.form.unconfirmed' | transloco }}
+          </p>
         } @else if (status() === 'error') {
-          <p class="contact-message__status--error">{{ 'contact.form.error' | transloco }}</p>
+          <p class="sanaka-feedback sanaka-feedback--error">
+            {{ 'contact.form.error' | transloco }}
+          </p>
         }
       </div>
     </form>

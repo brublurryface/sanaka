@@ -37,7 +37,7 @@ textarea.sanaka-form-field__control {
 }
 
 .sanaka-form-field__error {
-  color: #f1a48c;
+  color: var(--sanaka-error);
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }

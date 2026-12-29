@@ -39,6 +39,8 @@ export async function expectRetryNotice(notice: Locator, alignment: 'start' | 'c
 
 export async function expectRetryFocus(button: Locator): Promise<void> {
   await expect(button).toBeFocused();
-  await expect(button).toHaveCSS('outline', '1px solid rgb(245, 236, 221)');
+  await expect(button).toHaveCSS('outline-width', '1px');
+  await expect(button).toHaveCSS('outline-style', 'solid');
+  await expect(button).toHaveCSS('outline-color', 'rgb(245, 236, 221)');
   await expect(button).toHaveCSS('outline-offset', '5px');
 }

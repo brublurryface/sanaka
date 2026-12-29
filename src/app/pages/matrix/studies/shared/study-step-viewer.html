@@ -10,7 +10,7 @@
       <button type="button" class="study-button" (click)="history().next()">
         {{ nextStepKey() | transloco }} →
       </button>
-      <span>{{
+      <span class="sanaka-counter">{{
         'matrix.studies.common.inspectionCount'
           | transloco: { current: history().index(), total: history().length() - 1 }
       }}</span>

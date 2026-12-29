@@ -65,6 +65,7 @@ export default defineConfig({
         '**/home-loading.spec.ts',
         '**/fonts.spec.ts',
         '**/editorial-hero.spec.ts',
+        '**/secondary-typography.spec.ts',
         '**/obolos-controls.spec.ts',
         '**/reading-progress.spec.ts',
         '**/posts-keyboard-focus.spec.ts',

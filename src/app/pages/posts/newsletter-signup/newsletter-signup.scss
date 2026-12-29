@@ -38,9 +38,6 @@
 
 .newsletter__intro > p:last-child {
   margin: 0;
-
-  color: var(--sanaka-ivory-muted);
-  line-height: var(--sanaka-type-hero-intro-line-height);
 }
 
 .newsletter__registration {
@@ -121,9 +118,6 @@
   margin-top: 0.5rem;
   padding-block: 0.5rem;
 
-  color: var(--sanaka-ivory-muted);
-  font-size: var(--sanaka-type-interface-meta-size);
-  line-height: 1.6;
   cursor: pointer;
 }
 
@@ -138,27 +132,12 @@
 
 .newsletter__privacy,
 .newsletter__feedback,
-.newsletter__error {
+.newsletter__feedback > p {
   margin: 0.5rem 0 0;
-
-  font-size: var(--sanaka-type-interface-meta-size);
-  line-height: 1.6;
-}
-
-.newsletter__privacy {
-  color: var(--sanaka-ivory-muted);
 }
 
 .newsletter__feedback {
   min-height: 1.5rem;
-}
-
-.newsletter__feedback--success {
-  color: var(--sanaka-gold-soft);
-}
-
-.newsletter__error {
-  color: #f1a48c;
 }
 
 .newsletter__consent input:focus-visible,

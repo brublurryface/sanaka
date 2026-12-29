@@ -42,7 +42,7 @@
         >
           {{ 'matrix.studies.padaria.controls.readMenu' | transloco }}
         </button>
-        <p id="bakery-menu-help" class="study-control-help">
+        <p id="bakery-menu-help" class="study-control-help sanaka-supporting-text">
           {{ 'matrix.studies.padaria.help.menu' | transloco }}
         </p>
       } @else if (lessonIndex() === 1) {
@@ -102,7 +102,7 @@
           >
             {{ 'matrix.studies.padaria.controls.createOrder' | transloco }}
           </button>
-          <p id="bakery-order-help" class="study-control-help">
+          <p id="bakery-order-help" class="study-control-help sanaka-supporting-text">
             {{ 'matrix.studies.padaria.help.order' | transloco }}
           </p>
         </form>
@@ -129,7 +129,7 @@
         >
           {{ 'matrix.studies.padaria.controls.query' | transloco }}
         </button>
-        <p id="bakery-query-help" class="study-control-help">
+        <p id="bakery-query-help" class="study-control-help sanaka-supporting-text">
           {{ 'matrix.studies.padaria.help.query' | transloco }}
         </p>
       } @else {
@@ -146,7 +146,9 @@
             (change)="idempotent.set(keyEnabled.checked)"
           />{{ 'matrix.studies.padaria.controls.idempotent' | transloco }}</label
         >
-        <p class="study-control-help">{{ 'matrix.studies.padaria.help.idempotent' | transloco }}</p>
+        <p class="study-control-help sanaka-supporting-text">
+          {{ 'matrix.studies.padaria.help.idempotent' | transloco }}
+        </p>
         <div class="study-actions">
           <div>
             <button
@@ -158,7 +160,7 @@
             >
               {{ 'matrix.studies.padaria.controls.pay' | transloco }}
             </button>
-            <p id="bakery-pay-help" class="study-control-help">
+            <p id="bakery-pay-help" class="study-control-help sanaka-supporting-text">
               {{ 'matrix.studies.padaria.help.pay' | transloco }}
             </p>
           </div>
@@ -172,12 +174,12 @@
             >
               {{ 'matrix.studies.padaria.controls.repeat' | transloco }}
             </button>
-            <p id="bakery-repeat-help" class="study-control-help">
+            <p id="bakery-repeat-help" class="study-control-help sanaka-supporting-text">
               {{ 'matrix.studies.padaria.help.repeat' | transloco }}
             </p>
           </div>
         </div>
-        <p class="study-result">
+        <p class="study-result sanaka-counter">
           {{
             'matrix.studies.padaria.controls.paymentCount'
               | transloco: { count: history.state().payments.length }
@@ -186,7 +188,9 @@
       }
       @if (pending()) {
         <div class="study-pending">
-          <p>{{ 'matrix.studies.padaria.help.complete' | transloco }}</p>
+          <p class="sanaka-supporting-text">
+            {{ 'matrix.studies.padaria.help.complete' | transloco }}
+          </p>
           <button type="button" class="study-button" (click)="complete()">
             {{ 'matrix.studies.padaria.controls.complete' | transloco }} →
           </button>
@@ -232,7 +236,9 @@
       </app-study-step-viewer>
       <details class="study-options">
         <summary>{{ 'matrix.studies.padaria.controls.moreCases' | transloco }}</summary>
-        <p>{{ 'matrix.studies.padaria.help.failures' | transloco }}</p>
+        <p class="sanaka-supporting-text">
+          {{ 'matrix.studies.padaria.help.failures' | transloco }}
+        </p>
         <div class="study-controls">
           @for (mode of failures; track mode) {
             <button
@@ -260,7 +266,7 @@
             >
               {{ 'matrix.studies.padaria.controls.invalid' | transloco }}
             </button>
-            <p class="study-control-help">
+            <p class="study-control-help sanaka-supporting-text">
               {{ 'matrix.studies.padaria.help.invalid' | transloco }}
             </p>
           </div>
@@ -273,7 +279,9 @@
             >
               {{ 'matrix.studies.padaria.controls.readView' | transloco }}
             </button>
-            <p class="study-control-help">{{ 'matrix.studies.padaria.help.bff' | transloco }}</p>
+            <p class="study-control-help sanaka-supporting-text">
+              {{ 'matrix.studies.padaria.help.bff' | transloco }}
+            </p>
           </div>
           <div>
             <button
@@ -284,7 +292,7 @@
             >
               {{ 'matrix.studies.padaria.controls.unavailable' | transloco }}
             </button>
-            <p class="study-control-help">
+            <p class="study-control-help sanaka-supporting-text">
               {{ 'matrix.studies.padaria.help.unavailable' | transloco }}
             </p>
           </div>
@@ -301,7 +309,9 @@
               (input)="key.set(keyInput.value)"
             />
           </div>
-          <p class="study-control-help">{{ 'matrix.studies.padaria.help.key' | transloco }}</p>
+          <p class="study-control-help sanaka-supporting-text">
+            {{ 'matrix.studies.padaria.help.key' | transloco }}
+          </p>
         }
       </details>
     </article>

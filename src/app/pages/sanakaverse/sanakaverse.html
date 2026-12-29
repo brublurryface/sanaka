@@ -81,7 +81,7 @@
           }
         </ol>
         <div class="sanakaverse-pagination">
-          <p [attr.role]="isLoadingMore() ? null : 'status'">
+          <p class="sanaka-counter" [attr.role]="isLoadingMore() ? null : 'status'">
             {{
               'sanakaverse.pagination.progress'
                 | transloco: { shown: books().length, total: total() }
@@ -119,7 +119,9 @@
           }
         </div>
       } @else {
-        <p class="sanakaverse-feedback" role="status">{{ 'sanakaverse.empty' | transloco }}</p>
+        <p class="sanakaverse-feedback sanaka-empty-state" role="status">
+          {{ 'sanakaverse.empty' | transloco }}
+        </p>
       }
     </section>
   </div>

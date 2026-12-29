@@ -18,7 +18,7 @@
   }
 
   <div class="post-card__content">
-    <div class="post-card__meta">
+    <div class="post-card__meta sanaka-metadata sanaka-metadata--compact">
       <span class="post-card__category">
         @for (category of post().categories; track category.id; let last = $last) {
           <a
@@ -42,7 +42,7 @@
       </a>
     </h2>
 
-    <p class="post-card__excerpt" [attr.lang]="contentLanguage">
+    <p class="post-card__excerpt sanaka-description" [attr.lang]="contentLanguage">
       {{ post().excerpt }}
     </p>
   </div>

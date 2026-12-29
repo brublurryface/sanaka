@@ -24,7 +24,7 @@
 
     <div class="obolo-widget__copy">
       @if (total() === null) {
-        <p class="obolo-widget__counter">
+        <p class="obolo-widget__counter sanaka-metadata sanaka-metadata--compact">
           @if (status() === 'load-error') {
             {{ 'posts.detail.obolo.unavailable' | transloco }}
           } @else {
@@ -32,7 +32,7 @@
           }
         </p>
       } @else {
-        <p class="obolo-widget__counter">
+        <p class="obolo-widget__counter sanaka-metadata sanaka-metadata--compact">
           <strong>{{ total() }}</strong>
           @if (total() === 1) {
             <span>{{ 'posts.detail.obolo.receivedLabelOne' | transloco }}</span>

@@ -20,23 +20,23 @@
             class="matrix-study-tile-grid__tile matrix-study-tile-grid__tile--parcel"
             [class.matrix-study-tile-grid__tile--highlighted]="parcel.id === nextParcel()?.id"
           >
-            <span class="matrix-study-tile-grid__meta">
+            <span class="sanaka-metadata sanaka-metadata--compact">
               {{ 'matrix.studies.entregas.position' | transloco }} {{ $index + 1 }}
             </span>
             <strong>{{ parcel.label }}</strong>
             @if (parcel.id === nextParcel()?.id) {
-              <span class="matrix-study-tile-grid__meta">
+              <span class="sanaka-metadata sanaka-metadata--compact">
                 {{ 'matrix.studies.entregas.nextParcel' | transloco }}
               </span>
             }
             @if (lessonIndex() === 2 && parcel.attempts > 0) {
-              <span class="matrix-study-tile-grid__meta">
+              <span class="sanaka-metadata sanaka-metadata--compact">
                 {{ 'matrix.studies.entregas.attempts' | transloco }} {{ parcel.attempts }}
               </span>
             }
           </li>
         } @empty {
-          <li class="matrix-study-tile-grid__empty">
+          <li class="matrix-study-tile-grid__empty sanaka-empty-state">
             {{ 'matrix.studies.entregas.emptyQueue' | transloco }}
           </li>
         }
@@ -57,7 +57,7 @@
             >
               {{ 'matrix.studies.entregas.confirm' | transloco }}
             </button>
-            <p id="delivery-confirm-help" class="study-control-help">
+            <p id="delivery-confirm-help" class="study-control-help sanaka-supporting-text">
               {{ 'matrix.studies.entregas.help.confirm' | transloco }}
             </p>
           </div>
@@ -70,7 +70,7 @@
             >
               {{ 'matrix.studies.entregas.fail' | transloco }}
             </button>
-            <p id="delivery-fail-help" class="study-control-help">
+            <p id="delivery-fail-help" class="study-control-help sanaka-supporting-text">
               {{ 'matrix.studies.entregas.help.fail' | transloco: { max: maxAttempts } }}
             </p>
           </div>
@@ -90,7 +90,7 @@
             ) | transloco
           }}
         </button>
-        <p id="delivery-process-help" class="study-control-help">
+        <p id="delivery-process-help" class="study-control-help sanaka-supporting-text">
           {{ 'matrix.studies.entregas.help.' + lessons[lessonIndex()] | transloco }}
         </p>
       }
@@ -140,7 +140,7 @@
           <button type="submit" class="study-button" aria-describedby="delivery-add-help">
             {{ 'matrix.studies.entregas.enqueue' | transloco }}
           </button>
-          <p id="delivery-add-help" class="study-control-help">
+          <p id="delivery-add-help" class="study-control-help sanaka-supporting-text">
             {{ 'matrix.studies.entregas.help.enqueue' | transloco }}
           </p>
         </form>
