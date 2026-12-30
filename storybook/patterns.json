@@ -15,35 +15,15 @@
     ".sanaka-empty-state",
     ".sanaka-supporting-text"
   ],
-  "matrix-estudos--default": [
-    "app-matrix-study-frame",
-    "app-study-number-field",
-    "app-study-walkthrough",
-    "app-study-step-viewer",
-    "app-study-source-code",
-    ".matrix-study-tile-grid"
-  ],
-  "matrix-portal--default": ["div[sanakaExperimentIntro]", ".sanaka-search--joined"],
   "fundamentos-controles--default": ["app-control-tokens dl code"],
   "fundamentos-identidade--default": [".sanaka-editorial-label"],
   "fundamentos-portabilidade--default": ["div[sanakaFormField]", "button[sanakaFormSubmit]"],
-  "matrix-catalogo--default": ["app-matrix-catalog", ".featured-experiment"],
-  "matrix-components--default": [
-    "app-matrix-flow-guide",
-    "app-matrix-message-node",
-    "app-matrix-code-carousel",
-    "section[appMatrixCodeExplorerFrame]"
-  ],
-  "matrix-jogo--default": ["app-jogo-lab", "mat-select.sanaka-select"],
-  "matrix-entregas--default": ["app-entregas-lab", ".matrix-study-tile-grid"],
-  "matrix-padaria--default": ["app-padaria-lab", "button[aria-describedby=\"bakery-menu-help\"]"],
-  "matrix-pecas--number-field": ["app-study-number-field"],
-  "matrix-pecas--reply": [
-    "app-matrix-message-node",
-    "app-matrix-flow-guide",
-    "app-matrix-code-carousel"
-  ],
-  "matrix-pecas--inspector": ["app-rest-request-inspector", "div[sanakaSearch]"],
-  "matrix-pecas--delivery": ["app-study-number-field"],
-  "matrix-pecas--game": ["mat-select.sanaka-select"]
+  "controles-numero--default": ["app-study-number-field"],
+  "dados-grade--default": [".matrix-study-tile-grid"],
+  "navegacao-etapas--default": ["app-study-walkthrough"],
+  "dados-historico--default": ["app-study-step-viewer"],
+  "dados-codigo--default": ["section[appMatrixCodeExplorerFrame]", "app-study-source-code"],
+  "composicoes-estudo--default": ["app-matrix-study-frame"],
+  "editorial-experimento--default": ["div[sanakaExperimentIntro]"],
+  "controles-busca--joined": [".sanaka-search--joined"]
 }

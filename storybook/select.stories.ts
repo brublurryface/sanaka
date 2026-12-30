@@ -2,26 +2,28 @@ import { afterNextRender, Component, input, model, viewChild } from '@angular/co
 import { MatOption, MatSelect } from '@angular/material/select';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
+let nextExampleId = 0;
 @Component({
   selector: 'app-select-example',
   imports: [MatOption, MatSelect],
   template: `
-    <span id="catalog-category-label" class="sanaka-editorial-label" (click)="focusSelect(select)">
-      Categoria
+    <span [id]="labelId" class="sanaka-editorial-label" (click)="focusSelect(select)">
+      {{ label() }}
     </span>
     <mat-select
       #select
       class="sanaka-select"
-      aria-labelledby="catalog-category-label"
+      [aria-labelledby]="labelId"
       panelClass="sanaka-select-panel"
       disableOptionCentering
       [disabled]="disabled()"
       [(value)]="value"
     >
-      <mat-option value="">Todas as categorias</mat-option>
-      <mat-option value="canalizacoes">Canalizações Astrais</mat-option>
-      <mat-option value="sanaka">Sanaka Bruna</mat-option>
-    </mat-select>
+      <mat-option value="">{{ emptyLabel() }}</mat-option>
+      @for (option of options(); track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }</mat-select
+    ><output>Valor selecionado · {{ value() || emptyLabel() }}</output>
   `,
   styles: `
     :host {
@@ -32,6 +34,10 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
   `,
 })
 class SelectExample {
+  readonly labelId = `catalog-category-label-${nextExampleId++}`;
+  readonly options = input.required<{ label: string; value: string }[]>();
+  readonly emptyLabel = input('Todas as categorias');
+  readonly label = input('Categoria');
   readonly disabled = input(false);
   readonly value = model('');
   readonly initiallyOpen = input(false);
@@ -51,6 +57,16 @@ class SelectExample {
 const meta: Meta<SelectExample> = {
   title: 'Controles/Seletor',
   component: SelectExample,
+  args: {
+    options: [
+      { value: 'canalizacoes', label: 'Canalizações Astrais' },
+      { value: 'sanaka', label: 'Sanaka Bruna' },
+    ],
+    label: 'Categoria',
+    emptyLabel: 'Todas as categorias',
+    disabled: false,
+    value: '',
+  },
   tags: ['autodocs'],
   parameters: {
     docs: {

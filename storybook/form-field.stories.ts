@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
 import { FormField } from '../src/app/shared/form-field/form-field';
@@ -15,7 +15,7 @@ let nextExampleId = 0;
       [errorId]="errorId"
       [descriptionId]="descriptionId"
       [error]="error()"
-      [invalid]="invalid()"
+      [invalid]="validation() ?? invalid()"
     >
       <div class="sanaka-form-field__label">
         <label [for]="fieldId" class="sanaka-editorial-label">E-mail</label>
@@ -26,6 +26,9 @@ let nextExampleId = 0;
           [id]="fieldId"
           class="sanaka-form-field__control"
           type="email"
+          #email
+          (blur)="validation.set(!email.validity.valid)"
+          (input)="validation.set(!email.validity.valid)"
           autocomplete="email"
           required
           [attr.aria-invalid]="field.invalid()"
@@ -49,6 +52,7 @@ let nextExampleId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class FormFieldExample {
+  readonly validation = signal<boolean | null>(null);
   readonly invalid = input.required<boolean>();
   readonly error = input.required<string>();
 

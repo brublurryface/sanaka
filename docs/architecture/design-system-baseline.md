@@ -39,38 +39,40 @@ das 47 entradas excedeu a largura da página nas duas medidas. Tabelas podem rol
 localmente. A comparação histórica usou as dependências instaladas da #147.
 Os resultados de largura não comprovam contraste, uso com leitor de tela ou aceite visual.
 
-## Roteiro para a autora
+## Revisão da PR #161
 
-Use `npm run storybook`. Em cada caso, registrar **consegui**, **precisei de ajuda** ou
-**bloqueado**, com etapa, resultado observado e captura quando útil. Uma página completa
-ajuda a verificar a integração. Para ensinar a reutilizar, o exemplo precisa revelar qual
-parte é comum e qual decisão cabe ao consumidor.
+A referência acima é histórica. A revisão agrupa 32 histórias em 19 famílias e mantém 7 páginas Docs.
+Há 20 exemplos de referência no registro, incluindo a busca com botão. Os 16 componentes inventariados
+incluem duas exceções testadas na aplicação, o registro de carregamento e o antispam.
+O catálogo também demonstra classes CSS e componentes do Angular Material.
 
-| Onde começar                    | Ação                                                          | Resultado observável                                    | Pergunta de revisão                                        |
-| ------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
-| Abertura                        | Encontrar seletor, carregamento e Matrix pelo menu            | Os três destinos são identificáveis                     | Os nomes orientam a escolha sem explicação externa?        |
-| Controles → Seletor             | Abrir pelo teclado, selecionar e reabrir                      | Foco, valor e painel permanecem coerentes               | O que muda entre Posts, Jogo e Padaria?                    |
-| Controles → Campo de formulário | Alternar aviso curto e longo                                  | O campo e o texto de ajuda mantêm posição               | É possível reproduzir o comportamento em outro formulário? |
-| Avisos → Carregamento           | Escolher as cinco miniaturas e repetir com movimento reduzido | Um indicador de cada vez, associado à página correta    | Dá para distinguir carregamento parcial e inicial?         |
-| Matrix → Experimentos guiados   | Testar 0, 1, 3 e 9 em Óbolos e Padaria, editar e reiniciar    | O mesmo número produz respostas de posição e quantidade | Onde termina o campo e começa a regra de negócio?          |
-| Entregas e Jogo                 | Retirar pacotes e depois comparar Spock nas duas versões      | A ordem muda e só uma versão aceita o gesto             | A comparação explica a causa das diferenças?               |
-| Componentes e Portal REST       | Editar sem reenviar e alternar texto e identificador          | O filho conserva o envio e o inspetor muda de parâmetro | Qual entrada gera cada saída e o que é simulado?           |
-| Editorial → Cabeçalho           | Trocar arte e comparar com Sobre e Posts                      | Texto legível, sombra e hierarquia preservadas          | Quais partes podem ser personalizadas?                     |
+Use o menu e abra **Como reutilizar** em cada exemplo. Confira se a orientação identifica
+o que experimentar, os consumidores, as dependências e o limite de cada responsabilidade.
+O botão copia o arquivo do exemplo, incluindo a montagem no Storybook. O teste de todas
+as histórias compara o conteúdo exibido com a fonte em disco e verifica a largura da prévia.
 
-## Lacunas e decisão
+| Família                                    | Ação e resultado para revisão                                                                                                     |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Identidade, controles e portabilidade      | Compare as amostras e variáveis calculadas. Simule erro e sucesso nos dois temas sem mudar o formulário.                          |
+| Seletor, campo de formulário e envio       | Altere opções, selecione pelo teclado, corrija um e-mail e conclua o envio local. Confirme valor, foco e desbloqueio.             |
+| Busca e campo numérico                     | Limpe a consulta, envie na variante com botão e compare o valor digitado com zero e com o campo vazio.                            |
+| Carregamento, cookies e retentativa        | Selecione as cinco artes, revise uma preferência e acione a tentativa pelo teclado. Confira o indicador único e o contador local. |
+| Textos secundários, cabeçalho e introdução | Edite o conteúdo, alterne a arte e teste a ação da introdução. Confira a quebra do texto e o foco.                                |
+| Grade, histórico e explorador de código    | Selecione outra amostra, compare versões e pagine os trechos. Confira destaque único, estado anterior e realce sincronizado.      |
+| Etapas e estrutura de estudo               | Conclua e reinicie uma etapa. Troque a atividade projetada sem trocar a estrutura. Execute as verificações.                       |
 
-- **Ainda ausentes** — orientação inicial com a marca do projeto (DS-02), demonstração
-  dos contratos de arquitetura (DS-09), referências visuais aprovadas para o catálogo
-  (DS-10) e consumidor Angular independente (DS-12).
-- **Integrados, com revisão pendente** — controles, artes, páginas e experimentos acima.
-  A DS-11 amplia as verificações de contribuição, manutenção e migração já existentes.
-- **Divergência histórica corrigida** — largura de Docs. Manter o teste de retentativa e
-  ampliar a cobertura do menu, painéis externos e demais páginas na DS-10.
+### Migração das entradas da Matrix
 
-Desenvolvimento registra evidências e reproduz defeitos. A autora valida a experiência.
-Se o exemplo apenas abrir uma rota ou exigir instruções pelo chat, registrar a lacuna
-na etapa correspondente. A DS-01 termina com o inventário e o roteiro revisados.
-Identidade, implementação do piloto e aprovação das referências têm entregas próprias.
+| ID anterior (prefixo antes de `--`)  | Destino por comportamento                                                                |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `matrix-catalogo`                    | Navegação entre páginas em `/matrix`, verificada em E2E                                  |
+| `matrix-components`, `matrix-portal` | `editorial-experimento`, `dados-codigo`, `controles-busca--joined`                       |
+| `matrix-estudos`, `matrix-entregas`  | `dados-grade`, `controles-numero`, `dados-historico`, `composicoes-estudo`               |
+| `matrix-jogo`, `matrix-padaria`      | `controles-seletor`, `controles-numero`, `navegacao-etapas`                              |
+| `matrix-pecas`                       | Busque o controle acima. Regras de negócio e simulações de rotas ficam nos consumidores. |
+
+O aceite da autora e a validação técnica da PR permanecem separados. A DS-02 depende
+da revisão desta entrega. O piloto posterior mede a adoção em um contexto novo.
 
 ## Como repetir a conferência técnica
 

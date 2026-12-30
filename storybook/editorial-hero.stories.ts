@@ -29,13 +29,14 @@ let nextExampleId = 0;
       [attr.aria-labelledby]="titleId"
     >
       <div sanakaEditorialIntro prefix="about.hero" [titleId]="titleId">
-        {{ 'about.hero.intro' | transloco }}
+        {{ introduction() || ('about.hero.intro' | transloco) }}
       </div>
     </section>
   `,
 })
 class EditorialHeroExample {
   protected readonly titleId = 'editorial-title-' + ++nextExampleId;
+  readonly introduction = input('');
   readonly variant = input.required<'default' | 'illustrated' | 'compact'>();
 }
 
@@ -44,9 +45,10 @@ const meta: Meta<EditorialHeroExample> = {
   title: 'Editorial/Cabeçalho',
   component: EditorialHeroExample,
   decorators: [translated],
-  parameters: { layout: 'fullscreen', controls: { include: ['variant'] } },
+  parameters: { layout: 'fullscreen', controls: { include: ['variant', 'introduction'] } },
   argTypes: { variant: { control: 'select', options: ['default', 'illustrated', 'compact'] } },
   args: {
+    introduction: '',
     variant: 'default',
   },
 };

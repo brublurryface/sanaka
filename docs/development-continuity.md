@@ -11,9 +11,12 @@ publicado antes de retomar, pois este arquivo é um registro de validação loca
 As PRs #145, #146 e #147 foram integradas. A [base conferida](architecture/design-system-baseline.md)
 registra os resultados em `be13cb7`, o que preservar e o roteiro para a autora.
 O [plano #148](https://github.com/brublurryface/sanaka/issues/148) define a ordem vigente.
-A [DS-01](https://github.com/brublurryface/sanaka/issues/149) é documental.
-Após aceite e integração, iniciar a [DS-02](https://github.com/brublurryface/sanaka/issues/150)
-a partir da main atualizada. Validar a navegação antes de replicar o modelo do seletor.
+A [DS-01](https://github.com/brublurryface/sanaka/issues/149) inclui a implementação na PR #161.
+O Storybook agora organiza os exemplos por papel. O guia de cada história oferece o arquivo
+Angular correspondente e explica o que o consumidor fornece. O histórico da #147 abaixo
+descreve o catálogo anterior. Os fluxos de página são exercitados na aplicação.
+Antes de iniciar a DS-02, revisar todas as famílias conforme o roteiro, validar o CI do
+commit publicado e aguardar o aceite da autora.
 
 ## Histórico · Revisão das demonstrações no Storybook
 
