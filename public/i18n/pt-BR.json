@@ -1425,8 +1425,7 @@
         "announcement": {
           "loading": "Requisição iniciada. O portal está carregando.",
           "success": "A imagem {{ title }} foi carregada.",
-          "empty": "A requisição terminou sem uma imagem exibível.",
-          "error": "A requisição terminou com erro."
+          "empty": "A requisição terminou sem uma imagem exibível."
         }
       },
       "inspector": {

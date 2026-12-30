@@ -1,0 +1,4 @@
+.sanaka-outlined-button[aria-pressed='true'] {
+  color: var(--sanaka-bg);
+  background: var(--sanaka-gold);
+}

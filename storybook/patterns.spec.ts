@@ -1,4 +1,6 @@
+import { AxeBuilder } from '@axe-core/playwright';
 import { MATRIX_EXPERIMENTS } from '../src/app/pages/matrix/matrix-experiments';
+import { matrixStories } from './matrix-stories';
 import {
   checkBakeryOrder,
   checkDeliveryQueue,
@@ -12,18 +14,30 @@ async function openExample(page: Page, id: string) {
   await page.goto('/iframe.html?viewMode=story&id=' + id);
   await expect(page.locator('#storybook-root')).not.toBeEmpty();
 }
-// Óbolos e Portal REST mantêm os endereços originais do Storybook.
-const matrixStories = new Map(
-  MATRIX_EXPERIMENTS.filter((item) => item.status === 'available').map((item) => {
-    const slug = item.id === 'obolos' ? 'estudos' : item.id === 'rest-api' ? 'portal' : item.id;
-    return ['matrix-' + slug + '--default', item] as const;
-  }),
-);
+async function checkAccessibility(page: Page) {
+  // A troca do trecho de código usa uma transição de opacidade.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .map((animation) => animation.finished),
+    );
+  });
+  const { violations } = await new AxeBuilder({ page })
+    .include('#storybook-root')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
+  ).toEqual([]);
+}
 
 for (const [id, selectors] of Object.entries(patterns)) {
   test('renders the registered design system patterns in ' + id, async ({ page }) => {
     await openExample(page, id);
-    if (id.startsWith('matrix-')) {
+    if (matrixStories.has(id) || id === 'matrix-catalogo--default') {
       const experiment = matrixStories.get(id);
       const artwork = page.locator('.sanaka-atmosphere-hero__image');
       await expect(artwork).toBeVisible();
@@ -38,6 +52,7 @@ for (const [id, selectors] of Object.entries(patterns)) {
     }
     for (const selector of selectors)
       await expect(page.locator('#storybook-root').locator(selector).first()).toBeAttached();
+    await checkAccessibility(page);
   });
 }
 
@@ -183,3 +198,201 @@ for (const [id, check] of Object.entries({
     await check(page);
   });
 }
+
+for (const [story, state] of [
+  ['loading', 'loading'],
+  ['success', 'success'],
+  ['recovery', 'error'],
+]) {
+  test('previews the isolated portal in ' + state, async ({ page }) => {
+    const requests: string[] = [];
+    await page.route('https://**/*', (route) => {
+      requests.push(route.request().url());
+      return route.abort();
+    });
+    await openExample(page, 'matrix-portal--' + story);
+    await expect(page.locator('.portal--' + state)).toBeVisible();
+    if (state === 'loading')
+      await expect(page.locator('.portal')).toHaveAttribute('aria-busy', 'true');
+    if (state === 'error') {
+      const notice = page.getByRole('alert');
+      await expect(notice).toHaveCount(1);
+      await expect(page.locator('.portal-announcement')).toHaveText('');
+      await page.locator('#image-query').fill('consulta diferente');
+      await checkAccessibility(page);
+      await notice.getByRole('button').click();
+      await expect(notice).toHaveCount(0);
+      await expect(page.locator('#image-query')).toHaveValue('Orion nebula');
+    }
+    if (state !== 'loading') {
+      await expect(page.locator('.portal--success .portal__image--ready')).toBeVisible();
+      await expect(page.locator('.image-caption h3')).toHaveText('Constelação de Sanaka');
+    }
+    await checkAccessibility(page);
+    expect(requests).toEqual([]);
+  });
+}
+
+test('documents resolved control tokens without clipping their names', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await openExample(page, 'fundamentos-controles--default');
+  const tokens = page.locator('app-control-tokens dt');
+  for (const name of ['control-border', 'search-focus-shadow', 'select-height', 'form-height']) {
+    const term = tokens.filter({ hasText: '--sanaka-' + name });
+    await expect(term).toBeVisible();
+    const value = await term.evaluate((node) =>
+      getComputedStyle(document.documentElement).getPropertyValue(node.textContent!.trim()).trim(),
+    );
+    expect(value).not.toBe('');
+    await expect(term.locator('xpath=following-sibling::dd')).toHaveText(value);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('selects each loading scene with a visible preview and one live indicator', async ({
+  page,
+}) => {
+  await openExample(page, 'avisos-carregamento--default');
+  const gallery = page.locator('app-loading-gallery');
+  const indicator = gallery.locator('app-loading-indicator');
+  const choices = gallery.getByRole('button');
+  await expect(choices).toHaveCount(5);
+  for (const variant of ['nandini', 'samvit', 'maninaga', 'sabala', 'vasuki']) {
+    const choice = choices.filter({
+      has: page.locator('img[src="/loadings/' + variant + '/poster.png"]'),
+    });
+    await expect
+      .poll(() => choice.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await choice.press('Enter');
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+    await expect(indicator).toHaveAttribute('data-variant', variant);
+    await expect(indicator.locator('.loading-stage')).toBeVisible();
+    const image =
+      variant === 'sabala'
+        ? indicator.frameLocator('iframe').locator('img.sabala:visible')
+        : indicator.locator('picture img');
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
+test('shows number changes and clears the value in isolation', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--number-field');
+  const field = page.getByRole('spinbutton');
+  await expect(page.locator('[first]')).toContainText('Moeda encontrada: Saṃvit');
+  await expect(page.locator('[second]')).toContainText('Quantidade inválida');
+  await field.press('ArrowUp');
+  await expect(page.locator('[first]')).toContainText('Moeda encontrada: Mors');
+  await expect(page.locator('[second]')).toContainText('3 créditos.');
+  await field.fill('9');
+  await expect(page.locator('[first]')).toContainText('Não existe');
+  await expect(page.locator('[second]')).toContainText('Estoque insuficiente');
+  await field.clear();
+  await expect(page.locator('output')).toContainText('campo vazio');
+});
+
+test('renders the reply emitted by the child', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--reply');
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+  await page.locator('#draft').fill('Outra');
+  await expect(page.locator('[first]')).toHaveText('Outra');
+  await expect(page.locator('[second]')).toHaveText('Olá, Matrix');
+  await page.getByRole('button', { name: 'Contar os caracteres' }).click();
+  await expect(page.locator('p[role=status]').first()).toContainText('11 caracteres');
+});
+
+test('keeps the code slide in sync with the guide', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--reply');
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+  await expect(page.locator('.code-window__bar strong')).toHaveText('message-node.ts');
+  await page.locator('app-matrix-flow-guide button').click();
+  await expect(page.locator('.code-window__bar strong')).toHaveText('matrix.ts');
+});
+
+test('updates the REST preview without sending a request', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('images-api.nasa.gov')) requests.push(request.url());
+  });
+  await openExample(page, 'matrix-pecas--inspector');
+  await page.getByRole('searchbox').fill('Moon');
+  await expect(page.locator('.request-inspector__url')).toContainText('q=Moon');
+  await page.getByRole('button', { name: 'Inspecionar identificador' }).click();
+  await expect(page.locator('.request-inspector__url')).toContainText('nasa_id=Moon');
+  expect(requests).toEqual([]);
+});
+
+test('lists the interactive examples first and opens cards inside Storybook', async ({
+  page,
+  request,
+}) => {
+  const { entries } = await (await request.get('/index.json')).json();
+  expect(Object.keys(entries).find((id) => id.startsWith('matrix-'))).toBe(
+    'matrix-pecas--number-field',
+  );
+  await page.goto('/?path=/story/matrix-catalogo--default');
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  await preview.locator('a.featured-experiment[href="/matrix/components"]').click();
+  await expect(page).toHaveURL(/path=\/story\/matrix-components--default/);
+  await expect(preview.locator('#parent-message')).toBeAttached();
+});
+
+test('compares the same move under both rules', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--game');
+  await page.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'Spock' }).click();
+  await expect(page.locator('[first]')).toContainText('inválida');
+  await expect(page.locator('[second]')).toContainText('Kālikā vence');
+});
+test('compares queue and stack and restarts on amount change', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--delivery');
+  await page.getByRole('button', { name: 'Retirar um pacote' }).click();
+  await expect(page.locator('[first]')).toContainText('Saída: A');
+  await expect(page.locator('[second]')).toContainText('Saída: C');
+  await page.getByRole('spinbutton').fill('5');
+  await expect(page.locator('[second]')).toContainText('Próximo: E');
+});
+
+for (const [example, expected] of Object.entries({
+  'number-field': 'Estoque insuficiente',
+  delivery: 'C → B → A',
+  game: 'Kālikā vence',
+  reply: 'Olá, Matrix',
+  inspector: 'nasa_id = AS11-40-5903',
+})) {
+  test('runs and restarts the guided comparison for ' + example, async ({ page }) => {
+    await openExample(page, 'matrix-pecas--' + example);
+    const next = page.locator('app-comparison .actions button');
+    const count = example === 'number-field' ? 4 : 3;
+    for (let i = 1; i <= count; i++) {
+      await expect(next).toContainText('Passo ' + i + ' de ' + count);
+      await next.click();
+    }
+    await expect(next).toHaveText('Recomeçar demonstração');
+    await expect(page.locator('[second]')).toContainText(expected);
+    if (example === 'reply')
+      await expect(page.locator('p[role=status]').first()).toContainText('Olá, Matrix');
+    await next.click();
+    await expect(next).toContainText('Passo 2');
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+      .toBeLessThanOrEqual(1);
+  });
+}
+
+test('keeps the retry example dark and wide controls inside the docs viewport', async ({
+  page,
+}) => {
+  await page.goto('/iframe.html?viewMode=docs&id=avisos-retentativa--docs');
+  await expect(page.locator('.docblock-argstable').first()).toBeVisible();
+  await expect(page.locator('.docs-story').first()).toHaveCSS(
+    'background-color',
+    'rgb(13, 17, 23)',
+  );
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+    .toBeLessThanOrEqual(1);
+});

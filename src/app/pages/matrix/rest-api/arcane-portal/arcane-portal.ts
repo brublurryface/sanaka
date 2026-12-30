@@ -2,12 +2,13 @@ import { Component, computed, EventEmitter, inject, input, Input, Output } from 
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
+import { RetryNotice } from '../../../../shared/retry-notice/retry-notice';
 import { MetatronMark } from '../metatron-mark/metatron-mark';
 import { PortalImageViewModel, PortalPhase } from '../rest-api.models';
 
 @Component({
   selector: 'app-arcane-portal',
-  imports: [TranslocoPipe, MetatronMark],
+  imports: [TranslocoPipe, MetatronMark, RetryNotice],
   templateUrl: './arcane-portal.html',
   styleUrl: './arcane-portal.scss',
 })

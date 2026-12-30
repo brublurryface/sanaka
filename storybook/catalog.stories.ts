@@ -5,7 +5,7 @@ import { matrixPage } from './matrix-page';
 export default {
   ...matrixPage,
   id: 'matrix-catalogo',
-  title: 'Matrix/Catálogo',
+  title: 'Matrix/Páginas completas/Catálogo',
   component: MatrixCatalog,
 } satisfies Meta<MatrixCatalog>;
 

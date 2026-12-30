@@ -5,7 +5,7 @@ import { matrixPage } from './matrix-page';
 export default {
   ...matrixPage,
   id: 'matrix-padaria',
-  title: 'Matrix/Padaria',
+  title: 'Matrix/Páginas completas/Padaria',
   component: PadariaLab,
 } satisfies Meta<PadariaLab>;
 

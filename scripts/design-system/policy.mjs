@@ -93,6 +93,15 @@ export function inspectTemplate(text, file) {
             !attrs.has('disableOptionCentering')))
       )
         report('use o seletor e o painel compartilhados');
+      if (
+        classes.includes('sanaka-retry-message') &&
+        !file.endsWith('/retry-notice.ts') &&
+        !attrs.has('role') &&
+        !node.inputs.some((input) => input.name === 'role')
+      )
+        report(
+          'use sanakaRetryNotice para repetir a leitura ou identifique o papel da mensagem independente',
+        );
       if (node.name === 'input') {
         const type = attrs.get('type');
         if (

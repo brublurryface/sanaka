@@ -15,16 +15,22 @@ test('keeps the label, field and help in place in every validation example', asy
   await page.goto(`${preview}--default`);
   await expect(field).toBeVisible();
   await expect(error).toBeHidden();
+  await page.evaluate(() => document.fonts.ready);
   const defaultPositions = await positions();
+  // Compara o mesmo recorte no mesmo navegador. O erro deve alterar só a área de aviso.
+  const capture = () => field.screenshot({ animations: 'disabled', scale: 'css' });
+  const original = await capture();
 
   await page.goto(`${preview}--invalid`);
   await expect(error).toBeVisible();
   await expect.poll(positions).toEqual(defaultPositions);
+  expect((await capture()).equals(original), 'A validação alterou a imagem do campo').toBe(true);
   await expect(field).toHaveAccessibleDescription(`Informe um e-mail válido. ${description}`);
 
   await page.goto(`${preview}--long-error`);
   await expect(error).toBeVisible();
   await expect.poll(positions).toEqual(defaultPositions);
+  expect((await capture()).equals(original), 'A validação alterou a imagem do campo').toBe(true);
   await expect(field).toHaveAttribute('aria-invalid', 'true');
   await expect(field).toHaveAccessibleDescription(`${longError} ${description}`);
   expect(
@@ -37,6 +43,7 @@ test('keeps the label, field and help in place in every validation example', asy
   await expect(field).toHaveAccessibleDescription(description);
   await expect(error).toBeHidden();
   await expect.poll(positions).toEqual(defaultPositions);
+  expect((await capture()).equals(original), 'A validação alterou a imagem do campo').toBe(true);
 
   await page.keyboard.press('Tab');
   await expect(field).toBeFocused();

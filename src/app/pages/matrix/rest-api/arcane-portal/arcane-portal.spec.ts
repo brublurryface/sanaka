@@ -34,7 +34,6 @@ class MockTranslocoLoader implements TranslocoLoader {
               loading: 'Request started.',
               success: '{{ title }} arrived.',
               empty: 'No image found.',
-              error: 'Request failed.',
             },
           },
           source: { prefix: 'Data and images:', name: 'NASA Image and Video Library' },
@@ -121,7 +120,10 @@ describe('ArcanePortal', () => {
     fixture.componentRef.setInput('phase', 'error');
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('.portal-retry button').click();
+    const alert = fixture.nativeElement.querySelector('.sanaka-retry-notice[role="alert"]');
+    expect(alert.textContent).toContain('Request failed.');
+    expect(fixture.nativeElement.querySelector('.portal-announcement').textContent.trim()).toBe('');
+    alert.querySelector('button').click();
 
     expect(retryRequested).toHaveBeenCalledOnce();
   });

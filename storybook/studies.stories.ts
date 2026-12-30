@@ -5,7 +5,7 @@ import { matrixPage } from './matrix-page';
 export default {
   ...matrixPage,
   id: 'matrix-estudos',
-  title: 'Matrix/Óbolos',
+  title: 'Matrix/Páginas completas/Óbolos',
   component: ObolosLab,
 } satisfies Meta<ObolosLab>;
 

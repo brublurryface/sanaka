@@ -33,6 +33,8 @@ async function chooseFromPanel(page: Page, field: Locator, name: string, key: 'H
 export async function checkGameRound(page: Page) {
   const player = page.getByRole('combobox', { name: 'Gesto de Kālikā', exact: true });
   const opponent = page.getByRole('combobox', { name: 'Gesto de Mors', exact: true });
+  await expect(player).toHaveText('Pedra');
+  await expect(opponent).toHaveText('Tesoura');
   await page.getByText('Gesto de Kālikā', { exact: true }).click();
   await expect(player).toBeFocused();
   await chooseFromPanel(page, player, 'Tesoura', 'End');
@@ -50,6 +52,7 @@ export async function checkBakeryOrder(page: Page) {
   await page.getByRole('button', { name: '2 Criar um pedido', exact: true }).click();
 
   const product = page.getByRole('combobox', { name: 'Produto', exact: true });
+  await expect(product).toHaveText('Pão');
   await chooseFromPanel(page, product, 'Bolo', 'End');
   await page.getByRole('button', { name: 'Enviar pedido' }).click();
   await expect(product).toBeDisabled();

@@ -14,14 +14,14 @@
   box-sizing: border-box;
 
   width: 100%;
-  padding: 0.95rem 3rem 0.95rem 1rem;
+  padding: var(--sanaka-search-padding);
 
   appearance: none;
 
-  border: 1px solid rgba(237, 201, 120, 0.28);
+  border: 1px solid var(--sanaka-control-border);
   border-radius: 0;
 
-  background: rgba(22, 27, 34, 0.92);
+  background: var(--sanaka-control-surface);
 
   color: var(--sanaka-ivory);
 
@@ -29,9 +29,9 @@
   font-size: 0.95rem;
 
   transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    border-color var(--sanaka-control-motion),
+    background-color var(--sanaka-control-motion),
+    box-shadow var(--sanaka-control-motion);
 }
 
 .sanaka-search__input::placeholder {
@@ -46,7 +46,7 @@
   inset-inline-end: 0;
   z-index: 2;
 
-  width: 3rem;
+  width: var(--sanaka-search-clear-size);
   height: 100%;
 
   padding: 0;
@@ -60,7 +60,7 @@
 
   opacity: 0.82;
 
-  transition: opacity 180ms ease;
+  transition: opacity var(--sanaka-control-motion);
 }
 
 .sanaka-search__clear::before,
@@ -95,15 +95,15 @@
 }
 
 .sanaka-search__input:hover {
-  border-color: rgba(237, 201, 120, 0.46);
+  border-color: var(--sanaka-search-hover-border);
 }
 
 .sanaka-search__input:focus {
-  border-color: rgba(237, 201, 120, 0.62);
+  border-color: var(--sanaka-search-focus-border);
 
-  background: rgba(29, 36, 48, 0.96);
+  background: var(--sanaka-search-focus-surface);
 
-  box-shadow: 0 0 1.2rem rgba(237, 201, 120, 0.04);
+  box-shadow: var(--sanaka-search-focus-shadow);
 }
 
 .sanaka-search__input:focus-visible {
@@ -113,15 +113,15 @@
 // O portal da Matrix encosta o campo no botão de consulta.
 .sanaka-search--joined .sanaka-search__input {
   display: block;
-  min-height: 3.2rem;
-  padding: 0.85rem 3.25rem 0.85rem 1rem;
-  border-color: rgba(237, 201, 120, 0.35);
+  min-height: var(--sanaka-search-joined-height);
+  padding: var(--sanaka-search-joined-padding);
+  border-color: var(--sanaka-search-joined-border);
   border-right: 0;
-  background: #111720;
+  background: var(--sanaka-search-joined-surface);
   font: inherit;
   box-shadow: none;
   @media (max-width: 560px) {
-    border-right: 1px solid rgba(237, 201, 120, 0.35);
+    border-right: 1px solid var(--sanaka-search-joined-border);
     border-bottom: 0;
   }
 }
@@ -150,6 +150,13 @@
   .sanaka-search__clear::after {
     forced-color-adjust: none;
     background: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanaka-search__input,
+  .sanaka-search__clear {
+    transition: none;
   }
 }
 

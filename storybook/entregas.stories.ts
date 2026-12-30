@@ -5,7 +5,7 @@ import { matrixPage } from './matrix-page';
 export default {
   ...matrixPage,
   id: 'matrix-entregas',
-  title: 'Matrix/Entregas',
+  title: 'Matrix/Páginas completas/Entregas',
   component: EntregasLab,
 } satisfies Meta<EntregasLab>;
 

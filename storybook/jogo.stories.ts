@@ -5,7 +5,7 @@ import { matrixPage } from './matrix-page';
 export default {
   ...matrixPage,
   id: 'matrix-jogo',
-  title: 'Matrix/Jogo',
+  title: 'Matrix/Páginas completas/Jogo',
   component: JogoLab,
 } satisfies Meta<JogoLab>;
 
