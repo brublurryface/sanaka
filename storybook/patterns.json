@@ -38,7 +38,12 @@
   "matrix-entregas--default": ["app-entregas-lab", ".matrix-study-tile-grid"],
   "matrix-padaria--default": ["app-padaria-lab", "button[aria-describedby=\"bakery-menu-help\"]"],
   "matrix-pecas--number-field": ["app-study-number-field"],
-  "matrix-pecas--reply": ["app-matrix-message-node"],
-  "matrix-pecas--guide": ["app-matrix-flow-guide", "app-matrix-code-carousel"],
-  "matrix-pecas--inspector": ["app-rest-request-inspector"]
+  "matrix-pecas--reply": [
+    "app-matrix-message-node",
+    "app-matrix-flow-guide",
+    "app-matrix-code-carousel"
+  ],
+  "matrix-pecas--inspector": ["app-rest-request-inspector", "div[sanakaSearch]"],
+  "matrix-pecas--delivery": ["app-study-number-field"],
+  "matrix-pecas--game": ["mat-select.sanaka-select"]
 }

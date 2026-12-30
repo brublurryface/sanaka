@@ -8,7 +8,12 @@ publicado antes de retomar, pois este arquivo é um registro de validação loca
 
 ## Revisão das demonstrações no Storybook
 
-Na PR #147, após `694335b`, a Matrix separa peças interativas de páginas completas.
+Na PR #147, a revisão de `55709fb` mostrou que isolar peças ainda deixava o
+fluxo por conta de quem revisa. Em Matrix → Experimentos guiados, cinco comparações
+cobrem os seis estudos. A pessoa pode avançar, reiniciar ou operar os controles.
+Os nomes dos exemplos ficam literais nas exportações para que o índice do Storybook
+exiba os nomes em português. O tema das prévias em Docs usa o fundo da aplicação.
+As tabelas longas têm rolagem local para evitar deslocar toda a documentação.
 O clique no cartão antes alterava o endereço da prévia. Agora o roteador usa histórico
 em memória e seleciona a história do estudo. O teste cobre o clique pelo menu real.
 A ordem do menu fica em `storySorts` na configuração principal, que gera o índice.

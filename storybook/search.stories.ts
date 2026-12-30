@@ -37,7 +37,7 @@ export default {
     docs: {
       description: {
         component:
-          'Digite para exibir a ação de limpeza. Ao limpar, o foco volta ao campo. A página decide quando consultar. Veja também Matrix → Portal REST para a variante com botão de consulta.',
+          'Digite para exibir a ação de limpeza. Ao limpar, o foco volta ao campo. A página decide quando consultar. Veja também Matrix → Páginas completas → Portal REST para a variante com botão de consulta.',
       },
     },
   },

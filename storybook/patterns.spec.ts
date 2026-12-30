@@ -282,22 +282,31 @@ test('selects each loading scene with a visible preview and one live indicator',
 test('shows number changes and clears the value in isolation', async ({ page }) => {
   await openExample(page, 'matrix-pecas--number-field');
   const field = page.getByRole('spinbutton');
-  await field.fill('4');
+  await expect(page.locator('[first]')).toContainText('Moeda encontrada: Saṃvit');
+  await expect(page.locator('[second]')).toContainText('Quantidade inválida');
   await field.press('ArrowUp');
-  await expect(page.locator('output')).toContainText('5');
+  await expect(page.locator('[first]')).toContainText('Moeda encontrada: Mors');
+  await expect(page.locator('[second]')).toContainText('3 créditos.');
+  await field.fill('9');
+  await expect(page.locator('[first]')).toContainText('Não existe');
+  await expect(page.locator('[second]')).toContainText('Estoque insuficiente');
   await field.clear();
   await expect(page.locator('output')).toContainText('campo vazio');
 });
 
 test('renders the reply emitted by the child', async ({ page }) => {
   await openExample(page, 'matrix-pecas--reply');
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+  await page.locator('#draft').fill('Outra');
+  await expect(page.locator('[first]')).toHaveText('Outra');
+  await expect(page.locator('[second]')).toHaveText('Olá, Matrix');
   await page.getByRole('button', { name: 'Contar os caracteres' }).click();
-  await expect(page.getByRole('status')).toContainText('11 caracteres');
+  await expect(page.locator('p[role=status]').first()).toContainText('11 caracteres');
 });
 
 test('keeps the code slide in sync with the guide', async ({ page }) => {
-  await openExample(page, 'matrix-pecas--guide');
-  await page.getByRole('button', { name: 'Avançar etapa' }).click();
+  await openExample(page, 'matrix-pecas--reply');
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
   await expect(page.locator('.code-window__bar strong')).toHaveText('message-node.ts');
   await page.locator('app-matrix-flow-guide button').click();
   await expect(page.locator('.code-window__bar strong')).toHaveText('matrix.ts');
@@ -309,8 +318,10 @@ test('updates the REST preview without sending a request', async ({ page }) => {
     if (request.url().includes('images-api.nasa.gov')) requests.push(request.url());
   });
   await openExample(page, 'matrix-pecas--inspector');
-  await page.getByRole('button', { name: 'Moon' }).click();
+  await page.getByRole('searchbox').fill('Moon');
   await expect(page.locator('.request-inspector__url')).toContainText('q=Moon');
+  await page.getByRole('button', { name: 'Inspecionar identificador' }).click();
+  await expect(page.locator('.request-inspector__url')).toContainText('nasa_id=Moon');
   expect(requests).toEqual([]);
 });
 
@@ -327,4 +338,61 @@ test('lists the interactive examples first and opens cards inside Storybook', as
   await preview.locator('a.featured-experiment[href="/matrix/components"]').click();
   await expect(page).toHaveURL(/path=\/story\/matrix-components--default/);
   await expect(preview.locator('#parent-message')).toBeAttached();
+});
+
+test('compares the same move under both rules', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--game');
+  await page.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'Spock' }).click();
+  await expect(page.locator('[first]')).toContainText('inválida');
+  await expect(page.locator('[second]')).toContainText('Kālikā vence');
+});
+test('compares queue and stack and restarts on amount change', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--delivery');
+  await page.getByRole('button', { name: 'Retirar um pacote' }).click();
+  await expect(page.locator('[first]')).toContainText('Saída: A');
+  await expect(page.locator('[second]')).toContainText('Saída: C');
+  await page.getByRole('spinbutton').fill('5');
+  await expect(page.locator('[second]')).toContainText('Próximo: E');
+});
+
+for (const [example, expected] of Object.entries({
+  'number-field': 'Estoque insuficiente',
+  delivery: 'C → B → A',
+  game: 'Kālikā vence',
+  reply: 'Olá, Matrix',
+  inspector: 'nasa_id = AS11-40-5903',
+})) {
+  test('runs and restarts the guided comparison for ' + example, async ({ page }) => {
+    await openExample(page, 'matrix-pecas--' + example);
+    const next = page.locator('app-comparison .actions button');
+    const count = example === 'number-field' ? 4 : 3;
+    for (let i = 1; i <= count; i++) {
+      await expect(next).toContainText('Passo ' + i + ' de ' + count);
+      await next.click();
+    }
+    await expect(next).toHaveText('Recomeçar demonstração');
+    await expect(page.locator('[second]')).toContainText(expected);
+    if (example === 'reply')
+      await expect(page.locator('p[role=status]').first()).toContainText('Olá, Matrix');
+    await next.click();
+    await expect(next).toContainText('Passo 2');
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+      .toBeLessThanOrEqual(1);
+  });
+}
+
+test('keeps the retry example dark and wide controls inside the docs viewport', async ({
+  page,
+}) => {
+  await page.goto('/iframe.html?viewMode=docs&id=avisos-retentativa--docs');
+  await expect(page.locator('.docblock-argstable').first()).toBeVisible();
+  await expect(page.locator('.docs-story').first()).toHaveCSS(
+    'background-color',
+    'rgb(13, 17, 23)',
+  );
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+    .toBeLessThanOrEqual(1);
 });

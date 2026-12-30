@@ -380,7 +380,7 @@ navegador. Serviços, stores e contratos de dados continuam nos testes da aplica
 | Exemplo no catálogo                      | Implementação e consumidores                                                                                                       | O que comparar                                                                                                                                               |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Controles / Busca                        | [SearchField](../../src/app/shared/search-field/search-field.ts) e [estilos](../../src/styles/_search.scss) em Posts e Portal REST | O campo recebe o foco após limpar. Posts controla a pesquisa pela rota. O portal mantém o botão unido com `sanaka-search--joined` e decide quando consultar. |
-| Matrix / Peças interativas               | [Componentes isolados](../../storybook/matrix-pieces.stories.ts)                                                                   | Altere o número, responda à mensagem, avance o guia e compare consultas no inspetor.                                                                         |
+| Matrix / Experimentos guiados            | [Comparações](../../storybook/matrix-pieces.stories.ts)                                                                            | Compare duas respostas à mesma entrada. Siga o roteiro ou explore os controles livremente.                                                                   |
 | Matrix / Páginas completas / Portal REST | [Portal](../../storybook/portal.stories.ts) com a introdução do experimento                                                        | Campo, botão, resposta vazia, espera, arte local e recuperação após 503. Veja o [contrato do Portal](../../storybook/portal.mdx).                            |
 | Matrix / Páginas completas / Catálogo    | [Catálogo](../../storybook/catalog.stories.ts)                                                                                     | A ordem e os destinos correspondem aos estudos disponíveis. Os planejados ficam sem links.                                                                   |
 | Matrix / Páginas completas / Componentes | [Componentes](../../storybook/components.stories.ts)                                                                               | Envie uma mensagem e confira a resposta do filho, o guia e o código.                                                                                         |
@@ -392,7 +392,18 @@ navegador. Serviços, stores e contratos de dados continuam nos testes da aplica
 | Avisos / Carregamento                    | [Indicador](../../storybook/loading.stories.ts) da aplicação                                                                       | Escolha uma das cinco artes na galeria. Compare o indicador em uso e a preferência por movimento reduzido.                                                   |
 | Fundamentos / Identidade                 | [Referências visuais](../../storybook/foundations.stories.ts)                                                                      | Confira as cores, a tipografia e as medidas a partir das propriedades de [estilos globais](../../src/styles.scss).                                           |
 
-Comece em **Matrix → Peças interativas** para experimentar cada controle sem abrir uma página.
+Comece em **Matrix → Experimentos guiados**. O [comparador do catálogo](../../storybook/comparison.ts)
+organiza duas saídas e permite mudar da demonstração guiada para o uso livre.
+O último passo oferece recomeçar. Os [exemplos](../../storybook/matrix) usam os controles e as regras do site.
+
+| Experimento      | O que observar                                                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Óbolos e Padaria | O mesmo campo envia a posição de uma moeda e a quantidade de pães. Zero é uma posição válida. Cada pedido usa o estoque inicial. |
+| Entregas         | Mude a quantidade e retire os pacotes para comparar fila e pilha.                                                                |
+| Jogo             | Compare o mesmo gesto nas regras de três e cinco gestos.                                                                         |
+| Componentes      | Edite o rascunho depois do envio. Veja qual mensagem o filho devolve e como o código acompanha o guia.                           |
+| Portal REST      | Compare os parâmetros de texto e de identificador no inspetor. A resposta é simulada.                                            |
+
 **Matrix → Páginas completas** monta os estudos com a [configuração compartilhada](../../storybook/matrix-page.ts).
 Os cartões do catálogo selecionam o exemplo correspondente dentro do Storybook. Os links preservam os endereços da aplicação.
 Para publicar um estudo de [MATRIX_EXPERIMENTS](../../src/app/pages/matrix/matrix-experiments.ts),

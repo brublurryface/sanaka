@@ -46,9 +46,8 @@ export default {
   component: RestApiPortal,
 } satisfies Meta<RestApiPortal>;
 
-function scenario(name: string, mode: ResponseMode): StoryObj<RestApiPortal> {
+function scenario(mode: ResponseMode): StoryObj<RestApiPortal> {
   return {
-    name,
     decorators: [
       applicationConfig({
         providers: [{ provide: NasaImagesService, useFactory: () => new CatalogImages(mode) }],
@@ -62,7 +61,7 @@ function scenario(name: string, mode: ResponseMode): StoryObj<RestApiPortal> {
   };
 }
 
-export const Default = scenario('Busca com resposta vazia simulada', 'empty');
-export const Loading = scenario('Carregamento contínuo', 'loading');
-export const Success = scenario('Resultado com arte local', 'success');
-export const Recovery = scenario('Falha e nova tentativa', 'recovery');
+export const Default = { name: 'Busca com resposta vazia simulada', ...scenario('empty') };
+export const Loading = { name: 'Carregamento contínuo', ...scenario('loading') };
+export const Success = { name: 'Resultado com arte local', ...scenario('success') };
+export const Recovery = { name: 'Falha e nova tentativa', ...scenario('recovery') };

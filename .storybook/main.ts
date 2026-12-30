@@ -12,7 +12,7 @@ const config: StorybookConfig = {
         'Editorial',
         'Matrix',
         [
-          'Peças interativas',
+          'Experimentos guiados',
           'Páginas completas',
           ['Catálogo', 'Componentes', 'Portal REST', 'Óbolos', 'Entregas', 'Jogo', 'Padaria'],
         ],
