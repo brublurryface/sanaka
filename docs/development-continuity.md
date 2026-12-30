@@ -1,10 +1,27 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 28/12/2026, horário de São Paulo.
+Última conferência técnica: 29/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
+
+## Catálogo e reutilização
+
+A branch `feat/design-system-governance` parte de `d189c2d` da PR #145.
+Confira a base antes do merge. Use `npm run design-system:inventory` e o
+[guia do catálogo](architecture/design-system.md#inventário-e-revisão) para revisar
+os consumidores. Posts e Portal REST compartilham a busca. O portal mantém a ação
+anexada e limita as faíscas à página em telas estreitas. A revisão local comparou
+as duas composições no Chromium. **Fundamentos > Portabilidade** demonstra o tema
+fictício com o formulário compartilhado. As pendências de paginação e estilos
+continuam separadas.
+
+Na [PR #146](https://github.com/brublurryface/sanaka/pull/146), a revisão após
+`f1e8a0c` completa a seção Matrix com o catálogo e os seis estudos disponíveis.
+Use o menu do Storybook para alternar entre as páginas. Jogo, Padaria e Entregas
+executam as mesmas verificações de interação no catálogo e na aplicação.
+Signals, Observables e Lifecycle permanecem planejados.
 
 ## Contratos de formulário em revisão
 
@@ -115,7 +132,6 @@ Revisar em entregas separadas, nesta ordem:
 
 1. Validação da paginação do WordPress.
 2. Sete estilos candidatos a remoção, confirmando usos dinâmicos e responsivos.
-3. Portabilidade do sistema visual com um tema fictício.
 
 ## Histórico dos avisos
 
@@ -142,7 +158,6 @@ referência direta nos templates ou scripts. Na próxima revisão de estilos da
 `token-template` e os tokens de paleta `--sanaka-fire-deep`, `--sanaka-jewel-blue`,
 `--sanaka-jewel-purple` e `--sanaka-samvit-mustard`. Antes de remover qualquer um,
 verificar geração dinâmica, consumidores externos e o contrato da paleta.
-A próxima adoção prevista é um exemplo de portabilidade com tema e dados fictícios.
 
 ## Histórico dos controles
 

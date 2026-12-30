@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { SearchField } from '../../../shared/search-field/search-field';
 import { EditorialHero } from '../../../shared/editorial-hero/editorial-hero';
 import { ExperimentIntro } from '../experiment-intro/experiment-intro';
 import { catchError, map, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
@@ -24,6 +25,7 @@ type SearchOutcome =
     EditorialHero,
     ExperimentIntro,
     TranslocoPipe,
+    SearchField,
     ArcanePortal,
     RestCodeExplorer,
     RestRequestInspector,
@@ -116,11 +118,6 @@ export class RestApiPortal {
 
   updateQuery(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value.slice(0, this.queryMaxLength));
-  }
-
-  clearQuery(input: HTMLInputElement): void {
-    this.query.set('');
-    input.focus();
   }
 
   search(): void {

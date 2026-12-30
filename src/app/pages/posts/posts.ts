@@ -12,6 +12,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/rout
 import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { SearchField } from '../../shared/search-field/search-field';
 import { EditorialHero } from '../../shared/editorial-hero/editorial-hero';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 
@@ -32,6 +33,7 @@ import { PostsStore, PostsViewMode } from './posts.store';
     PostCard,
     NewsletterSignup,
     TranslocoPipe,
+    SearchField,
     LoadingIndicator,
     PageLoading,
     RetryNotice,
@@ -140,11 +142,6 @@ export class Posts {
 
   setViewMode(mode: PostsViewMode): void {
     this.store.setViewMode(mode);
-  }
-
-  clearSearch(input: HTMLInputElement): void {
-    this.searchControl.setValue('');
-    input.focus();
   }
 
   focusFilter(select: MatSelect): void {

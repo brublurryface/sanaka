@@ -1,3 +1,4 @@
+import { expectSearchAppearance } from '../testing/search-appearance';
 import type { Locator, Page } from '@playwright/test';
 
 import { expectRetryFocus, expectRetryNotice } from '../testing/retry-appearance';
@@ -84,6 +85,7 @@ test('skips the empty clear control and returns focus to the search after cleari
   await page.keyboard.type('leitura');
   await page.keyboard.press('Tab');
   await expectVisibleFocus(clear);
+  await expectSearchAppearance(search, clear);
   await expect(clear).toHaveCSS('opacity', '1');
   await page.keyboard.press('Enter');
   await expect(search).toHaveValue('');

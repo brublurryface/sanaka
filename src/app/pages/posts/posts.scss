@@ -49,118 +49,6 @@
   @include typography.interface-label(0.12em);
 }
 
-.posts-search__control {
-  position: relative;
-}
-
-// Reserva espaço para o foco mesmo quando a rolagem arredonda a posição do campo.
-.posts-search__input,
-.posts-search__clear {
-  scroll-margin-block: calc(var(--sanaka-header-height, 64px) + 0.5rem) 0.5rem;
-}
-
-.posts-search__input {
-  box-sizing: border-box;
-
-  width: 100%;
-  padding: 0.95rem 3rem 0.95rem 1rem;
-
-  appearance: none;
-
-  border: 1px solid rgba(237, 201, 120, 0.28);
-  border-radius: 0;
-
-  background: rgba(22, 27, 34, 0.92);
-
-  color: var(--sanaka-ivory);
-
-  font-family: var(--sanaka-font-body);
-  font-size: 0.95rem;
-
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.posts-search__input::placeholder {
-  color: var(--sanaka-ivory-muted);
-
-  opacity: 0.72;
-}
-
-.posts-search__input::-webkit-search-cancel-button {
-  appearance: none;
-}
-
-.posts-search__clear {
-  position: absolute;
-  top: 0;
-  right: 0;
-
-  width: 3rem;
-  height: 100%;
-
-  padding: 0;
-
-  border: 0;
-
-  background: transparent;
-
-  cursor: pointer;
-
-  opacity: 0.82;
-
-  transition: opacity 180ms ease;
-}
-
-.posts-search__clear::before,
-.posts-search__clear::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  width: 1rem;
-  height: 1px;
-
-  background: var(--sanaka-gold-soft);
-
-  content: '';
-}
-
-.posts-search__clear::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.posts-search__clear::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
-}
-
-.posts-search__input:placeholder-shown + .posts-search__clear {
-  visibility: hidden;
-}
-
-.posts-search__clear:hover,
-.posts-search__clear:focus-visible {
-  opacity: 1;
-}
-
-.posts-search__clear:focus-visible {
-  @include focus.ring(2px, -0.45rem);
-}
-
-.posts-search__input:hover {
-  border-color: rgba(237, 201, 120, 0.46);
-}
-
-.posts-search__input:focus {
-  border-color: rgba(237, 201, 120, 0.62);
-
-  background: rgba(29, 36, 48, 0.96);
-
-  box-shadow: 0 0 1.2rem rgba(237, 201, 120, 0.04);
-}
-
 /* -----------------------
    MODO DE LEITURA
 ------------------------ */
@@ -424,10 +312,6 @@ app-loading-indicator.posts-feedback {
 
 .posts-filters__feedback {
   margin: 0.8rem 0 0;
-}
-
-.posts-search__input:focus-visible {
-  @include focus.field-ring;
 }
 
 .posts-view__option:focus-visible,

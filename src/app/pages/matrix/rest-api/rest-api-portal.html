@@ -39,11 +39,18 @@
             <label for="image-query">{{ 'matrix.rest.controls.label' | transloco }}</label>
 
             <div class="portal-controls__field">
-              <div class="portal-controls__search">
+              <div
+                sanakaSearch
+                class="sanaka-search--joined"
+                [field]="queryInput"
+                [canClear]="query().length > 0"
+                (cleared)="query.set('')"
+              >
                 <input
                   #queryInput
                   id="image-query"
                   type="search"
+                  class="sanaka-search__input"
                   autocomplete="off"
                   spellcheck="false"
                   [attr.maxlength]="queryMaxLength"
@@ -51,18 +58,6 @@
                   [placeholder]="'matrix.rest.controls.placeholder' | transloco"
                   (input)="updateQuery($event)"
                 />
-
-                @if (query().length > 0) {
-                  <button
-                    type="button"
-                    class="portal-controls__clear"
-                    [attr.aria-label]="'common.actions.clearSearch' | transloco"
-                    aria-controls="image-query"
-                    (click)="clearQuery(queryInput)"
-                  >
-                    <span aria-hidden="true"></span>
-                  </button>
-                }
               </div>
 
               <button class="portal-controls__submit" type="submit" [disabled]="!canSearch()">

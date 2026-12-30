@@ -5,17 +5,17 @@
 .sanaka-form-field__label {
   display: grid;
   min-width: 0;
-  gap: 0.55rem;
+  gap: var(--sanaka-form-gap);
 }
 
 .sanaka-form-field__control {
   width: 100%;
-  min-height: 3.25rem;
-  padding: 0.8rem 0.9rem;
+  min-height: var(--sanaka-form-height);
+  padding: var(--sanaka-form-padding);
 
-  border: 1px solid rgba(237, 201, 120, 0.22);
+  border: 1px solid var(--sanaka-form-border);
   border-radius: 0;
-  background: rgba(8, 11, 16, 0.72);
+  background: var(--sanaka-form-surface);
   color: var(--sanaka-ivory);
 
   font: inherit;
@@ -30,7 +30,7 @@ textarea.sanaka-form-field__control {
 }
 
 .sanaka-form-field__control:hover:not(:disabled) {
-  border-color: rgba(237, 201, 120, 0.42);
+  border-color: var(--sanaka-form-hover-border);
 }
 
 .sanaka-form-field__control:focus-visible {
@@ -62,8 +62,8 @@ textarea.sanaka-form-field__control {
 
   padding: 0.85rem 1.1rem;
 
-  border: 1px solid rgba(237, 201, 120, 0.56);
-  background: rgba(211, 166, 79, 0.08);
+  border: 1px solid var(--sanaka-form-submit-border);
+  background: var(--sanaka-form-submit-surface);
 
   color: var(--sanaka-gold-soft);
 
@@ -78,7 +78,7 @@ textarea.sanaka-form-field__control {
 
 .sanaka-form-submit:hover:not(:disabled) {
   border-color: var(--sanaka-gold-soft);
-  background: rgba(211, 166, 79, 0.14);
+  background: var(--sanaka-form-submit-hover);
 }
 
 .sanaka-form-submit:disabled {

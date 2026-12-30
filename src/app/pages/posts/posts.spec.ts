@@ -397,10 +397,10 @@ describe('Posts', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     const input = compiled.querySelector<HTMLInputElement>('#posts-search');
-    const clearButton = compiled.querySelector<HTMLButtonElement>('.posts-search__clear');
 
     component.searchControl.setValue('Blake', { emitEvent: false });
     fixture.detectChanges();
+    const clearButton = compiled.querySelector<HTMLButtonElement>('.sanaka-search__clear');
     clearButton?.click();
 
     expect(component.searchControl.value).toBe('');

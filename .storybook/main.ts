@@ -3,6 +3,9 @@ import type { StorybookConfig } from '@storybook/angular-vite';
 const config: StorybookConfig = {
   stories: ['../storybook/**/*.mdx', '../storybook/**/*.stories.ts'],
   staticDirs: [
+    { from: '../public/images/cookie.svg', to: '/images/cookie.svg' },
+    { from: '../public/loadings', to: '/loadings' },
+    { from: '../public/images/matrix', to: '/images/matrix' },
     { from: '../public/i18n', to: '/i18n' },
     { from: '../public/images/editorial', to: '/images/editorial' },
     { from: '../public/images/about', to: '/images/about' },

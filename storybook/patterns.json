@@ -1,0 +1,39 @@
+{
+  "editorial-cabecalho--default": ["section[sanakaEditorialHero]", "div[sanakaEditorialIntro]"],
+  "controles-campo-de-formulario--default": ["div[sanakaFormField]", ".sanaka-form-field__control"],
+  "controles-envio--default": ["button[sanakaFormSubmit]"],
+  "controles-seletor--default": ["mat-select.sanaka-select"],
+  "controles-busca--default": ["div[sanakaSearch]"],
+  "avisos-carregamento--default": ["app-loading-indicator"],
+  "avisos-cookies--default": ["app-analytics-consent"],
+  "avisos-retentativa--default": ["div[sanakaRetryNotice]"],
+  "tipografia-e-estados-textos-secundarios--comparison": [
+    ".sanaka-description",
+    ".sanaka-counter",
+    ".sanaka-metadata",
+    ".sanaka-feedback",
+    ".sanaka-empty-state",
+    ".sanaka-supporting-text"
+  ],
+  "matrix-estudos--default": [
+    "app-matrix-study-frame",
+    "app-study-number-field",
+    "app-study-walkthrough",
+    "app-study-step-viewer",
+    "app-study-source-code",
+    ".matrix-study-tile-grid"
+  ],
+  "matrix-portal--default": ["div[sanakaExperimentIntro]", ".sanaka-search--joined"],
+  "fundamentos-identidade--default": [".sanaka-editorial-label"],
+  "fundamentos-portabilidade--default": ["div[sanakaFormField]", "button[sanakaFormSubmit]"],
+  "matrix-catalogo--default": ["app-matrix-catalog", ".featured-experiment"],
+  "matrix-components--default": [
+    "app-matrix-flow-guide",
+    "app-matrix-message-node",
+    "app-matrix-code-carousel",
+    "section[appMatrixCodeExplorerFrame]"
+  ],
+  "matrix-jogo--default": ["app-jogo-lab", "mat-select.sanaka-select"],
+  "matrix-entregas--default": ["app-entregas-lab", ".matrix-study-tile-grid"],
+  "matrix-padaria--default": ["app-padaria-lab", "button[aria-describedby=\"bakery-menu-help\"]"]
+}

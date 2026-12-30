@@ -1,8 +1,7 @@
-import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { provideTransloco, TranslocoPipe } from '@jsverse/transloco';
-import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { translocoConfig } from '../src/app/core/i18n/transloco.config';
+import { TranslocoPipe } from '@jsverse/transloco';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { translated } from './catalog-providers';
 import { EditorialIntro } from '../src/app/shared/editorial-hero/editorial-intro';
 
 import { EditorialHero } from '../src/app/shared/editorial-hero/editorial-hero';
@@ -44,11 +43,7 @@ const meta: Meta<EditorialHeroExample> = {
   id: 'editorial-cabecalho',
   title: 'Editorial/Cabeçalho',
   component: EditorialHeroExample,
-  decorators: [
-    applicationConfig({
-      providers: [provideHttpClient(), provideTransloco(translocoConfig)],
-    }),
-  ],
+  decorators: [translated],
   parameters: { layout: 'fullscreen', controls: { include: ['variant'] } },
   argTypes: { variant: { control: 'select', options: ['default', 'illustrated', 'compact'] } },
   args: {

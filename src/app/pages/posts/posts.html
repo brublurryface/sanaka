@@ -40,23 +40,16 @@
       {{ 'posts.search.label' | transloco }}
     </label>
 
-    <div class="posts-search__control">
+    <div sanakaSearch [field]="searchInput" (cleared)="searchControl.setValue('')">
       <input
         #searchInput
         id="posts-search"
-        class="posts-search__input"
         type="search"
+        class="sanaka-search__input"
         autocomplete="off"
         [placeholder]="'posts.search.placeholder' | transloco"
         [formControl]="searchControl"
       />
-
-      <button
-        type="button"
-        class="posts-search__clear"
-        [attr.aria-label]="'common.actions.clearSearch' | transloco"
-        (click)="clearSearch(searchInput)"
-      ></button>
     </div>
   </div>
 
