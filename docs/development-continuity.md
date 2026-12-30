@@ -6,7 +6,16 @@ As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da 
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
-## Revisão das demonstrações no Storybook
+## Design System · DS-01 em revisão
+
+As PRs #145, #146 e #147 foram integradas. A [base conferida](architecture/design-system-baseline.md)
+registra os resultados em `be13cb7`, o que preservar e o roteiro para a autora.
+O [plano #148](https://github.com/brublurryface/sanaka/issues/148) define a ordem vigente.
+A [DS-01](https://github.com/brublurryface/sanaka/issues/149) é documental.
+Após aceite e integração, iniciar a [DS-02](https://github.com/brublurryface/sanaka/issues/150)
+a partir da main atualizada. Validar a navegação antes de replicar o modelo do seletor.
+
+## Histórico · Revisão das demonstrações no Storybook
 
 Na PR #147, a revisão de `55709fb` mostrou que isolar peças ainda deixava o
 fluxo por conta de quem revisa. Em Matrix → Experimentos guiados, cinco comparações
@@ -31,7 +40,7 @@ O catálogo agora carrega o dicionário ativo antes de montar componentes traduz
 Site e catálogo verificam Pedra, Tesoura e Pão antes de alterar os seletores.
 Veja [tokens e evidências de revisão](architecture/design-system.md#tokens-de-controles).
 
-### Sequência de revisão com a autora
+### Sequência histórica anterior ao plano #148
 
 1. Conferir Fundamentos, busca e seletor, contraste das etapas e estados do Portal REST em desktop e mobile. Registrar variações intencionais e ajustes.
 2. Completar o inventário de valores recorrentes de tipografia, sombra, movimento e espaço. Extrair somente papéis reutilizados. Revisar os sete candidatos da #113.
