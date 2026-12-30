@@ -1,16 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-interface Examples {
-  description: string;
-  help: string;
-  empty: string;
-  counter: string;
-  metadata: string;
-  success: string;
-  error: string;
-}
-
-const meta: Meta<Examples> = {
+import { SecondaryTypography } from './components/secondary-typography';
+const meta: Meta<SecondaryTypography> = {
+  component: SecondaryTypography,
   id: 'tipografia-e-estados-textos-secundarios',
   title: 'Tipografia e estados/Textos secundários',
   parameters: {
@@ -31,28 +23,6 @@ const meta: Meta<Examples> = {
     success: 'Mensagem enviada.',
     error: 'Não foi possível enviar a mensagem.',
   },
-  render: (props) => ({
-    props,
-    template: `
-      <dl>
-        <dt>Descrição</dt><dd class="sanaka-description">{{ description }}</dd>
-        <dt>Instrução</dt><dd class="sanaka-supporting-text">{{ help }}</dd>
-        <dt>Lista vazia</dt><dd class="sanaka-empty-state">{{ empty }}</dd>
-        <dt>Contador</dt><dd class="sanaka-counter">{{ counter }}</dd>
-        <dt>Metadados</dt><dd class="sanaka-metadata">{{ metadata }}</dd>
-        <dt>Metadados compactos</dt><dd class="sanaka-metadata sanaka-metadata--compact">{{ metadata }}</dd>
-        <dt>Confirmação</dt><dd class="sanaka-feedback sanaka-feedback--success">{{ success }}</dd>
-        <dt>Erro de envio</dt><dd class="sanaka-feedback sanaka-feedback--error">{{ error }}</dd>
-      </dl>
-    `,
-    styles: [
-      `
-      dl {max-width: 36rem; margin: 0; overflow-wrap: anywhere}
-      dt {color: var(--sanaka-gold-soft); font-weight: 700}
-      dd {margin: .25rem 0 1.25rem}
-    `,
-    ],
-  }),
 };
 export default meta;
-export const Comparison: StoryObj<Examples> = { name: 'Comparação' };
+export const Comparison: StoryObj<SecondaryTypography> = { name: 'Comparação' };

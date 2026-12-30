@@ -67,7 +67,10 @@ de branches dependem de autorização específica da autora.
   prévia. Registre a orientação em `storybook/catalog-guide.ts`, os consumidores,
   os eventos e o código executado. Para composições de domínio, demonstre o
   que o consumidor pode trocar. Evite uma história por rota ou exercício.
-  Cubra os fluxos de cada página nos testes da aplicação.
+  Separe o componente Angular em `storybook/components` da configuração da
+  história. Mantenha **Copiar componente** e **Copiar uso** funcionais, com as
+  entradas de Controls e os requisitos documentados. Verifique a compilação
+  do conteúdo copiado sem Storybook. Cubra os fluxos de cada página nos testes da aplicação.
 - Procure implementações equivalentes e seus consumidores, inclusive com nomes
   diferentes, antes de criar componentes, classes, diretivas, pipes ou estilos.
   Ao mudar a aparência de um estado, procure controles pela função e pelo

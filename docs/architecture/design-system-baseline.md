@@ -48,8 +48,9 @@ O catálogo também demonstra classes CSS e componentes do Angular Material.
 
 Use o menu e abra **Como reutilizar** em cada exemplo. Confira se a orientação identifica
 o que experimentar, os consumidores, as dependências e o limite de cada responsabilidade.
-O botão copia o arquivo do exemplo, incluindo a montagem no Storybook. O teste de todas
-as histórias compara o conteúdo exibido com a fonte em disco e verifica a largura da prévia.
+Use **Copiar componente** e **Copiar uso** após alterar Controls. Verifique a classe Angular e os vínculos no segundo arquivo. Quando houver um componente compartilhado importado, expanda o caminho em **Como reutilizar** e use **Copiar arquivo** para obter sua fonte original.
+
+O [teste de cópia](../../storybook/catalog.spec.ts) exercita as duas ações em cada história. O teste cria uma pasta temporária com `src`, sem o Storybook, grava os arquivos recebidos e executa o compilador Angular com os templates estritos. A verificação usa as dependências instaladas do Sanaka. O Chromium usa a área de transferência do navegador e o WebKit usa uma substituição local da API. A adaptação para um projeto independente requer validação própria.
 
 | Família                                    | Ação e resultado para revisão                                                                                                     |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |

@@ -2,11 +2,14 @@
 import { Component, computed, input, signal } from '@angular/core';
 
 // O exemplo exibido e o código para consulta vêm do mesmo arquivo.
-const sources = import.meta.glob<string>('./*.stories.ts', {
-  query: '?catalog-source',
-  import: 'default',
-  eager: true,
-});
+const sources = import.meta.glob<{ source: string; files: Record<string, string> }>(
+  './components/*.ts',
+  {
+    query: '?catalog-source',
+    import: 'default',
+    eager: true,
+  },
+);
 const guides: Record<string, [file: string, experiment: string, usage: string]> = {
   'fundamentos-identidade': [
     'foundations',
@@ -110,16 +113,45 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
     @if (example(); as entry) {
       <aside aria-label="Guia de uso">
         <p>{{ entry[1] }}</p>
-        <details #panel (toggle)="expanded.set(panel.open)">
+
+        <div class="actions">
+          <button type="button" class="sanaka-outlined-button" (click)="copy('component')">
+            Copiar componente
+          </button>
+          <button type="button" class="sanaka-outlined-button" (click)="copy('usage')">
+            Copiar uso
+          </button>
+        </div>
+        <span aria-live="polite">{{ result() }}</span>
+        <details [open]="manual()" #panel (toggle)="expanded.set(panel.open)">
           <summary>Como reutilizar</summary>
           <p>{{ entry[2] }}</p>
-          <p>Exemplo Angular · storybook/{{ entry[0] }}.stories.ts</p>
+          <p>
+            Salve o componente em <code>src/app/{{ file() }}.ts</code>. O segundo botão copia um
+            consumidor para a mesma pasta com os valores de Controls. Importe a classe em
+            <code>imports</code> ou adapte a marcação ao seu template.
+          </p>
+          <p>
+            Use os estilos globais da Sanaka. Os imports abaixo indicam os módulos e arquivos
+            necessários. {{ requirements() }}
+          </p>
           @if (expanded()) {
-            <button type="button" class="sanaka-outlined-button" (click)="copy()">
-              Copiar exemplo
-            </button>
-            <span role="status">{{ result() }}</span>
-            <pre tabindex="0" aria-label="Código do exemplo"><code>{{source()}}</code></pre>
+            <p>Componente · {{ file() }}.ts</p>
+            <pre tabindex="0" aria-label="Componente Angular"><code>{{source()}}</code></pre>
+            <p>Uso · consumer.ts</p>
+            <pre tabindex="0" aria-label="Uso Angular"><code>{{usage()}}</code></pre>
+            @if (originals().length) {
+              <p>Arquivos originais importados da Sanaka</p>
+              @for (item of originals(); track item[0]) {
+                <details class="original">
+                  <summary>{{ item[0] }}</summary>
+                  <button class="sanaka-outlined-button" type="button" (click)="copy(item[0])">
+                    Copiar arquivo
+                  </button>
+                  <pre tabindex="0" [attr.aria-label]="item[0]"><code>{{item[1]}}</code></pre>
+                </details>
+              }
+            }
           }
         </details>
       </aside>
@@ -144,6 +176,15 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
       color: var(--sanaka-ivory);
       background: var(--sanaka-bg);
     }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block: 1rem;
+    }
+    details {
+      margin-block-start: 1rem;
+    }
     summary {
       cursor: pointer;
       color: var(--sanaka-gold);
@@ -161,16 +202,80 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
 export class CatalogGuide {
   readonly expanded = signal(false);
   readonly result = signal('');
-  async copy() {
-    try {
-      await navigator.clipboard.writeText(this.source());
-      this.result.set('Código copiado.');
-    } catch {
-      this.result.set('Selecione o código abaixo para copiar manualmente.');
-    }
-  }
+
+  readonly manual = signal(false);
   readonly storyId = input.required<string>();
   readonly fullscreen = input(false);
+  readonly bindings = input.required<Record<string, unknown>>();
+  readonly elementName = input.required<string>();
   readonly example = computed(() => guides[this.storyId().split('--')[0]]);
-  readonly source = computed(() => sources['./' + this.example()[0] + '.stories.ts']);
+  readonly file = computed(() =>
+    this.example()[0] === 'loading' && this.elementName() !== 'app-loading-gallery'
+      ? 'indicator'
+      : this.example()[0],
+  );
+  readonly bundle = computed(() => sources['./components/' + this.file() + '.ts']);
+  readonly originals = computed(() => Object.entries(this.bundle().files));
+  readonly source = computed(() =>
+    this.bundle()
+      .source.replaceAll("from '../../src/app/", "from './")
+      .replaceAll("from '../../src/shared/", "from '../shared/"),
+  );
+  readonly requirements = computed(() => {
+    const file = this.file();
+    if (file === 'consent')
+      return 'O componente usa SiteAnalytics do aplicativo. A simulação de consentimento do catálogo fica fora da cópia.';
+    if (file === 'indicator' || file === 'loading') return 'Mantenha as artes em public/loadings.';
+    if (file === 'study-frame' || file === 'experiment-intro')
+      return 'Estas composições usam o Router, as rotas, as artes e as traduções da Matrix. Os links usam a navegação do aplicativo.';
+    if (
+      ['history', 'number-field', 'steps', 'code-viewer', 'search', 'editorial-hero'].includes(file)
+    )
+      return 'Mantenha o Transloco e os arquivos de tradução do aplicativo.';
+    return '';
+  });
+  readonly usage = computed(() => {
+    const className = /export class (\w+)/.exec(this.source())?.[1];
+    if (!className) throw new Error('Classe Angular ausente em ' + this.file());
+    const values = this.bindings();
+    const inputs = Object.keys(values)
+      .map((key) => ' [' + key + ']="values.' + key + '"')
+      .join('');
+    const config = inputs
+      ? '\n  readonly values = ' +
+        JSON.stringify(values, null, 2).replaceAll('\n', '\n  ') +
+        ' as const;\n'
+      : '';
+    return `import { Component } from '@angular/core';
+import { ${className} } from './${this.file()}';
+
+@Component({
+  selector: 'app-consumer',
+  imports: [${className}],
+  template: '<${this.elementName()}${inputs} />',
+})
+export class Consumer {${config}}
+`;
+  });
+  async copy(part: string) {
+    const text =
+      part === 'component'
+        ? this.source()
+        : part === 'usage'
+          ? this.usage()
+          : this.bundle().files[part];
+    try {
+      await navigator.clipboard.writeText(text);
+      this.result.set(
+        part === 'component'
+          ? 'Componente copiado.'
+          : part === 'usage'
+            ? 'Uso copiado.'
+            : 'Arquivo copiado.',
+      );
+    } catch {
+      this.manual.set(true);
+      this.result.set('Cópia indisponível. Selecione o código abaixo para copiar manualmente.');
+    }
+  }
 }

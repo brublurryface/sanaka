@@ -391,12 +391,16 @@ navegador. Serviços, stores e contratos de dados continuam nos testes da aplica
 | Avisos / Carregamento                    | [Indicador](../../storybook/loading.stories.ts) da aplicação                                                                       | Escolha uma das cinco artes na galeria. Compare o indicador em uso e a preferência por movimento reduzido.                                                   |
 | Fundamentos / Identidade                 | [Referências visuais](../../storybook/foundations.stories.ts)                                                                      | Confira as cores, a tipografia e as medidas a partir das propriedades de [estilos globais](../../src/styles.scss).                                           |
 
-Abra **Como reutilizar** na prévia para identificar consumidores, responsabilidades e o
-arquivo Angular do exemplo. O [guia](../../storybook/catalog-guide.ts) usa o mesmo arquivo
-que o Storybook executa. Copiar inclui a configuração do Storybook e os dados locais.
-Para integrar ao site, use os imports do componente e seu template, adapte os caminhos
-e substitua os dados e provedores simulados pelos da tela. Preserve os estilos globais e
-as traduções exigidas. Consulte [o roteiro e a migração de IDs](design-system-baseline.md).
+Cada história oferece duas ações na prévia.
+
+- **Copiar componente** copia a classe Angular standalone demonstrada, com imports relativos a `src/app`, template e estilos locais. O arquivo de origem fica em [storybook/components](../../storybook/components). Nenhuma configuração do Storybook acompanha a classe.
+- **Copiar uso** gera um segundo componente que importa o primeiro, com as entradas da variante e os valores de Controls. O estado interno alterado por cliques ou digitação na prévia pertence à instância em execução.
+
+Em **Como reutilizar**, confira o nome do arquivo, os consumidores e os requisitos. Salve os dois arquivos na mesma pasta de um ambiente de teste com as dependências do Sanaka. Evite sobrescrever arquivos existentes. Ao integrar numa tela, aproveite os imports e vínculos necessários e substitua a simulação pelos dados reais. Preserve os estilos globais e os provedores exigidos. Dentro do Sanaka, importe os componentes compartilhados existentes em vez de duplicá-los.
+
+O guia também disponibiliza **Copiar arquivo** para a implementação original dos componentes importados diretamente, incluindo template e estilos externos quando declarados. Dependências transitivas, serviços, fontes, traduções, imagens e pacotes externos não são empacotados. Para um projeto diferente, adapte os caminhos e forneça as dependências. Se o navegador bloquear a área de transferência, selecione o texto em **Como reutilizar**.
+
+Consulte [o roteiro e a migração de IDs](design-system-baseline.md).
 
 Os fluxos de página ficam na aplicação. O [teste de navegação](../../e2e/matrix-catalog.spec.ts)
 confere os destinos publicados. As regras dos jogos, filas e consultas permanecem nos

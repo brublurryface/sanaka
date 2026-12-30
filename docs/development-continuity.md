@@ -1,6 +1,6 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 29/12/2026, horário de São Paulo.
+Última conferência técnica: 30/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
@@ -12,11 +12,7 @@ As PRs #145, #146 e #147 foram integradas. A [base conferida](architecture/desig
 registra os resultados em `be13cb7`, o que preservar e o roteiro para a autora.
 O [plano #148](https://github.com/brublurryface/sanaka/issues/148) define a ordem vigente.
 A [DS-01](https://github.com/brublurryface/sanaka/issues/149) inclui a implementação na PR #161.
-O Storybook agora organiza os exemplos por papel. O guia de cada história oferece o arquivo
-Angular correspondente e explica o que o consumidor fornece. O histórico da #147 abaixo
-descreve o catálogo anterior. Os fluxos de página são exercitados na aplicação.
-Antes de iniciar a DS-02, revisar todas as famílias conforme o roteiro, validar o CI do
-commit publicado e aguardar o aceite da autora.
+A PR #161 separa a classe Angular em `storybook/components` da configuração de cada história. O guia oferece o componente, um consumidor com os valores de Controls e os arquivos originais dos componentes importados diretamente. A suíte compila as cópias das 32 histórias em um diretório temporário com as dependências da Sanaka e sem o Storybook. O aceite visual da autora continua na #161. O histórico da #147 abaixo descreve o catálogo anterior.
 
 ## Histórico · Revisão das demonstrações no Storybook
 
