@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { MATRIX_EXPERIMENTS } from '../src/app/pages/matrix/matrix-experiments';
+import { matrixStories } from './matrix-stories';
 import {
   checkBakeryOrder,
   checkDeliveryQueue,
@@ -13,14 +14,6 @@ async function openExample(page: Page, id: string) {
   await page.goto('/iframe.html?viewMode=story&id=' + id);
   await expect(page.locator('#storybook-root')).not.toBeEmpty();
 }
-// Óbolos e Portal REST mantêm os endereços originais do Storybook.
-const matrixStories = new Map(
-  MATRIX_EXPERIMENTS.filter((item) => item.status === 'available').map((item) => {
-    const slug = item.id === 'obolos' ? 'estudos' : item.id === 'rest-api' ? 'portal' : item.id;
-    return ['matrix-' + slug + '--default', item] as const;
-  }),
-);
-
 async function checkAccessibility(page: Page) {
   // A troca do trecho de código usa uma transição de opacidade.
   await page.evaluate(async () => {
@@ -44,7 +37,7 @@ async function checkAccessibility(page: Page) {
 for (const [id, selectors] of Object.entries(patterns)) {
   test('renders the registered design system patterns in ' + id, async ({ page }) => {
     await openExample(page, id);
-    if (id.startsWith('matrix-')) {
+    if (matrixStories.has(id) || id === 'matrix-catalogo--default') {
       const experiment = matrixStories.get(id);
       const artwork = page.locator('.sanaka-atmosphere-hero__image');
       await expect(artwork).toBeVisible();
@@ -254,4 +247,84 @@ test('documents resolved control tokens without clipping their names', async ({ 
     await expect(term.locator('xpath=following-sibling::dd')).toHaveText(value);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('selects each loading scene with a visible preview and one live indicator', async ({
+  page,
+}) => {
+  await openExample(page, 'avisos-carregamento--default');
+  const gallery = page.locator('app-loading-gallery');
+  const indicator = gallery.locator('app-loading-indicator');
+  const choices = gallery.getByRole('button');
+  await expect(choices).toHaveCount(5);
+  for (const variant of ['nandini', 'samvit', 'maninaga', 'sabala', 'vasuki']) {
+    const choice = choices.filter({
+      has: page.locator('img[src="/loadings/' + variant + '/poster.png"]'),
+    });
+    await expect
+      .poll(() => choice.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await choice.press('Enter');
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+    await expect(indicator).toHaveAttribute('data-variant', variant);
+    await expect(indicator.locator('.loading-stage')).toBeVisible();
+    const image =
+      variant === 'sabala'
+        ? indicator.frameLocator('iframe').locator('img.sabala:visible')
+        : indicator.locator('picture img');
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
+test('shows number changes and clears the value in isolation', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--number-field');
+  const field = page.getByRole('spinbutton');
+  await field.fill('4');
+  await field.press('ArrowUp');
+  await expect(page.locator('output')).toContainText('5');
+  await field.clear();
+  await expect(page.locator('output')).toContainText('campo vazio');
+});
+
+test('renders the reply emitted by the child', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--reply');
+  await page.getByRole('button', { name: 'Contar os caracteres' }).click();
+  await expect(page.getByRole('status')).toContainText('11 caracteres');
+});
+
+test('keeps the code slide in sync with the guide', async ({ page }) => {
+  await openExample(page, 'matrix-pecas--guide');
+  await page.getByRole('button', { name: 'Avançar etapa' }).click();
+  await expect(page.locator('.code-window__bar strong')).toHaveText('message-node.ts');
+  await page.locator('app-matrix-flow-guide button').click();
+  await expect(page.locator('.code-window__bar strong')).toHaveText('matrix.ts');
+});
+
+test('updates the REST preview without sending a request', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('images-api.nasa.gov')) requests.push(request.url());
+  });
+  await openExample(page, 'matrix-pecas--inspector');
+  await page.getByRole('button', { name: 'Moon' }).click();
+  await expect(page.locator('.request-inspector__url')).toContainText('q=Moon');
+  expect(requests).toEqual([]);
+});
+
+test('lists the interactive examples first and opens cards inside Storybook', async ({
+  page,
+  request,
+}) => {
+  const { entries } = await (await request.get('/index.json')).json();
+  expect(Object.keys(entries).find((id) => id.startsWith('matrix-'))).toBe(
+    'matrix-pecas--number-field',
+  );
+  await page.goto('/?path=/story/matrix-catalogo--default');
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  await preview.locator('a.featured-experiment[href="/matrix/components"]').click();
+  await expect(page).toHaveURL(/path=\/story\/matrix-components--default/);
+  await expect(preview.locator('#parent-message')).toBeAttached();
 });

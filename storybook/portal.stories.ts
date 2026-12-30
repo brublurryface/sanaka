@@ -42,7 +42,7 @@ class CatalogImages extends NasaImagesService {
 export default {
   ...matrixPage,
   id: 'matrix-portal',
-  title: 'Matrix/Portal REST',
+  title: 'Matrix/Páginas completas/Portal REST',
   component: RestApiPortal,
 } satisfies Meta<RestApiPortal>;
 

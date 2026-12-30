@@ -1,6 +1,24 @@
 import type { StorybookConfig } from '@storybook/angular-vite';
 
 const config: StorybookConfig = {
+  storySorts: [
+    {
+      order: [
+        'Fundamentos',
+        ['Identidade', 'Controles', 'Portabilidade'],
+        'Controles',
+        'Avisos',
+        'Tipografia e estados',
+        'Editorial',
+        'Matrix',
+        [
+          'Peças interativas',
+          'Páginas completas',
+          ['Catálogo', 'Componentes', 'Portal REST', 'Óbolos', 'Entregas', 'Jogo', 'Padaria'],
+        ],
+      ],
+    },
+  ],
   stories: ['../storybook/**/*.mdx', '../storybook/**/*.stories.ts'],
   staticDirs: [
     { from: '../public/images/cookie.svg', to: '/images/cookie.svg' },

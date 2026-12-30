@@ -6,6 +6,15 @@ As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da 
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
+## Revisão das demonstrações no Storybook
+
+Na PR #147, após `694335b`, a Matrix separa peças interativas de páginas completas.
+O clique no cartão antes alterava o endereço da prévia. Agora o roteador usa histórico
+em memória e seleciona a história do estudo. O teste cobre o clique pelo menu real.
+A ordem do menu fica em `storySorts` na configuração principal, que gera o índice.
+Em Avisos → Carregamento, a galeria exibe cinco miniaturas e monta um indicador por vez.
+Veja o [roteiro de revisão](architecture/design-system.md).
+
 ## Primeira revisão do design system
 
 A branch `feat/design-system-foundations` parte de `05c7324` da PR #146.

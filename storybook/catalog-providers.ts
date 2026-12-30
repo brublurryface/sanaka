@@ -1,3 +1,7 @@
+import { provideLocationMocks } from '@angular/common/testing';
+import { addons } from 'storybook/preview-api';
+import { SELECT_STORY } from 'storybook/internal/core-events';
+import { matrixStories } from './matrix-stories';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
 import { inject, provideAppInitializer } from '@angular/core';
@@ -18,12 +22,32 @@ export const translated = applicationConfig({
   ],
 });
 
-// Os links mantêm o endereço real, mas a navegação pertence aos testes da aplicação.
+// O Angular calcula os href reais sem gravar a rota do site no histórico do iframe.
+const storiesByRoute = new Map([...matrixStories].map(([id, item]) => [item.route, id]));
+storiesByRoute.set('/matrix', 'matrix-catalogo--default');
+
 export const isolatedNavigation = applicationConfig({
   providers: [
     provideRouter(
-      [{ path: '**', children: [], canActivate: [() => false] }],
+      [
+        {
+          path: '**',
+          children: [],
+          canActivate: [
+            (_, state) => {
+              const [path, fragment] = state.url.split('#');
+              if (fragment) document.getElementById(fragment)?.scrollIntoView();
+              else {
+                const storyId = storiesByRoute.get(path);
+                if (storyId) addons.getChannel().emit(SELECT_STORY, { storyId });
+              }
+              return false;
+            },
+          ],
+        },
+      ],
       withDisabledInitialNavigation(),
     ),
+    provideLocationMocks(),
   ],
 });
