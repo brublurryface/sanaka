@@ -2,8 +2,13 @@ import { parseTemplate, TmplAstElement } from '@angular/compiler';
 import scss from 'postcss-scss';
 import ts from 'typescript';
 
-// Estes dois hosts não têm apresentação própria. Os fluxos reais verificam sua integração.
-const invisible = new Map([
+// Verifique estes seletores nos consumidores da aplicação.
+const integrationTests = new Map([
+  // A página depende do registro de estudos. Seu adaptador traduz o título do
+  // trecho. O realce reutilizável code[sanakaCode] tem demonstração isolada.
+  ['app-matrix-study-frame', 'e2e/obolos-controls.spec.ts'],
+  ['app-study-source-code', 'e2e/obolos-controls.spec.ts'],
+  // Hosts sem apresentação própria.
   ['app-page-loading', 'e2e/loading.spec.ts'],
   ['div[sanakaFormHoneypot]', 'e2e/form-appearance.spec.ts'],
 ]);
@@ -39,7 +44,7 @@ export function componentMetadata(file, source) {
 }
 
 export function catalogEntry(selector, patterns) {
-  if (invisible.has(selector)) return invisible.get(selector);
+  if (integrationTests.has(selector)) return integrationTests.get(selector);
   const names = selector?.split(/,\s*/);
   return Object.entries(patterns)
     .filter(([, items]) => items.some((item) => names?.includes(item)))

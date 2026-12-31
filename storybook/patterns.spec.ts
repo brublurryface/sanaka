@@ -287,17 +287,3 @@ test('switches the introduction and intercepts the return link', async ({ page }
   await expect(page.getByRole('status')).toContainText('/matrix');
   expect(page.url()).toBe(url);
 });
-
-test('swaps projected content while preserving study state and check execution', async ({
-  page,
-}) => {
-  await openExample(page, 'composicoes-estudo--default');
-  await page.getByText('Mostrar lista', { exact: true }).click();
-  await expect(page.locator('#activity ol li')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Trocar atividade' }).click();
-  await page.getByRole('spinbutton').fill('1');
-  await expect(page.locator('output')).toHaveText('Quartzo');
-  await page.locator('#study-tests summary').first().click();
-  await page.locator('#study-tests button').first().click();
-  await expect(page.locator('.study-checks li').first()).toBeVisible();
-});

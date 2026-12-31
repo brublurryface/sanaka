@@ -135,3 +135,18 @@ test('keeps delivery tiles uniform and highlights the next parcel as the queue a
   await expectReady(page);
   await checkDeliveryQueue(page);
 });
+
+test('shows highlighted sources and runs study checks on the actual page', async ({ page }) => {
+  await page.goto('/matrix/obolos');
+  await expectReady(page);
+  const study = page.locator('app-matrix-study-frame');
+  await study.locator('#study-code summary').first().click();
+  const snippet = study.locator('#study-code app-study-source-code');
+  await expect(snippet).toContainText('readObolo');
+  await expect(snippet.locator('.token-keyword').first()).toHaveCSS('color', 'rgb(197, 134, 192)');
+  await study.locator('#study-code .code-window__navigation button').last().click();
+  await expect(snippet).toContainText('nestedDuplicateSteps');
+  await study.locator('#study-tests summary').first().click();
+  await study.locator('#study-tests button').first().click();
+  await expect(study.locator('.study-checks li').first()).toBeVisible();
+});

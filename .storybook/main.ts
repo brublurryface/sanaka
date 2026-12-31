@@ -12,7 +12,6 @@ const config: StorybookConfig = {
         'Editorial',
         'Exibição de dados',
         'Navegação',
-        'Composições',
       ],
     },
   ],

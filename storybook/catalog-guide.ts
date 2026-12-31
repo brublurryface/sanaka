@@ -105,11 +105,6 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
     'Conclua uma etapa, avance e reinicie. Teste locked em Controls.',
     'Óbolos e Jogo fornecem etapas traduzidas e o estado de conclusão. O guia emite a etapa solicitada e o reinício.',
   ],
-  'composicoes-estudo': [
-    'study-frame',
-    'Mude a posição da amostra, consulte o código e execute as verificações de Óbolos.',
-    'Composição específica dos quatro estudos da Matrix. Projete a atividade no miolo. A estrutura exige um estudo registrado, traduções, fontes e verificações do domínio.',
-  ],
 };
 @Component({
   selector: 'app-catalog-guide',
@@ -236,8 +231,8 @@ export class CatalogGuide {
     if (file === 'consent')
       return 'O componente usa SiteAnalytics do aplicativo. A simulação de consentimento do catálogo fica fora da cópia.';
     if (file === 'indicator' || file === 'loading') return 'Mantenha as artes em public/loadings.';
-    if (file === 'study-frame' || file === 'experiment-intro')
-      return 'Estas composições usam o Router, as rotas, as artes e as traduções da Matrix. Os links usam a navegação do aplicativo.';
+    if (file === 'experiment-intro')
+      return 'A introdução usa o Router, as rotas, as artes e as traduções da Matrix. Os links usam a navegação do aplicativo.';
     if (
       ['history', 'number-field', 'steps', 'code-viewer', 'search', 'editorial-hero'].includes(file)
     )

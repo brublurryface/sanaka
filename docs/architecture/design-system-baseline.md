@@ -41,9 +41,9 @@ Os resultados de largura não comprovam contraste, uso com leitor de tela ou ace
 
 ## Revisão da PR #161
 
-A referência acima é histórica. A revisão agrupa 32 histórias em 19 famílias e mantém 7 páginas Docs.
-Há 20 exemplos de referência no registro, incluindo a busca com botão. Os 17 componentes inventariados
-incluem duas exceções testadas na aplicação, o registro de carregamento e o antispam.
+A referência acima é histórica. A revisão agrupa 31 histórias em 18 famílias e mantém 7 páginas Docs.
+Há 19 exemplos de referência no registro, incluindo a busca com botão. Os 17 componentes inventariados
+incluem quatro integrações testadas na aplicação, o registro de carregamento, o antispam, a estrutura de estudo e seu adaptador de código.
 O catálogo também demonstra classes CSS e componentes do Angular Material.
 
 Use o menu e abra **Como reutilizar** em cada exemplo. Confira se a orientação identifica
@@ -60,7 +60,7 @@ O [teste de cópia](../../storybook/catalog.spec.ts) exercita as duas ações em
 | Carregamento, cookies e retentativa        | Selecione as cinco artes, revise uma preferência e acione a tentativa pelo teclado. Confira o indicador único e o contador local. |
 | Textos secundários, cabeçalho e introdução | Edite o conteúdo, alterne a arte e teste a ação da introdução. Confira a quebra do texto e o foco.                                |
 | Grade, histórico e explorador de código    | Selecione outra amostra, compare versões e pagine os trechos. Confira destaque único, estado anterior e realce sincronizado.      |
-| Etapas e estrutura de estudo               | Conclua e reinicie uma etapa. Troque a atividade projetada sem trocar a estrutura. Execute as verificações.                       |
+| Etapas                                     | Conclua e reinicie uma etapa. Confira o bloqueio do avanço.                                                                       |
 
 ### Migração das entradas da Matrix
 
@@ -68,7 +68,7 @@ O [teste de cópia](../../storybook/catalog.spec.ts) exercita as duas ações em
 | ------------------------------------ | ---------------------------------------------------------------------------------------- |
 | `matrix-catalogo`                    | Navegação entre páginas em `/matrix`, verificada em E2E                                  |
 | `matrix-components`, `matrix-portal` | `editorial-experimento`, `dados-codigo`, `controles-busca--joined`                       |
-| `matrix-estudos`, `matrix-entregas`  | `dados-grade`, `controles-numero`, `dados-historico`, `composicoes-estudo`               |
+| `matrix-estudos`, `matrix-entregas`  | `dados-grade`, `controles-numero`, `dados-historico`, `dados-codigo`                     |
 | `matrix-jogo`, `matrix-padaria`      | `controles-seletor`, `controles-numero`, `navegacao-etapas`                              |
 | `matrix-pecas`                       | Busque o controle acima. Regras de negócio e simulações de rotas ficam nos consumidores. |
 

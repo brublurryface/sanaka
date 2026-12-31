@@ -38,7 +38,7 @@ for (const entry of stories) {
       await guide.locator('summary').first().click();
       await expect(
         page.locator(
-          '#storybook-root app-matrix-catalog,app-jogo-lab,app-obolos-lab,app-entregas-lab,app-padaria-lab',
+          '#storybook-root app-matrix-catalog,app-matrix-study-frame,app-jogo-lab,app-obolos-lab,app-entregas-lab,app-padaria-lab',
         ),
       ).toHaveCount(0);
       const name = componentName(entry);

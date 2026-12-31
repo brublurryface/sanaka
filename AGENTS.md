@@ -58,15 +58,15 @@ de branches dependem de autorização específica da autora.
   esses critérios e compare os consumidores entre si. Revise o que ficou sem
   uso ou redundante após cada mudança de direção.
 - Antes de alterar a interface, execute `npm run design-system:inventory` e confira o exemplo correspondente no Storybook. Compare também os consumidores reais por função e estado. O catálogo usa a implementação da aplicação. Mantenha os estilos compartilhados na origem e deixe a página cuidar da posição do conjunto.
-- Na mesma PR, registre componentes visuais compartilhados em `storybook/patterns.json`, atualize os exemplos e teste o comportamento afetado no catálogo e nos consumidores. Para componentes sem apresentação própria, documente a exceção e o teste de integração em `scripts/design-system/policy.mjs`. Se um exemplo já cobre o contrato, identifique-o na PR e explique o que foi conferido.
+- Na mesma PR, registre componentes visuais compartilhados em `storybook/patterns.json`, atualize os exemplos e teste o comportamento afetado no catálogo e nos consumidores. Para componentes sem apresentação própria ou estruturas exclusivas de página, documente a exceção e o teste de integração em `scripts/design-system/policy.mjs`. Se um exemplo já cobre o contrato, identifique-o na PR e explique o que foi conferido.
 - Execute `npm run design-system:check`, `npm run build:storybook` e `npm run test:storybook` ao mudar padrões visuais. Registre os navegadores conferidos e as limitações. Compare foco, contraste, medidas, quebra de texto e movimento em desktop e mobile conforme o risco.
 - No Storybook, crie exemplos por estado, comportamento ou variação visual
   relevante. Use Controls para diferenças apenas de texto ou dados. Mantenha
   um caso específico quando o conteúdo impuser um risco verificável, como
   quebra de linha. Organize por função e demonstre o contrato reutilizável na
   prévia. Registre a orientação em `storybook/catalog-guide.ts`, os consumidores,
-  os eventos e o código executado. Para composições de domínio, demonstre o
-  que o consumidor pode trocar. Evite uma história por rota ou exercício.
+  os eventos e o código executado. Mantenha as páginas e seus adaptadores de domínio nos testes da aplicação.
+  Demonstre as peças isoladas sem montar uma rota ou exercício completo.
   Separe o componente Angular em `storybook/components` da configuração da
   história. Mantenha **Copiar componente** e **Copiar uso** funcionais, com as
   entradas de Controls e os requisitos documentados. Verifique a compilação

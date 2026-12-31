@@ -386,7 +386,6 @@ navegador. Serviços, stores e contratos de dados continuam nos testes da aplica
 | Exibição de dados / Explorador de código | [Paginação e realce](../../storybook/code-viewer.stories.ts) · Componentes, Portal REST e estudos                                  |
 | Navegação / Etapas                       | [Conclusão e reinício](../../storybook/steps.stories.ts) · guia dos estudos                                                        |
 | Editorial / Introdução de experimento    | [Troca de conteúdo e ação](../../storybook/experiment-intro.stories.ts) · Componentes e Portal REST                                |
-| Composições / Estrutura de estudo        | [Troca da atividade projetada](../../storybook/study-frame.stories.ts) · quatro estudos da Matrix                                  |
 | Avisos / Cookies                         | [Consentimento](../../storybook/consent.stories.ts) da aplicação                                                                   | A decisão fica em memória no catálogo. Persistência pertence ao fluxo real.                                                                                  |
 | Avisos / Carregamento                    | [Indicador](../../storybook/loading.stories.ts) da aplicação                                                                       | Escolha uma das cinco artes na galeria. Compare o indicador em uso e a preferência por movimento reduzido.                                                   |
 | Fundamentos / Identidade                 | [Referências visuais](../../storybook/foundations.stories.ts)                                                                      | Confira as cores, a tipografia e as medidas a partir das propriedades de [estilos globais](../../src/styles.scss).                                           |
@@ -404,8 +403,9 @@ Consulte [o roteiro e a migração de IDs](design-system-baseline.md).
 
 Os fluxos de página ficam na aplicação. O [teste de navegação](../../e2e/matrix-catalog.spec.ts)
 confere os destinos publicados. As regras dos jogos, filas e consultas permanecem nos
-testes dos consumidores. O catálogo aceita uma composição de domínio quando há um
-contrato compartilhado e uma variação demonstrável dentro da prévia.
+testes dos consumidores. A estrutura completa dos estudos e o adaptador de código com títulos traduzidos
+ficam no [teste de Óbolos](../../e2e/obolos-controls.spec.ts). O catálogo demonstra o
+realce compartilhado no explorador, sem recriar a página.
 
 O [registro](../../storybook/patterns.json) liga cada ID de exemplo aos seletores
 esperados. O [teste do catálogo](../../storybook/patterns.spec.ts) abre o build e
