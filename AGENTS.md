@@ -61,7 +61,8 @@ de branches dependem de autorização específica da autora.
 - Na mesma PR, registre componentes visuais compartilhados em `storybook/patterns.json`, atualize os exemplos e teste o comportamento afetado no catálogo e nos consumidores. Para componentes sem apresentação própria ou estruturas exclusivas de página, documente a exceção e o teste de integração em `scripts/design-system/policy.mjs`. Se um exemplo já cobre o contrato, identifique-o na PR e explique o que foi conferido.
 - Execute `npm run design-system:check`, `npm run build:storybook` e `npm run test:storybook` ao mudar padrões visuais. Registre os navegadores conferidos e as limitações. Compare foco, contraste, medidas, quebra de texto e movimento em desktop e mobile conforme o risco.
 - No Storybook, crie exemplos por estado, comportamento ou variação visual
-  relevante. Use Controls para diferenças apenas de texto ou dados. Mantenha
+  relevante. Use nomes neutros por função ou estado no menu, nas variantes e nos controles.
+  Identifique páginas consumidoras no guia de uso. Use Controls para diferenças apenas de texto ou dados. Mantenha
   um caso específico quando o conteúdo impuser um risco verificável, como
   quebra de linha. Organize por função e demonstre o contrato reutilizável na
   prévia. Registre a orientação em `storybook/catalog-guide.ts`, os consumidores,

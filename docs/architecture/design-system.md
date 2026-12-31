@@ -339,12 +339,12 @@ consulta as propriedades computadas de `:root` ao montar a página. A fonte dos
 valores é [styles.scss](../../src/styles.scss). Ao mudar a identidade, preserve
 os papéis das cores e revise o contraste em cada estado.
 
-| Prefixo             | Responsabilidade                                                                             | Onde conferir                     |
-| ------------------- | -------------------------------------------------------------------------------------------- | --------------------------------- |
-| `--sanaka-control-` | Superfície e contorno comuns à busca e ao seletor em repouso, além da transição de controles | Posts, Jogo e Padaria             |
-| `--sanaka-search-`  | Espaço, ação de limpeza, foco e variante com botão                                           | Posts e Portal REST               |
-| `--sanaka-select-`  | Tipo e medidas do seletor, inclusive o texto das opções no painel                            | Posts, Jogo e Padaria             |
-| `--sanaka-form-`    | Campos, avisos e envio                                                                       | Contato, Newsletter e tema Jardim |
+| Prefixo             | Responsabilidade                                                                             | Onde conferir                    |
+| ------------------- | -------------------------------------------------------------------------------------------- | -------------------------------- |
+| `--sanaka-control-` | Superfície e contorno comuns à busca e ao seletor em repouso, além da transição de controles | Posts, Jogo e Padaria            |
+| `--sanaka-search-`  | Espaço, ação de limpeza, foco e variante com botão                                           | Posts e Portal REST              |
+| `--sanaka-select-`  | Tipo e medidas do seletor, inclusive o texto das opções no painel                            | Posts, Jogo e Padaria            |
+| `--sanaka-form-`    | Campos, avisos e envio                                                                       | Contato, Newsletter e tema claro |
 
 O seletor recebe o contorno por dentro, enquanto a busca usa uma borda. A
 composição com botão da Matrix usa superfície própria para a junção. Mantenha
@@ -424,7 +424,7 @@ Confira o catálogo compilado e as páginas nos mesmos estados antes de publicar
 ## Portabilidade
 
 Em [Fundamentos / Portabilidade](../../storybook/portability.stories.ts), alterne
-entre Sanaka e Jardim das Águas. Valide um e-mail inválido e um válido. O tema
+entre os temas claro e escuro. Valide um e-mail inválido e um válido. O tema
 local redefine propriedades CSS e mantém os mesmos componentes, dimensões e
 validação. Não há envio. A demonstração usa o ambiente Angular do projeto.
 A extração para uma biblioteca depende de validar a API pública, fontes,

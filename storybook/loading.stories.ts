@@ -20,14 +20,14 @@ export const Default: Story = {
   parameters: { controls: { disable: true }, copyComponent: LoadingGallery },
 };
 export const Compact: Story = {
-  name: 'Sanaka-loka · Mais livros',
-  args: { compact: true, variant: 'sabala', label: 'Carregando livros…' },
+  name: 'Compacto',
+  args: { compact: true, variant: 'sabala', label: 'Carregando itens…' },
 };
 export const FullPage: Story = {
-  name: 'Home · Tela inteira',
+  name: 'Tela inteira',
   args: {
     fullPage: true,
     variant: 'nandini',
-    label: 'Carregando o santuário. Nandinī está sonhando.',
+    label: 'Carregando conteúdo…',
   },
 };

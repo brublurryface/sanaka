@@ -110,15 +110,25 @@ test('changes the theme while preserving form validation and geometry', async ({
   for (const variant of ['default', 'original']) {
     await openExample(page, 'fundamentos-portabilidade--' + variant);
     const email = page.getByRole('textbox', { name: 'E-mail' });
-    const submit = page.getByRole('button', { name: 'Simular inscrição' });
+    const submit = page.getByRole('button', { name: 'Validar' });
+    await expect(page.getByRole('heading', { name: 'Validação de e-mail' })).toBeVisible();
+    if (variant === 'default') {
+      await expect(page.locator('app-portability-example article')).toHaveCSS(
+        'background-color',
+        'rgb(248, 250, 252)',
+      );
+      await expect(email).toHaveCSS('font-family', /system-ui/);
+    }
+    const before = await submit.boundingBox();
     await email.fill('x@local');
     await submit.click();
     await expect(email).toHaveAccessibleDescription('Informe um e-mail válido.');
     await expect(email).toHaveCSS('min-height', '52px');
+    expect(await submit.boundingBox()).toEqual(before);
     colors.push(await email.evaluate((element) => getComputedStyle(element).backgroundColor));
-    await email.fill('luz@example.test');
+    await email.fill('nome@example.test');
     await submit.click();
-    await expect(page.getByRole('status')).toContainText('Inscrição simulada');
+    await expect(page.getByRole('status')).toContainText('Formato válido.');
   }
   expect(colors[0]).not.toBe(colors[1]);
 });

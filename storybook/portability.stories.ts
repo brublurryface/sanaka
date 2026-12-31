@@ -4,11 +4,17 @@ export default {
   id: 'fundamentos-portabilidade',
   title: 'Fundamentos/Portabilidade',
   component: PortabilityExample,
-  args: { garden: true },
-  argTypes: { garden: { name: 'Tema Jardim', control: 'boolean' } },
+  args: { theme: 'light' },
+  argTypes: {
+    theme: {
+      name: 'Tema',
+      options: ['light', 'dark'],
+      control: { type: 'inline-radio', labels: { light: 'Claro', dark: 'Escuro' } },
+    },
+  },
 } satisfies Meta<PortabilityExample>;
-export const Default: StoryObj<PortabilityExample> = { name: 'Tema Jardim' };
+export const Default: StoryObj<PortabilityExample> = { name: 'Tema claro' };
 export const Original: StoryObj<PortabilityExample> = {
-  name: 'Tema Sanaka',
-  args: { garden: false },
+  name: 'Tema escuro',
+  args: { theme: 'dark' },
 };

@@ -27,8 +27,8 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
   ],
   'fundamentos-portabilidade': [
     'portability',
-    'Envie um e-mail incompleto e depois um válido. Compare o mesmo formulário nos dois temas.',
-    'A composição de campo e envio simula a Newsletter. O tema local sobrescreve variáveis sem alterar o componente.',
+    'Valide um endereço incompleto e depois um válido. Alterne entre Claro e Escuro em Controls.',
+    'O campo e o botão são os mesmos de Contato e Newsletter. O tema claro altera cores e fontes localmente. A validação fica no formulário.',
   ],
   'controles-seletor': [
     'select',

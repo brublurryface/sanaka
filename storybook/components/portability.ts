@@ -7,15 +7,14 @@ import { parseFormEmail, EMAIL_MAX_LENGTH } from '../../src/shared/form-email';
 @Component({
   selector: 'app-portability-example',
   imports: [FormField, FormSubmit],
-  template: ` <article [class.garden]="garden()">
-    <p class="sanaka-editorial-label">Jardim das Águas</p>
-    <h1>Oficina de aquarelas</h1>
-    <p>Experimente o formulário com dados fictícios. Nada será enviado.</p>
+  template: ` <article [class.light]="theme() === 'light'">
+    <h1>Validação de e-mail</h1>
+    <p>Use um endereço de exemplo. Nenhuma mensagem será enviada.</p>
     <form novalidate (submit)="$event.preventDefault(); verify(email.value)">
       <div
         sanakaFormField
         #field="sanakaFormField"
-        errorId="garden-error"
+        errorId="email-error"
         error="Informe um e-mail válido."
         [invalid]="state() === 'invalid'"
       >
@@ -25,7 +24,7 @@ import { parseFormEmail, EMAIL_MAX_LENGTH } from '../../src/shared/form-email';
             type="email"
             #email
             class="sanaka-form-field__control"
-            value="luz@example.test"
+            value="nome@example.test"
             required
             [attr.maxlength]="limit"
             [attr.aria-invalid]="field.invalid()"
@@ -34,9 +33,9 @@ import { parseFormEmail, EMAIL_MAX_LENGTH } from '../../src/shared/form-email';
           />
         </label>
       </div>
-      <button sanakaFormSubmit>Simular inscrição</button>
+      <button sanakaFormSubmit>Validar</button>
       <p role="status">
-        {{ state() === 'valid' ? 'Inscrição simulada. Nenhum dado enviado.' : '' }}
+        {{ state() === 'valid' ? 'Formato válido.' : '' }}
       </p>
     </form>
   </article>`,
@@ -49,30 +48,41 @@ import { parseFormEmail, EMAIL_MAX_LENGTH } from '../../src/shared/form-email';
       color: var(--sanaka-ivory);
       font-family: var(--sanaka-font-body);
     }
+    form {
+      display: grid;
+      gap: var(--sanaka-form-gap);
+    }
+    button {
+      justify-self: start;
+    }
+    form p {
+      margin: 0;
+      min-height: 1.5em;
+    }
     h1 {
       font-family: var(--sanaka-font-display);
-      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      font-size: clamp(1.5rem, 5vw, 2rem);
       line-height: 1.05;
-      margin: 0.5em 0;
+      margin: 0 0 0.5em;
     }
-    .garden {
-      --sanaka-surface: #edf5ef;
-      --sanaka-ivory: #173a33;
-      --sanaka-gold-soft: #15594b;
-      --sanaka-error: #9d2135;
-      --sanaka-form-border: #51786a;
-      --sanaka-form-hover-border: #175749;
+    .light {
+      --sanaka-surface: #f8fafc;
+      --sanaka-ivory: #1e293b;
+      --sanaka-gold-soft: #334155;
+      --sanaka-error: #a0142f;
+      --sanaka-form-border: #64748b;
+      --sanaka-form-hover-border: #334155;
       --sanaka-form-surface: white;
-      --sanaka-form-submit-border: #15594b;
-      --sanaka-form-submit-surface: #d3eade;
-      --sanaka-form-submit-hover: #b5d9c6;
-      --sanaka-font-display: Georgia, serif;
-      --sanaka-form-gap: 0.8rem;
+      --sanaka-form-submit-border: #64748b;
+      --sanaka-form-submit-surface: #e2e8f0;
+      --sanaka-form-submit-hover: #cbd5e1;
+      --sanaka-font-body: system-ui, sans-serif;
+      --sanaka-font-display: var(--sanaka-font-body);
     }
   `,
 })
 export class PortabilityExample {
-  readonly garden = input(true);
+  readonly theme = input<'light' | 'dark'>('light');
   protected readonly state = signal<'idle' | 'valid' | 'invalid'>('idle');
   protected readonly limit = EMAIL_MAX_LENGTH;
   protected verify(email: string) {
