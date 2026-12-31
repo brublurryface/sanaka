@@ -263,16 +263,17 @@ test('compares adjacent versions and resets the history', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('Rascunho');
 });
 
-test('keeps both code presentations synchronized', async ({ page }) => {
+test('highlights TypeScript directly on each slide', async ({ page }) => {
   await openExample(page, 'dados-codigo--default');
-  await page.locator('.code-window__navigation button').last().click();
-  await page.getByText('Ver trecho ativo com realce de sintaxe', { exact: true }).click();
   const active = page.locator('pre[aria-hidden="false"]');
-  const highlighted = page.locator('app-study-source-code pre');
-  await expect(active).toContainText('nestedDuplicateSteps');
-  await expect(highlighted).toHaveText(await active.innerText());
-  await page.locator('.code-window__pages button').first().click();
-  await expect(highlighted).toContainText('readObolo');
+  await expect(active).toContainText('readObolo');
+  await expect(active.locator('.token-type').first()).toHaveCSS('color', 'rgb(78, 201, 176)');
+  await expect(active.locator('.token-comment').first()).toHaveCSS('color', 'rgb(135, 173, 116)');
+  for (const name of ['nestedDuplicateSteps', 'setDuplicateSteps', 'readObolo']) {
+    await page.locator('.code-window__navigation button').last().click();
+    await expect(active).toContainText(name);
+    await expect(active.locator('.token-keyword').first()).toHaveCSS('color', 'rgb(197, 134, 192)');
+  }
 });
 
 test('switches the introduction and intercepts the return link', async ({ page }) => {

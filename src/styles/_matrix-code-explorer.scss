@@ -147,40 +147,6 @@
     tab-size: 2;
   }
 
-  .token-keyword,
-  .token-decorator {
-    color: #c586c0;
-  }
-
-  .token-call,
-  .token-function {
-    color: #dcdcaa;
-  }
-
-  .token-string,
-  .token-template {
-    color: #ce9178;
-  }
-
-  .token-type,
-  .token-tag {
-    color: #4ec9b0;
-  }
-
-  .token-boolean,
-  .token-event,
-  .token-constant {
-    color: #569cd6;
-  }
-
-  .token-attribute {
-    color: #9cdcfe;
-  }
-
-  .token-comment {
-    color: #87ad74;
-  }
-
   .code-window__navigation {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -247,5 +213,42 @@
 @media (prefers-reduced-motion: reduce) {
   .matrix-code-explorer .matrix-code-layer {
     transition: none;
+  }
+}
+
+.matrix-code-explorer,
+code[sanakaCode] {
+  .token-keyword,
+  .token-decorator {
+    color: #c586c0;
+  }
+
+  .token-call,
+  .token-function {
+    color: #dcdcaa;
+  }
+
+  .token-string,
+  .token-template {
+    color: #ce9178;
+  }
+
+  .token-type,
+  .token-tag {
+    color: #4ec9b0;
+  }
+
+  .token-boolean,
+  .token-event,
+  .token-constant {
+    color: #569cd6;
+  }
+
+  .token-attribute {
+    color: #9cdcfe;
+  }
+
+  .token-comment {
+    color: #87ad74;
   }
 }

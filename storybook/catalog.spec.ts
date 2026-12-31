@@ -44,6 +44,16 @@ for (const entry of stories) {
       const name = componentName(entry);
       const code = guide.getByLabel('Componente Angular', { exact: true });
       await expect(code).toBeVisible();
+      for (const block of [code, guide.getByLabel('Uso Angular')]) {
+        await expect(block.locator('.token-keyword').first()).toHaveCSS(
+          'color',
+          'rgb(197, 134, 192)',
+        );
+        await expect(block.locator('.token-string').first()).toHaveCSS(
+          'color',
+          'rgb(206, 145, 120)',
+        );
+      }
       const expected = readFileSync('storybook/components/' + name + '.ts', 'utf8')
         .replaceAll('../../src/app/', './')
         .replaceAll('../../src/shared/', '../shared/');
@@ -129,6 +139,11 @@ test('compiles the clipboard output from every story in a separate Angular consu
       const path = 'src/app/shared/loading-indicator/loading-indicator.' + suffix;
       const summary = guide.getByText(path, { exact: true });
       await summary.click();
+      if (suffix === 'ts') {
+        await expect(
+          guide.getByLabel(path, { exact: true }).locator('.token-keyword').first(),
+        ).toHaveCSS('color', 'rgb(197, 134, 192)');
+      }
       const copied = await copy(page, 'Copiar arquivo', 'Arquivo copiado.');
       expect(copied.replaceAll('\r\n', '\n')).toBe(
         readFileSync(path, 'utf8').replaceAll('\r\n', '\n'),

@@ -3,29 +3,42 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { dirname, resolve } from 'node:path';
 import { normalizePath } from 'vite';
+import { syntaxTokens } from '../scripts/design-system/syntax-tokens.mjs';
+import type { CodeSource } from '../src/app/shared/code/code-source.ts';
+
+function typescript(text: string): CodeSource {
+  return { text, tokens: syntaxTokens(text) };
+}
 const directory = normalizePath(fileURLToPath(new URL('../storybook/components', import.meta.url)));
 
 // Inclua apenas componentes da aplicação importados diretamente, sem serviços,
 // dados dos estudos ou dependências de terceiros.
 async function catalogSource(file: string, watch: (file: string) => void) {
   const source = await readFile(file, 'utf8');
-  const files: Record<string, string> = {};
+  const files: Record<string, CodeSource> = {};
   const imports = source.matchAll(/from ['"]\.\.\/\.\.\/(src\/app\/[\w/-]+)['"]/g);
   for (const [, path] of imports) {
     const absolute = resolve(directory, '../..', path);
     const code = await readFile(absolute + '.ts', 'utf8');
     if (!code.includes('@Component(')) continue;
     watch(absolute + '.ts');
-    files[path + '.ts'] = code;
+    files[path + '.ts'] = typescript(code);
     for (const [, asset] of code.matchAll(
       /(?:templateUrl|styleUrl):\s*['"]\.\/([\w-]+\.(?:html|scss|css))['"]/g,
     )) {
       const assetPath = resolve(dirname(absolute), asset);
       watch(assetPath);
-      files[normalizePath(dirname(path)) + '/' + asset] = await readFile(assetPath, 'utf8');
+      const text = await readFile(assetPath, 'utf8');
+      files[normalizePath(dirname(path)) + '/' + asset] = {
+        text,
+        tokens: [{ start: 0, end: text.length, className: '' }],
+      };
     }
   }
-  return { source, files };
+  const component = source
+    .replaceAll("from '../../src/app/", "from './")
+    .replaceAll("from '../../src/shared/", "from '../shared/");
+  return { source: typescript(component), files };
 }
 
 export default defineConfig({

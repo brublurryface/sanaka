@@ -22,8 +22,8 @@
   "dados-grade--default": [".matrix-study-tile-grid"],
   "navegacao-etapas--default": ["app-study-walkthrough"],
   "dados-historico--default": ["app-study-step-viewer"],
-  "dados-codigo--default": ["section[appMatrixCodeExplorerFrame]", "app-study-source-code"],
-  "composicoes-estudo--default": ["app-matrix-study-frame"],
+  "dados-codigo--default": ["section[appMatrixCodeExplorerFrame]", "code[sanakaCode]"],
+  "composicoes-estudo--default": ["app-matrix-study-frame", "app-study-source-code"],
   "editorial-experimento--default": ["div[sanakaExperimentIntro]"],
   "controles-busca--joined": [".sanaka-search--joined"]
 }

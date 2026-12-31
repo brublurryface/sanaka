@@ -1,8 +1,12 @@
 /// <reference types="vite/client" />
 import { Component, computed, input, signal } from '@angular/core';
 
+import { Code } from '../src/app/shared/code/code';
+import type { CodeSource } from '../src/app/shared/code/code-source';
+import { consumerSource } from './consumer-source';
+
 // O exemplo exibido e o código para consulta vêm do mesmo arquivo.
-const sources = import.meta.glob<{ source: string; files: Record<string, string> }>(
+const sources = import.meta.glob<{ source: CodeSource; files: Record<string, CodeSource> }>(
   './components/*.ts',
   {
     query: '?catalog-source',
@@ -93,8 +97,8 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
   ],
   'dados-codigo': [
     'code-viewer',
-    'Use as setas e a paginação. Abra o trecho com realce de sintaxe para comparar as duas apresentações.',
-    'Componentes e Portal REST projetam trechos no explorador. A seleção pertence ao consumidor. Nos estudos, StudySourceCode usa tokens gerados.',
+    'Use as setas ou a paginação para comparar os três trechos de TypeScript.',
+    'Componentes e Portal REST projetam trechos no explorador. O consumidor controla a seleção. O mesmo realce de sintaxe aparece nos estudos e nos exemplos copiáveis.',
   ],
   'navegacao-etapas': [
     'steps',
@@ -109,6 +113,7 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
 };
 @Component({
   selector: 'app-catalog-guide',
+  imports: [Code],
   template: ` <div [class.preview]="fullscreen()"><ng-content /></div>
     @if (example(); as entry) {
       <aside aria-label="Guia de uso">
@@ -137,9 +142,15 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
           </p>
           @if (expanded()) {
             <p>Componente · {{ file() }}.ts</p>
-            <pre tabindex="0" aria-label="Componente Angular"><code>{{source()}}</code></pre>
+            <pre
+              tabindex="0"
+              aria-label="Componente Angular"
+            ><code sanakaCode [source]="source()"></code></pre>
             <p>Uso · consumer.ts</p>
-            <pre tabindex="0" aria-label="Uso Angular"><code>{{usage()}}</code></pre>
+            <pre
+              tabindex="0"
+              aria-label="Uso Angular"
+            ><code sanakaCode [source]="usage()"></code></pre>
             @if (originals().length) {
               <p>Arquivos originais importados da Sanaka</p>
               @for (item of originals(); track item[0]) {
@@ -148,7 +159,10 @@ const guides: Record<string, [file: string, experiment: string, usage: string]> 
                   <button class="sanaka-outlined-button" type="button" (click)="copy(item[0])">
                     Copiar arquivo
                   </button>
-                  <pre tabindex="0" [attr.aria-label]="item[0]"><code>{{item[1]}}</code></pre>
+                  <pre
+                    tabindex="0"
+                    [attr.aria-label]="item[0]"
+                  ><code sanakaCode [source]="item[1]"></code></pre>
                 </details>
               }
             }
@@ -216,11 +230,7 @@ export class CatalogGuide {
   );
   readonly bundle = computed(() => sources['./components/' + this.file() + '.ts']);
   readonly originals = computed(() => Object.entries(this.bundle().files));
-  readonly source = computed(() =>
-    this.bundle()
-      .source.replaceAll("from '../../src/app/", "from './")
-      .replaceAll("from '../../src/shared/", "from '../shared/"),
-  );
+  readonly source = computed(() => this.bundle().source);
   readonly requirements = computed(() => {
     const file = this.file();
     if (file === 'consent')
@@ -235,7 +245,7 @@ export class CatalogGuide {
     return '';
   });
   readonly usage = computed(() => {
-    const className = /export class (\w+)/.exec(this.source())?.[1];
+    const className = /export class (\w+)/.exec(this.source().text)?.[1];
     if (!className) throw new Error('Classe Angular ausente em ' + this.file());
     const values = this.bindings();
     const inputs = Object.keys(values)
@@ -246,7 +256,7 @@ export class CatalogGuide {
         JSON.stringify(values, null, 2).replaceAll('\n', '\n  ') +
         ' as const;\n'
       : '';
-    return `import { Component } from '@angular/core';
+    return consumerSource(`import { Component } from '@angular/core';
 import { ${className} } from './${this.file()}';
 
 @Component({
@@ -255,17 +265,17 @@ import { ${className} } from './${this.file()}';
   template: '<${this.elementName()}${inputs} />',
 })
 export class Consumer {${config}}
-`;
+`);
   });
   async copy(part: string) {
-    const text =
+    const snippet =
       part === 'component'
         ? this.source()
         : part === 'usage'
           ? this.usage()
           : this.bundle().files[part];
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(snippet.text);
       this.result.set(
         part === 'component'
           ? 'Componente copiado.'

@@ -42,7 +42,7 @@ Os resultados de largura não comprovam contraste, uso com leitor de tela ou ace
 ## Revisão da PR #161
 
 A referência acima é histórica. A revisão agrupa 32 histórias em 19 famílias e mantém 7 páginas Docs.
-Há 20 exemplos de referência no registro, incluindo a busca com botão. Os 16 componentes inventariados
+Há 20 exemplos de referência no registro, incluindo a busca com botão. Os 17 componentes inventariados
 incluem duas exceções testadas na aplicação, o registro de carregamento e o antispam.
 O catálogo também demonstra classes CSS e componentes do Angular Material.
 

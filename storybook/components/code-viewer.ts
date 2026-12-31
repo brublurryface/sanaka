@@ -5,32 +5,28 @@ import {
   MatrixCodeExplorerFrame,
   MatrixCodeSnippet,
 } from '../../src/app/pages/matrix/code-explorer-frame/code-explorer-frame';
-import { StudySourceCode } from '../../src/app/pages/matrix/studies/shared/study-source-code';
+import { Code } from '../../src/app/shared/code/code';
 
 @Component({
   selector: 'app-code-viewer-example',
-  imports: [MatrixCodeExplorerFrame, MatrixCodeSnippet, StudySourceCode],
+  imports: [MatrixCodeExplorerFrame, MatrixCodeSnippet, Code],
   template: ` <section
-      class="code-explorer matrix-code-explorer"
-      aria-labelledby="code-title"
-      appMatrixCodeExplorerFrame
-      [slides]="slides"
-      [activeSlide]="slides[active()]"
-      language="TypeScript"
-      paginationKey="matrix.exhibit.code.pagination"
-      (previousRequested)="move(-1)"
-      (nextRequested)="move(1)"
-      (slideRequested)="active.set($event)"
-    >
-      <h2 id="code-title">Trechos de TypeScript</h2>
-      @for (slide of slides; track slide.index) {
-        <pre [appMatrixCodeSnippet]="slide.index"><code>{{slide.text}}</code></pre>
-      }
-    </section>
-    <details class="matrix-code-explorer">
-      <summary>Ver trecho ativo com realce de sintaxe</summary>
-      <app-study-source-code [source]="slides[active()]" />
-    </details>`,
+    class="code-explorer matrix-code-explorer"
+    aria-labelledby="code-title"
+    appMatrixCodeExplorerFrame
+    [slides]="slides"
+    [activeSlide]="slides[active()]"
+    language="TypeScript"
+    paginationKey="matrix.exhibit.code.pagination"
+    (previousRequested)="move(-1)"
+    (nextRequested)="move(1)"
+    (slideRequested)="active.set($event)"
+  >
+    <h2 id="code-title">Trechos de TypeScript</h2>
+    @for (slide of slides; track slide.index) {
+      <pre [appMatrixCodeSnippet]="slide.index"><code sanakaCode [source]="slide"></code></pre>
+    }
+  </section>`,
 })
 export class CodeViewerExample {
   readonly slides = OBOLO_SOURCES.slice(0, 3);
