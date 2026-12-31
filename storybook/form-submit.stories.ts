@@ -1,21 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { FormSubmitExample } from './components/form-submit';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-
-import { FormSubmit } from '../src/app/shared/form-field/form-submit';
-
-@Component({
-  selector: 'app-form-submit-example',
-  imports: [FormSubmit],
-  template: `<button sanakaFormSubmit [disabled]="sending()">
-    {{ sending() ? 'Enviando' : label() }}
-  </button>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
-class FormSubmitExample {
-  readonly label = input.required<string>();
-  readonly sending = input(false);
-}
-
 const meta: Meta<FormSubmitExample> = {
   id: 'controles-envio',
   title: 'Controles/Botão de envio',

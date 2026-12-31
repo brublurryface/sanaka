@@ -1,12 +1,22 @@
 # Continuidade do desenvolvimento do Sanaka
 
-Última conferência técnica: 29/12/2026, horário de São Paulo.
+Última conferência técnica: 30/12/2026, horário de São Paulo.
 
 As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da PR
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
-## Revisão das demonstrações no Storybook
+## Design System · DS-01 em revisão
+
+As PRs #145, #146 e #147 foram integradas. A [base conferida](architecture/design-system-baseline.md)
+registra os resultados em `be13cb7`, o que preservar e o roteiro para a autora.
+O [plano #148](https://github.com/brublurryface/sanaka/issues/148) define a ordem vigente.
+A [DS-01](https://github.com/brublurryface/sanaka/issues/149) inclui a implementação na PR #161.
+A PR #161 separa a classe Angular em `storybook/components` da configuração de cada história. O guia oferece o componente, um consumidor com os valores de Controls e os arquivos originais dos componentes importados diretamente. A suíte compila as cópias das 31 histórias em um diretório temporário com as dependências da Sanaka e sem o Storybook. O aceite visual da autora continua na #161. O histórico da #147 abaixo descreve o catálogo anterior.
+
+A estrutura completa dos estudos saiu do Storybook. O teste de Óbolos cobre a integração da página. O explorador exibe o realce diretamente nos três trechos. A Matrix e o guia de reutilização usam `code[sanakaCode]` e a mesma paleta. O build prepara os tokens dos arquivos TypeScript. O exemplo de uso acompanha os Controls no navegador. Os testes verificam as cores calculadas e a cópia em texto puro.
+
+## Histórico · Revisão das demonstrações no Storybook
 
 Na PR #147, a revisão de `55709fb` mostrou que isolar peças ainda deixava o
 fluxo por conta de quem revisa. Em Matrix → Experimentos guiados, cinco comparações
@@ -31,7 +41,7 @@ O catálogo agora carrega o dicionário ativo antes de montar componentes traduz
 Site e catálogo verificam Pedra, Tesoura e Pão antes de alterar os seletores.
 Veja [tokens e evidências de revisão](architecture/design-system.md#tokens-de-controles).
 
-### Sequência de revisão com a autora
+### Sequência histórica anterior ao plano #148
 
 1. Conferir Fundamentos, busca e seletor, contraste das etapas e estados do Portal REST em desktop e mobile. Registrar variações intencionais e ajustes.
 2. Completar o inventário de valores recorrentes de tipografia, sombra, movimento e espaço. Extrair somente papéis reutilizados. Revisar os sete candidatos da #113.

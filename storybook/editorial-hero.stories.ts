@@ -1,52 +1,15 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
-import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { EditorialHeroExample } from './components/editorial-hero';
 import { translated } from './catalog-providers';
-import { EditorialIntro } from '../src/app/shared/editorial-hero/editorial-intro';
-
-import { EditorialHero } from '../src/app/shared/editorial-hero/editorial-hero';
-
-let nextExampleId = 0;
-
-@Component({
-  selector: 'app-editorial-hero-example',
-  imports: [EditorialHero, EditorialIntro, TranslocoPipe],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <section
-      sanakaEditorialHero
-      [image]="
-        variant() === 'illustrated'
-          ? {
-              src: '/images/about/about-atmosphere-desktop.webp',
-              width: 1942,
-              height: 809,
-              alt: 'about.hero.imageAlt' | transloco,
-            }
-          : null
-      "
-      [compact]="variant() === 'compact'"
-      [attr.aria-labelledby]="titleId"
-    >
-      <div sanakaEditorialIntro prefix="about.hero" [titleId]="titleId">
-        {{ 'about.hero.intro' | transloco }}
-      </div>
-    </section>
-  `,
-})
-class EditorialHeroExample {
-  protected readonly titleId = 'editorial-title-' + ++nextExampleId;
-  readonly variant = input.required<'default' | 'illustrated' | 'compact'>();
-}
-
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 const meta: Meta<EditorialHeroExample> = {
   id: 'editorial-cabecalho',
   title: 'Editorial/Cabeçalho',
   component: EditorialHeroExample,
   decorators: [translated],
-  parameters: { layout: 'fullscreen', controls: { include: ['variant'] } },
+  parameters: { layout: 'fullscreen', controls: { include: ['variant', 'introduction'] } },
   argTypes: { variant: { control: 'select', options: ['default', 'illustrated', 'compact'] } },
   args: {
+    introduction: '',
     variant: 'default',
   },
 };

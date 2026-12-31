@@ -1,11 +1,4 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { MATRIX_EXPERIMENTS } from '../src/app/pages/matrix/matrix-experiments';
-import { matrixStories } from './matrix-stories';
-import {
-  checkBakeryOrder,
-  checkDeliveryQueue,
-  checkGameRound,
-} from '../testing/matrix-interactions';
 import { expectSearchAppearance } from '../testing/search-appearance';
 import { expect, test, type Page } from '@playwright/test';
 import patterns from './patterns.json';
@@ -37,19 +30,6 @@ async function checkAccessibility(page: Page) {
 for (const [id, selectors] of Object.entries(patterns)) {
   test('renders the registered design system patterns in ' + id, async ({ page }) => {
     await openExample(page, id);
-    if (matrixStories.has(id) || id === 'matrix-catalogo--default') {
-      const experiment = matrixStories.get(id);
-      const artwork = page.locator('.sanaka-atmosphere-hero__image');
-      await expect(artwork).toBeVisible();
-      if (experiment)
-        await expect(artwork).toHaveAttribute(
-          'src',
-          new RegExp('/images/matrix/' + experiment.id + '/'),
-        );
-      await expect
-        .poll(() => artwork.evaluate((image: HTMLImageElement) => image.naturalWidth))
-        .toBeGreaterThan(0);
-    }
     for (const selector of selectors)
       await expect(page.locator('#storybook-root').locator(selector).first()).toBeAttached();
     await checkAccessibility(page);
@@ -79,37 +59,19 @@ test('shows the joined search without contacting NASA or spilling outside the sc
     if (req.url().includes('nasa.gov')) calls.push(req.url());
   });
   await page.setViewportSize({ width: 390, height: 780 });
-  await openExample(page, 'matrix-portal--default');
-  const input = page.locator('#image-query');
+  await openExample(page, 'controles-busca--joined');
+  const input = page.getByRole('searchbox');
   const clear = page.getByRole('button', { name: 'Limpar busca' });
   await expectSearchAppearance(input, clear);
   await clear.click();
   await expect(input).toBeFocused();
   await expect(input).toBeEmpty();
   await input.fill('Marte');
-  await page.locator('.portal-controls__submit').click();
-  await expect(page.locator('.portal--empty')).toBeVisible();
+  await page.locator('button[type=submit]').click();
+  await expect(page.getByRole('status')).toContainText('Marte');
   expect(calls).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
-
-test('keeps the selected coin, number, explanation and history together', async ({ page }) => {
-  await openExample(page, 'matrix-estudos--default');
-  const field = page.locator('#obolo-index');
-  await page.getByRole('button', { name: 'Aumentar valor' }).click();
-  await expect(field).toHaveValue('1');
-  const selection = page.locator('.matrix-study-tile-grid button[aria-pressed=true]');
-  await expect(selection).toContainText('mors');
-  await expect(page.locator('.study-feedback')).toContainText('mors');
-  await page.locator('.study-technical > summary').click();
-  await page.locator('.study-snapshots > summary').click();
-  await expect(page.locator('.study-state-comparison')).toBeVisible();
-  await expect(page.locator('#study-code app-study-source-code code').first()).not.toBeEmpty();
-  const step = page.locator('.study-journey button').nth(1);
-  await step.click();
-  await expect(step).toHaveAttribute('aria-current', 'step');
-});
-
 test('reviews consent in memory without persisting a choice', async ({ page }) => {
   await openExample(page, 'avisos-cookies--default');
   const trigger = page.locator('.analytics-preferences-trigger');
@@ -148,90 +110,28 @@ test('changes the theme while preserving form validation and geometry', async ({
   for (const variant of ['default', 'original']) {
     await openExample(page, 'fundamentos-portabilidade--' + variant);
     const email = page.getByRole('textbox', { name: 'E-mail' });
-    const submit = page.getByRole('button', { name: 'Simular inscrição' });
+    const submit = page.getByRole('button', { name: 'Validar' });
+    await expect(page.getByRole('heading', { name: 'Validação de e-mail' })).toBeVisible();
+    if (variant === 'default') {
+      await expect(page.locator('app-portability-example article')).toHaveCSS(
+        'background-color',
+        'rgb(248, 250, 252)',
+      );
+      await expect(email).toHaveCSS('font-family', /system-ui/);
+    }
+    const before = await submit.boundingBox();
     await email.fill('x@local');
     await submit.click();
     await expect(email).toHaveAccessibleDescription('Informe um e-mail válido.');
     await expect(email).toHaveCSS('min-height', '52px');
+    expect(await submit.boundingBox()).toEqual(before);
     colors.push(await email.evaluate((element) => getComputedStyle(element).backgroundColor));
-    await email.fill('luz@example.test');
+    await email.fill('nome@example.test');
     await submit.click();
-    await expect(page.getByRole('status')).toContainText('Inscrição simulada');
+    await expect(page.getByRole('status')).toContainText('Formato válido.');
   }
   expect(colors[0]).not.toBe(colors[1]);
 });
-
-test('covers every published Matrix route and keeps planned cards out of navigation', async ({
-  page,
-}) => {
-  await openExample(page, 'matrix-catalogo--default');
-  const links = page.locator('a.featured-experiment');
-  await expect(links).toHaveCount(matrixStories.size);
-  for (const [index, [id, experiment]] of [...matrixStories].entries()) {
-    expect(patterns).toHaveProperty(id);
-    const card = links.nth(index);
-    await expect(card).toBeVisible();
-    await expect(card).toHaveJSProperty('href', new URL(String(experiment.route), page.url()).href);
-  }
-  await expect(page.locator('.upcoming-list li')).toHaveCount(
-    MATRIX_EXPERIMENTS.filter((item) => item.status === 'planned').length,
-  );
-  await expect(page.locator('.upcoming-list a')).toHaveCount(0);
-});
-
-test('sends a message and receives a reply in the component example', async ({ page }) => {
-  await openExample(page, 'matrix-components--default');
-  await page.locator('#parent-message').fill('Olá, Matrix');
-  await page.locator('.message-control button').click();
-  await expect(page.locator('.received-value strong')).toContainText('Olá, Matrix');
-  await page.locator('.reply-options button').first().click();
-  await expect(page.locator('.return-panel--active strong')).toBeVisible();
-});
-
-for (const [id, check] of Object.entries({
-  jogo: checkGameRound,
-  entregas: checkDeliveryQueue,
-  padaria: checkBakeryOrder,
-})) {
-  test('shares the production interaction contract for ' + id, async ({ page }) => {
-    await openExample(page, 'matrix-' + id + '--default');
-    await check(page);
-  });
-}
-
-for (const [story, state] of [
-  ['loading', 'loading'],
-  ['success', 'success'],
-  ['recovery', 'error'],
-]) {
-  test('previews the isolated portal in ' + state, async ({ page }) => {
-    const requests: string[] = [];
-    await page.route('https://**/*', (route) => {
-      requests.push(route.request().url());
-      return route.abort();
-    });
-    await openExample(page, 'matrix-portal--' + story);
-    await expect(page.locator('.portal--' + state)).toBeVisible();
-    if (state === 'loading')
-      await expect(page.locator('.portal')).toHaveAttribute('aria-busy', 'true');
-    if (state === 'error') {
-      const notice = page.getByRole('alert');
-      await expect(notice).toHaveCount(1);
-      await expect(page.locator('.portal-announcement')).toHaveText('');
-      await page.locator('#image-query').fill('consulta diferente');
-      await checkAccessibility(page);
-      await notice.getByRole('button').click();
-      await expect(notice).toHaveCount(0);
-      await expect(page.locator('#image-query')).toHaveValue('Orion nebula');
-    }
-    if (state !== 'loading') {
-      await expect(page.locator('.portal--success .portal__image--ready')).toBeVisible();
-      await expect(page.locator('.image-caption h3')).toHaveText('Constelação de Sanaka');
-    }
-    await checkAccessibility(page);
-    expect(requests).toEqual([]);
-  });
-}
 
 test('documents resolved control tokens without clipping their names', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
@@ -279,110 +179,6 @@ test('selects each loading scene with a visible preview and one live indicator',
   }
 });
 
-test('shows number changes and clears the value in isolation', async ({ page }) => {
-  await openExample(page, 'matrix-pecas--number-field');
-  const field = page.getByRole('spinbutton');
-  await expect(page.locator('[first]')).toContainText('Moeda encontrada: Saṃvit');
-  await expect(page.locator('[second]')).toContainText('Quantidade inválida');
-  await field.press('ArrowUp');
-  await expect(page.locator('[first]')).toContainText('Moeda encontrada: Mors');
-  await expect(page.locator('[second]')).toContainText('3 créditos.');
-  await field.fill('9');
-  await expect(page.locator('[first]')).toContainText('Não existe');
-  await expect(page.locator('[second]')).toContainText('Estoque insuficiente');
-  await field.clear();
-  await expect(page.locator('output')).toContainText('campo vazio');
-});
-
-test('renders the reply emitted by the child', async ({ page }) => {
-  await openExample(page, 'matrix-pecas--reply');
-  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
-  await page.locator('#draft').fill('Outra');
-  await expect(page.locator('[first]')).toHaveText('Outra');
-  await expect(page.locator('[second]')).toHaveText('Olá, Matrix');
-  await page.getByRole('button', { name: 'Contar os caracteres' }).click();
-  await expect(page.locator('p[role=status]').first()).toContainText('11 caracteres');
-});
-
-test('keeps the code slide in sync with the guide', async ({ page }) => {
-  await openExample(page, 'matrix-pecas--reply');
-  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
-  await expect(page.locator('.code-window__bar strong')).toHaveText('message-node.ts');
-  await page.locator('app-matrix-flow-guide button').click();
-  await expect(page.locator('.code-window__bar strong')).toHaveText('matrix.ts');
-});
-
-test('updates the REST preview without sending a request', async ({ page }) => {
-  const requests: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().includes('images-api.nasa.gov')) requests.push(request.url());
-  });
-  await openExample(page, 'matrix-pecas--inspector');
-  await page.getByRole('searchbox').fill('Moon');
-  await expect(page.locator('.request-inspector__url')).toContainText('q=Moon');
-  await page.getByRole('button', { name: 'Inspecionar identificador' }).click();
-  await expect(page.locator('.request-inspector__url')).toContainText('nasa_id=Moon');
-  expect(requests).toEqual([]);
-});
-
-test('lists the interactive examples first and opens cards inside Storybook', async ({
-  page,
-  request,
-}) => {
-  const { entries } = await (await request.get('/index.json')).json();
-  expect(Object.keys(entries).find((id) => id.startsWith('matrix-'))).toBe(
-    'matrix-pecas--number-field',
-  );
-  await page.goto('/?path=/story/matrix-catalogo--default');
-  const preview = page.frameLocator('#storybook-preview-iframe');
-  await preview.locator('a.featured-experiment[href="/matrix/components"]').click();
-  await expect(page).toHaveURL(/path=\/story\/matrix-components--default/);
-  await expect(preview.locator('#parent-message')).toBeAttached();
-});
-
-test('compares the same move under both rules', async ({ page }) => {
-  await openExample(page, 'matrix-pecas--game');
-  await page.getByRole('combobox').click();
-  await page.getByRole('option', { name: 'Spock' }).click();
-  await expect(page.locator('[first]')).toContainText('inválida');
-  await expect(page.locator('[second]')).toContainText('Kālikā vence');
-});
-test('compares queue and stack and restarts on amount change', async ({ page }) => {
-  await openExample(page, 'matrix-pecas--delivery');
-  await page.getByRole('button', { name: 'Retirar um pacote' }).click();
-  await expect(page.locator('[first]')).toContainText('Saída: A');
-  await expect(page.locator('[second]')).toContainText('Saída: C');
-  await page.getByRole('spinbutton').fill('5');
-  await expect(page.locator('[second]')).toContainText('Próximo: E');
-});
-
-for (const [example, expected] of Object.entries({
-  'number-field': 'Estoque insuficiente',
-  delivery: 'C → B → A',
-  game: 'Kālikā vence',
-  reply: 'Olá, Matrix',
-  inspector: 'nasa_id = AS11-40-5903',
-})) {
-  test('runs and restarts the guided comparison for ' + example, async ({ page }) => {
-    await openExample(page, 'matrix-pecas--' + example);
-    const next = page.locator('app-comparison .actions button');
-    const count = example === 'number-field' ? 4 : 3;
-    for (let i = 1; i <= count; i++) {
-      await expect(next).toContainText('Passo ' + i + ' de ' + count);
-      await next.click();
-    }
-    await expect(next).toHaveText('Recomeçar demonstração');
-    await expect(page.locator('[second]')).toContainText(expected);
-    if (example === 'reply')
-      await expect(page.locator('p[role=status]').first()).toContainText('Olá, Matrix');
-    await next.click();
-    await expect(next).toContainText('Passo 2');
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
-      .toBeLessThanOrEqual(1);
-  });
-}
-
 test('keeps the retry example dark and wide controls inside the docs viewport', async ({
   page,
 }) => {
@@ -395,4 +191,109 @@ test('keeps the retry example dark and wide controls inside the docs viewport', 
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
     .toBeLessThanOrEqual(1);
+});
+
+test('validates an email and completes a local submit without navigation', async ({ page }) => {
+  await openExample(page, 'controles-campo-de-formulario--default');
+  const email = page.getByRole('textbox');
+  await email.fill('a@');
+  await expect(email).toHaveAttribute('aria-invalid', 'true');
+  await email.fill('a@example.test');
+  await expect(email).toHaveAttribute('aria-invalid', 'false');
+  await openExample(page, 'controles-envio--default');
+  const submit = page.locator('button[type=submit]');
+  await submit.click();
+  await expect(submit).toBeDisabled();
+  await page.getByRole('button', { name: 'Concluir simulação' }).click();
+  await expect(submit).toBeEnabled();
+  await expect(page.getByRole('status')).toContainText('Envios simulados · 1');
+});
+
+test('keeps number input, step buttons and output in sync, including empty and zero', async ({
+  page,
+}) => {
+  await openExample(page, 'controles-numero--default');
+  const field = page.getByRole('spinbutton');
+  await field.fill('2');
+  await field.press('ArrowDown');
+  await expect(page.getByRole('status')).toContainText('· 1');
+  await page.locator('app-study-number-field button').first().click();
+  await expect(field).toHaveValue('2');
+  await field.fill('');
+  await expect(page.getByRole('status')).toContainText('Sem número');
+  await page.getByText('Zerar', { exact: true }).click();
+  await expect(field).toHaveValue('0');
+});
+
+test('selects one equally sized tile without shifting its neighbours', async ({ page }) => {
+  await openExample(page, 'dados-grade--default');
+  const buttons = page.locator('.matrix-study-tile-grid button');
+  await expect(buttons).toHaveCount(4);
+  await page.evaluate(() => document.fonts.ready);
+  const sizes = () =>
+    buttons.evaluateAll((items) => items.map((item) => [item.clientWidth, item.clientHeight]));
+  const initial = await sizes();
+  const lines = await buttons.locator('strong').evaluateAll((names) =>
+    names.map((name) => {
+      const range = document.createRange();
+      range.selectNodeContents(name);
+      return range.getClientRects().length;
+    }),
+  );
+  expect(lines).toEqual([1, 1, 1, 1]);
+  expect(new Set(initial.map((size) => size.join(','))).size).toBe(1);
+  await buttons.first().click();
+  await buttons.nth(2).press('Enter');
+  await expect(page.locator('[aria-pressed="true"]')).toHaveText(/Jade/);
+  await expect(page.getByRole('status')).toContainText('Jade');
+  expect(await sizes()).toEqual(initial);
+});
+
+test('advances the projected activity and restarts the active step', async ({ page }) => {
+  await openExample(page, 'navegacao-etapas--default');
+  const next = page.locator('.study-lesson-footer button').first();
+  await expect(next).toBeDisabled();
+  await page.getByText('Concluir etapa', { exact: true }).click();
+  await next.click();
+  await expect(page.locator('[aria-current="step"]')).toContainText('Ordenar');
+  await page.getByText('Concluir etapa', { exact: true }).click();
+  await page.locator('.study-lesson-footer button').last().click();
+  await expect(next).toBeDisabled();
+});
+
+test('compares adjacent versions and resets the history', async ({ page }) => {
+  await openExample(page, 'dados-historico--default');
+  await page.locator('.study-playback button').click();
+  await expect(page.getByRole('status')).toContainText('Em revisão');
+  await page.locator('.study-technical > summary').click();
+  await page.locator('.study-snapshots summary').click();
+  await expect(page.locator('.study-snapshots')).toContainText('Rascunho');
+  await expect(page.locator('.study-snapshots')).toContainText('Em revisão');
+  await page.getByRole('button', { name: 'Voltar ao início' }).click();
+  await expect(page.getByRole('status')).toContainText('Rascunho');
+});
+
+test('highlights TypeScript directly on each slide', async ({ page }) => {
+  await openExample(page, 'dados-codigo--default');
+  const active = page.locator('pre[aria-hidden="false"]');
+  await expect(active).toContainText('readObolo');
+  await expect(active.locator('.token-type').first()).toHaveCSS('color', 'rgb(78, 201, 176)');
+  await expect(active.locator('.token-comment').first()).toHaveCSS('color', 'rgb(135, 173, 116)');
+  for (const name of ['nestedDuplicateSteps', 'setDuplicateSteps', 'readObolo']) {
+    await page.locator('.code-window__navigation button').last().click();
+    await expect(active).toContainText(name);
+    await expect(active.locator('.token-keyword').first()).toHaveCSS('color', 'rgb(197, 134, 192)');
+  }
+});
+
+test('switches the introduction and intercepts the return link', async ({ page }) => {
+  await openExample(page, 'editorial-experimento--default');
+  const url = page.url();
+  await page.locator('.sanaka-editorial-action').click();
+  await expect(page.locator('#sample')).toBeFocused();
+  await page.locator('#sample').click();
+  await expect(page.locator('#sample-title')).toContainText('para o universo');
+  await page.locator('.sanaka-editorial-back').click();
+  await expect(page.getByRole('status')).toContainText('/matrix');
+  expect(page.url()).toBe(url);
 });

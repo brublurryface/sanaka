@@ -339,12 +339,12 @@ consulta as propriedades computadas de `:root` ao montar a página. A fonte dos
 valores é [styles.scss](../../src/styles.scss). Ao mudar a identidade, preserve
 os papéis das cores e revise o contraste em cada estado.
 
-| Prefixo             | Responsabilidade                                                                             | Onde conferir                     |
-| ------------------- | -------------------------------------------------------------------------------------------- | --------------------------------- |
-| `--sanaka-control-` | Superfície e contorno comuns à busca e ao seletor em repouso, além da transição de controles | Posts, Jogo e Padaria             |
-| `--sanaka-search-`  | Espaço, ação de limpeza, foco e variante com botão                                           | Posts e Portal REST               |
-| `--sanaka-select-`  | Tipo e medidas do seletor, inclusive o texto das opções no painel                            | Posts, Jogo e Padaria             |
-| `--sanaka-form-`    | Campos, avisos e envio                                                                       | Contato, Newsletter e tema Jardim |
+| Prefixo             | Responsabilidade                                                                             | Onde conferir                    |
+| ------------------- | -------------------------------------------------------------------------------------------- | -------------------------------- |
+| `--sanaka-control-` | Superfície e contorno comuns à busca e ao seletor em repouso, além da transição de controles | Posts, Jogo e Padaria            |
+| `--sanaka-search-`  | Espaço, ação de limpeza, foco e variante com botão                                           | Posts e Portal REST              |
+| `--sanaka-select-`  | Tipo e medidas do seletor, inclusive o texto das opções no painel                            | Posts, Jogo e Padaria            |
+| `--sanaka-form-`    | Campos, avisos e envio                                                                       | Contato, Newsletter e tema claro |
 
 O seletor recebe o contorno por dentro, enquanto a busca usa uma borda. A
 composição com botão da Matrix usa superfície própria para a junção. Mantenha
@@ -380,36 +380,32 @@ navegador. Serviços, stores e contratos de dados continuam nos testes da aplica
 | Exemplo no catálogo                      | Implementação e consumidores                                                                                                       | O que comparar                                                                                                                                               |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Controles / Busca                        | [SearchField](../../src/app/shared/search-field/search-field.ts) e [estilos](../../src/styles/_search.scss) em Posts e Portal REST | O campo recebe o foco após limpar. Posts controla a pesquisa pela rota. O portal mantém o botão unido com `sanaka-search--joined` e decide quando consultar. |
-| Matrix / Experimentos guiados            | [Comparações](../../storybook/matrix-pieces.stories.ts)                                                                            | Compare duas respostas à mesma entrada. Siga o roteiro ou explore os controles livremente.                                                                   |
-| Matrix / Páginas completas / Portal REST | [Portal](../../storybook/portal.stories.ts) com a introdução do experimento                                                        | Campo, botão, resposta vazia, espera, arte local e recuperação após 503. Veja o [contrato do Portal](../../storybook/portal.mdx).                            |
-| Matrix / Páginas completas / Catálogo    | [Catálogo](../../storybook/catalog.stories.ts)                                                                                     | A ordem e os destinos correspondem aos estudos disponíveis. Os planejados ficam sem links.                                                                   |
-| Matrix / Páginas completas / Componentes | [Componentes](../../storybook/components.stories.ts)                                                                               | Envie uma mensagem e confira a resposta do filho, o guia e o código.                                                                                         |
-| Matrix / Páginas completas / Jogo        | [Jogo](../../storybook/jogo.stories.ts)                                                                                            | Compare os dois seletores, o foco pelo teclado, a entrada inválida e o resultado da rodada.                                                                  |
-| Matrix / Páginas completas / Entregas    | [Entregas](../../storybook/entregas.stories.ts)                                                                                    | Verifique tamanho dos cartões, destaque da próxima encomenda e fila vazia.                                                                                   |
-| Matrix / Páginas completas / Padaria     | [Padaria](../../storybook/padaria.stories.ts)                                                                                      | Selecione um produto, envie um pedido e confira o bloqueio até receber a resposta simulada.                                                                  |
-| Matrix / Páginas completas / Óbolos      | [Óbolos](../../storybook/studies.stories.ts) com os componentes dos estudos                                                        | Quadro, grade, número, seleção, explicação, etapas, histórico e código devem acompanhar a interação.                                                         |
+| Controles / Campo numérico               | [Valor, emissão e reinício](../../storybook/number-field.stories.ts) · Óbolos e Padaria                                            |
+| Exibição de dados / Grade selecionável   | [Seleção única](../../storybook/tile-grid.stories.ts) · Óbolos e Entregas                                                          |
+| Exibição de dados / Histórico            | [Versões de texto](../../storybook/history.stories.ts) · visualizador dos estudos                                                  |
+| Exibição de dados / Explorador de código | [Paginação e realce](../../storybook/code-viewer.stories.ts) · Componentes, Portal REST e estudos                                  |
+| Navegação / Etapas                       | [Conclusão e reinício](../../storybook/steps.stories.ts) · guia dos estudos                                                        |
+| Editorial / Introdução de experimento    | [Troca de conteúdo e ação](../../storybook/experiment-intro.stories.ts) · Componentes e Portal REST                                |
 | Avisos / Cookies                         | [Consentimento](../../storybook/consent.stories.ts) da aplicação                                                                   | A decisão fica em memória no catálogo. Persistência pertence ao fluxo real.                                                                                  |
 | Avisos / Carregamento                    | [Indicador](../../storybook/loading.stories.ts) da aplicação                                                                       | Escolha uma das cinco artes na galeria. Compare o indicador em uso e a preferência por movimento reduzido.                                                   |
 | Fundamentos / Identidade                 | [Referências visuais](../../storybook/foundations.stories.ts)                                                                      | Confira as cores, a tipografia e as medidas a partir das propriedades de [estilos globais](../../src/styles.scss).                                           |
 
-Comece em **Matrix → Experimentos guiados**. O [comparador do catálogo](../../storybook/comparison.ts)
-organiza duas saídas e permite mudar da demonstração guiada para o uso livre.
-O último passo oferece recomeçar. Os [exemplos](../../storybook/matrix) usam os controles e as regras do site.
+Cada história oferece duas ações na prévia.
 
-| Experimento      | O que observar                                                                                                                   |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Óbolos e Padaria | O mesmo campo envia a posição de uma moeda e a quantidade de pães. Zero é uma posição válida. Cada pedido usa o estoque inicial. |
-| Entregas         | Mude a quantidade e retire os pacotes para comparar fila e pilha.                                                                |
-| Jogo             | Compare o mesmo gesto nas regras de três e cinco gestos.                                                                         |
-| Componentes      | Edite o rascunho depois do envio. Veja qual mensagem o filho devolve e como o código acompanha o guia.                           |
-| Portal REST      | Compare os parâmetros de texto e de identificador no inspetor. A resposta é simulada.                                            |
+- **Copiar componente** copia a classe Angular standalone demonstrada, com imports relativos a `src/app`, template e estilos locais. O arquivo de origem fica em [storybook/components](../../storybook/components). Nenhuma configuração do Storybook acompanha a classe.
+- **Copiar uso** gera um segundo componente que importa o primeiro, com as entradas da variante e os valores de Controls. O estado interno alterado por cliques ou digitação na prévia pertence à instância em execução.
 
-**Matrix → Páginas completas** monta os estudos com a [configuração compartilhada](../../storybook/matrix-page.ts).
-Os cartões do catálogo selecionam o exemplo correspondente dentro do Storybook. Os links preservam os endereços da aplicação.
-Para publicar um estudo de [MATRIX_EXPERIMENTS](../../src/app/pages/matrix/matrix-experiments.ts),
-registre o exemplo `matrix-<id>--default` e cubra a interação principal.
-Óbolos e Portal REST preservam os IDs anteriores. O teste compara o registro com os estudos
-disponíveis, verifica o carregamento das artes e reaproveita as [interações da aplicação](../../testing/matrix-interactions.ts).
+Em **Como reutilizar**, confira o nome do arquivo, os consumidores e os requisitos. Salve os dois arquivos na mesma pasta de um ambiente de teste com as dependências do Sanaka. Evite sobrescrever arquivos existentes. Ao integrar numa tela, aproveite os imports e vínculos necessários e substitua a simulação pelos dados reais. Preserve os estilos globais e os provedores exigidos. Dentro do Sanaka, importe os componentes compartilhados existentes em vez de duplicá-los.
+
+O guia também disponibiliza **Copiar arquivo** para a implementação original dos componentes importados diretamente, incluindo template e estilos externos quando declarados. Dependências transitivas, serviços, fontes, traduções, imagens e pacotes externos não são empacotados. Para um projeto diferente, adapte os caminhos e forneça as dependências. Se o navegador bloquear a área de transferência, selecione o texto em **Como reutilizar**.
+
+Consulte [o roteiro e a migração de IDs](design-system-baseline.md).
+
+Os fluxos de página ficam na aplicação. O [teste de navegação](../../e2e/matrix-catalog.spec.ts)
+confere os destinos publicados. As regras dos jogos, filas e consultas permanecem nos
+testes dos consumidores. A estrutura completa dos estudos e o adaptador de código com títulos traduzidos
+ficam no [teste de Óbolos](../../e2e/obolos-controls.spec.ts). O catálogo demonstra o
+realce compartilhado no explorador, sem recriar a página.
 
 O [registro](../../storybook/patterns.json) liga cada ID de exemplo aos seletores
 esperados. O [teste do catálogo](../../storybook/patterns.spec.ts) abre o build e
@@ -428,7 +424,7 @@ Confira o catálogo compilado e as páginas nos mesmos estados antes de publicar
 ## Portabilidade
 
 Em [Fundamentos / Portabilidade](../../storybook/portability.stories.ts), alterne
-entre Sanaka e Jardim das Águas. Valide um e-mail inválido e um válido. O tema
+entre os temas claro e escuro. Valide um e-mail inválido e um válido. O tema
 local redefine propriedades CSS e mantém os mesmos componentes, dimensões e
 validação. Não há envio. A demonstração usa o ambiente Angular do projeto.
 A extração para uma biblioteca depende de validar a API pública, fontes,
