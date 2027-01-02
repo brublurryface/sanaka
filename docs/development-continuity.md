@@ -53,6 +53,11 @@ renderização, cache ou sitemap foi alterado ainda.
    propor infraestrutura adicional. Após deploy autorizado, conferir o site
    diretamente e no Search Console, sem prometer indexação por terceiros.
 
+A implementação e a revisão devem cumprir o
+[contrato de renderização editorial](architecture/editorial-rendering.md),
+que detalha responsabilidades, reutilização, cache, segurança e evidências.
+A revisão documental após a abertura não altera a aplicação.
+
 ### Estado da abertura
 
 A conferência do repositório foi feita pelo conector GitHub. O clone local
