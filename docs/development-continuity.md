@@ -6,6 +6,64 @@ As orientações vigentes estão no [AGENTS.md](../AGENTS.md). A descrição da 
 da entrega registra a árvore validada, os commits e o CI. Confira o estado
 publicado antes de retomar, pois este arquivo é um registro de validação local.
 
+## Entrega editorial: SSR e descoberta de conteúdo
+
+A solicitação de 02/01/2027 retoma a renderização editorial e a descoberta de
+publicações. A branch `feat/editorial-ssr-and-discovery` parte de `be13cb7`,
+independente da PR #161 do Storybook. A abertura é documental: nenhum modo de
+renderização, cache ou sitemap foi alterado ainda.
+
+### Evidências e diagnóstico
+
+- A ferramenta de pesquisa não conseguiu ler as páginas públicas. No navegador,
+  `/sobre` apresentou os nove fragmentos e `/posts` apresentou a lista de
+  publicações após a inicialização do Angular.
+- [Configuração das rotas](../src/app/server-route-config.server.ts): Home e
+  Matrix usam prerender; Sobre, Posts, artigos e Sanaka-loka permanecem em CSR.
+  A configuração explica a dependência de JavaScript, sem provar por si só a
+  causa de toda recusa da ferramenta de pesquisa.
+- [Experimento de artigos](performance/post-ssr-validation-2026-11-18.md):
+  com 0,5 CPU e 512 MiB, o p95 do HTML com concorrência 20 foi de 59,3 ms
+  em CSR e 2.493,6 ms em SSR. A fixture não mede a latência do CMS real.
+- O [sitemap atual](../public/sitemap.xml) contém rotas fixas, mas não os
+  endereços individuais dos artigos. A indexação no Google Search Console
+  ainda não foi conferida.
+
+### Escopo e critérios de aceite
+
+1. Reaproveitar o SSR de artigos experimental, com a política editorial existente,
+   o TransferCache e os contratos de status e metadados. Medir a latência real
+   Render–Locaweb antes de ativar o modo em produção.
+2. Projetar cache somente de leituras públicas, limitado em memória, com
+   expiração, deduplicação de consultas concorrentes, limites de tempo e
+   atualização/invalidação diante de publicação, edição e retirada. Excluir
+   dados privados, contadores, escritas e falhas; não usar o cache para
+   contornar a política editorial. Validar recuperação e alterações no CMS.
+3. Entregar no HTML inicial de Sobre, Posts (incluindo a navegação paginada),
+   artigos e Sanaka-loka o conteúdo editorial público e links navegáveis,
+   sem depender de JavaScript, preservando filtros, hidratação, estados
+   interativos, artes, animações e as rotas já pré-renderizadas.
+4. Gerar o sitemap a partir das rotas públicas e dos artigos publicados,
+   respeitando a política editorial, canonical, paginação e indisponibilidade
+   da fonte. Conferir `robots.txt`, `X-Robots-Tag`, idioma, metadados, 404 real
+   para conteúdo inexistente e 503 temporário quando a fonte impedir a leitura.
+5. Cobrir HTML bruto, links e sitemap em testes de regressão; confirmar
+   hidratação sem requisições essenciais duplicadas, fluxos de navegador e
+   capacidade com quotas do plano atual. Avaliar custo e latência antes de
+   propor infraestrutura adicional. Após deploy autorizado, conferir o site
+   diretamente e no Search Console, sem prometer indexação por terceiros.
+
+### Estado da abertura
+
+A conferência do repositório foi feita pelo conector GitHub. O clone local
+não foi possível devido à cadeia de certificados não confiável; a validação
+do código e a publicação em produção permanecem pendentes. A PR deve
+permanecer em Draft até os testes e os critérios de aceite aplicáveis serem
+comprovados. Merge e deploy dependem da autora.
+
+Próxima ação: recuperar um checkout validável, reproduzir o HTML entregue
+e definir o contrato de cache antes de ligar as rotas SSR.
+
 ## Revisão das demonstrações no Storybook
 
 Na PR #147, a revisão de `55709fb` mostrou que isolar peças ainda deixava o
