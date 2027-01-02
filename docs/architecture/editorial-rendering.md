@@ -7,6 +7,20 @@ Aplicam-se também o [AGENTS.md](../../AGENTS.md), os
 [limites de arquitetura](../architecture-boundaries.md) e a
 [qualidade dos testes](../testing-quality.md).
 
+## Decisão editorial de acesso por IAs
+
+Em 02/01/2027, a autora autorizou o acesso de IAs ao conteúdo editorial
+público do Sanaka para pesquisa, leitura, citação e treinamento de modelos.
+Isso não amplia a visibilidade de rascunhos, previews, dados privados,
+publicações excluídas, áreas administrativas ou material de terceiros para
+o qual não existam direitos suficientes. Permissão de rastreamento não
+substitui licenciamento de conteúdo nem garante uso, citação ou indexação.
+
+A entrega deve funcionar com a infraestrutura atual e sem assinatura,
+API de IA paga ou aumento de plano. Se os orçamentos medidos não forem
+atendidos, investigar otimizações e apresentar a limitação antes de
+qualquer ampliação de custo.
+
 ## 1. Responsabilidades e reutilização
 
 - WordPress continua sendo a fonte editorial de verdade. Angular mantém uma
@@ -130,8 +144,29 @@ e a operação antes de ampliar a infraestrutura.
   ou excluído confirmado retorna 404/noindex; indisponibilidade obrigatória
   retorna 503, Retry-After e no-store, não um falso 404 ou 200 vazio.
   Definir URLs paginadas canônicas, filtros e idiomas conforme a implementação
-  efetiva; não criar hreflang para traduções inexistentes. Dados estruturados,
-  se acrescentados, representam o conteúdo real e reutilizam a fonte SEO.
+  efetiva; não criar hreflang para traduções inexistentes.
+- Integrar JSON-LD ao SEO existente, a partir de um modelo de metadados
+  tipado e compartilhado: WebSite, páginas de coleção, perfil autoral,
+  Article, Book e recursos de aprendizagem quando o conteúdo realmente
+  corresponder ao tipo. Usar IDs canônicos consistentes, autoria pública
+  confirmada, títulos, descrições, datas reais de publicação/modificação,
+  imagens, idioma editorial independente da interface e relações verificáveis.
+  Não criar autoria, traduções, licenças ou afirmações inexistentes.
+  Serializar de forma segura no HTML inicial, remover metadados da rota
+  anterior e não duplicar entidades após hidratação/navegação.
+- Manter o acesso editorial público aberto a crawlers de pesquisa, agentes
+  acionados por usuários e rastreadores de treinamento, sem bloqueios
+  artificiais por user-agent. O wildcard atual do
+  [robots.txt](../../src/server/robots.ts) já é permissivo; testar sua regra
+  e o comportamento publicado, inclusive para OAI-SearchBot, ChatGPT-User e
+  GPTBot, sem regras redundantes por fornecedor. Preservar SITE_NOINDEX,
+  X-Robots-Tag, autenticação, limites de recursos e proteção de APIs;
+  a política robots não é mecanismo de autorização ou segurança.
+- A semântica deve refletir o universo editorial: distinguir projeto, autora,
+  personagens, laboratório Matrix, Biblioteca, volumes e referências. Usar
+  títulos, estrutura, links navegáveis e atributos de acessibilidade já
+  aprovados; qualquer alteração no conteúdo autoral ou design depende da
+  autora. Não criar páginas artificiais ou cópias otimizadas para robôs.
 - Não relaxar CSP, validação, sanitização, regras de host, proteção de
   formulários ou permissões do WordPress. Testar HTML malicioso, query
   abusiva, tamanho e cardinalidade excessivos, cache poisoning e isolamento
@@ -148,7 +183,8 @@ e a operação antes de ampliar a infraestrutura.
 - Regressão que falha na base CSR e passa na nova configuração, verificando
   HTML bruto com conteúdo e links, incluindo primeira e próximas páginas,
   nove ciclos, livros e artigos diretamente acessados. Verificar canonical,
-  sitemap, robots, proteção de preview e status sem executar JavaScript.
+  sitemap, robots, JSON-LD válido e coerente com o conteúdo visível,
+  proteção de preview e status sem executar JavaScript.
 - Testes de contrato e unidade: política editorial compartilhada, dados
   malformados, paginação incompleta, chaves e limites de cache, TTL,
   concorrência, edição/retirada, timeout, recuperação e isolamento entre
@@ -177,10 +213,36 @@ e a operação antes de ampliar a infraestrutura.
   links, sitemap, acesso de crawlers e inspeção do Search Console.
   A indexação final é decisão de terceiros e não um resultado garantido.
 
+## 6. Sequenciamento das entregas
+
+A PR #162 reúne o núcleo comum: SSR editorial, cache, política de acesso,
+sitemap, JSON-LD, semântica e testes de descoberta. Consultar gratuitamente
+Google Search Console e Bing Webmaster Tools na validação externa, quando
+houver acesso autorizado; registrar citações e descoberta como evidências,
+não como promessas.
+
+Depois de validado o contrato comum, avaliar uma entrega separada de
+distribuição e atualização editorial: feed RSS/Atom válido e canônico e
+IndexNow para mecanismos participantes. Ambos devem derivar do mesmo
+inventário de publicações, respeitar a política editorial e evitar novas
+consultas globais ou serviços pagos. Notificar somente URLs efetivamente
+publicadas, alteradas ou retiradas, com deduplicação e tratamento de falhas.
+
+Avaliar `llms.txt` como índice opcional gerado da mesma fonte, somente se
+houver consumidor e benefício demonstrados. Não é requisito para indexação
+ou treinamento; não duplicar uma Biblioteca completa em Markdown por
+conveniência. Uma integração MCP ou API adicional para agentes interativos
+é um eventual projeto separado, condicionado a uma necessidade concreta;
+não é necessária para a leitura pública por IAs.
+
 ## Referências
 
 - [Angular: estratégias de renderização](https://angular.dev/guide/routing/rendering-strategies)
 - [Angular: hidratação](https://angular.dev/guide/hydration)
+- [OpenAI: crawlers e agentes](https://developers.openai.com/api/docs/bots)
+- [Google Search: dados estruturados de artigos](https://developers.google.com/search/docs/appearance/structured-data/article)
+- [Google Search: otimização para IA generativa](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [IndexNow: documentação](https://www.indexnow.org/documentation)
 - [Google Search: JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
 - [Google Search: renderização dinâmica](https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering)
 - [OWASP: prevenção de SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
